@@ -10,11 +10,14 @@ from urllib.parse import unquote, urlsplit
 from .common import WorkflowError, json_bytes
 from .jobs import RenderWorker, runtime_ready
 from .store import Store
+from . import synthesis
 
 MAX_REQUEST_BYTES = 15 * 1024 * 1024
 ARTIFACTS = {"notebook.pdf": "application/pdf", "notebook.tex": "text/plain; charset=utf-8", "manifest.json": "application/json; charset=utf-8", "source-bundle.json": "application/json; charset=utf-8", "verification.json": "application/json; charset=utf-8"}
+ARTIFACTS.update({"synthesis.pdf": "application/pdf", "syntheses.json": "application/json; charset=utf-8"})
 ID = r"[A-Za-z0-9_.:-]+"
 STATIC = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "/styles.css": "styles.css", "/style.css": "style.css"}
+STATIC.update({"/presentation.js": "presentation.js", "/synthesis.js": "synthesis.js"})
 
 
 class WorkflowServer(ThreadingHTTPServer):
@@ -86,6 +89,9 @@ class Handler(BaseHTTPRequestHandler):
             path = self._path()
             if path == "/api/state":
                 return self._json(200, self.server.store.state(runtime_ready()))
+            match = re.fullmatch(r"/api/issues/(" + ID + r")/synthesis-history", path)
+            if match:
+                return self._json(200, synthesis.history(self.server.store, match[1]))
             match = re.fullmatch(r"/api/entries/(" + ID + r")/history", path)
             if match:
                 return self._json(200, self.server.store.history(match[1]))
@@ -158,6 +164,8 @@ class Handler(BaseHTTPRequestHandler):
             self._guard(mutation=True)
             path = self._path()
             data, raw = self._read_json()
+            if path == "/api/syntheses":
+                return self._json(201, synthesis.save(self.server.store, data, raw))
             routes = {"/api/members": self.server.store.create_member, "/api/issues": self.server.store.create_issue,
                       "/api/assets": self.server.store.create_asset, "/api/entries": self.server.store.create_entry}
             if path in routes:

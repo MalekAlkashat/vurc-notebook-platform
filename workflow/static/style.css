@@ -119,6 +119,28 @@ p:last-child { margin-bottom: 0; }
 .metadata dd { margin: 0; overflow-wrap: anywhere; }
 .source-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .entry-writing { font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.75; padding-bottom: 25px; max-width: 850px; }
+.entry-writing h3 { font-family: system-ui, sans-serif; font-size: 15px; margin: 24px 0 9px; color: var(--accent); }
+.entry-writing p { white-space: pre-line; overflow-wrap: anywhere; margin-bottom: 17px; }
+.entry-writing pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+.reading-byline { color: var(--muted); font-size: 13px; margin: -4px 0 23px; overflow-wrap: anywhere; }
+.reading-details { border-top: 1px solid var(--line); padding: 10px 0; margin-top: 16px; font: 13px/1.6 system-ui, sans-serif; }
+.reading-details summary, .artifact-details summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; }
+.reading-details > div, .reading-details > p { margin-top: 12px; }
+.figure-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; margin: 8px 0 30px; max-width: 980px; }
+.evidence-figure { margin: 0; min-width: 0; }
+.evidence-figure a { display: block; background: white; border: 1px solid var(--line); }
+.evidence-figure img { display: block; width: 100%; height: 250px; object-fit: contain; }
+.evidence-figure figcaption { font-size: 12px; color: var(--muted); line-height: 1.55; margin-top: 8px; overflow-wrap: anywhere; }
+.source-list { list-style: none; padding: 0; }
+.source-list li { margin-bottom: 8px; }
+.source-button { color: var(--accent); text-align: left; background: transparent; border: 0; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
+.artifact-details { position: relative; }
+.artifact-details summary { color: var(--muted); }
+.artifact-details[open] { flex-basis: 100%; }
+#synthesis-editor > label { margin-top: 20px; }
+#synthesis-edit-figures label { margin-top: 16px; overflow-wrap: anywhere; }
+#synthesis-edit-body { min-height: 390px; }
+#synthesis-status { color: var(--accent); }
 .detail-field { padding: 15px 0; border-top: 1px solid var(--line); }
 .detail-field h3 { font-size: 13px; margin-bottom: 6px; }
 .detail-field p { font-size: 14px; }
@@ -253,6 +275,8 @@ dialog .field-help { margin-bottom: 18px; }
   .editor-footer { align-items: start; flex-direction: column; }
   .evidence-fields { padding: 14px; }
   .history-panel summary { min-height: 44px; }
+  .figure-gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .evidence-figure img { height: auto; max-height: 340px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

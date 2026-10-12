@@ -12,6 +12,7 @@ from notebook_poc.contracts import GROUP_IDS, ENTRY_TYPES, validate_bundle, vali
 
 from .common import WorkflowError, json_bytes, new_id, sha_bytes, text, utc_now, write_immutable
 from .media import decode_asset
+from . import synthesis
 
 OPTIONAL_WRITING = ("domain", "design_stage", "test_question", "test_method", "test_configuration", "test_results", "decision_choice", "decision_basis")
 TEAM = {"team_id": "TEST-W-TEAM", "name": "TEST ONLY Local notebook workbench"}
@@ -45,6 +46,7 @@ class Store:
                 CREATE TRIGGER IF NOT EXISTS assets_no_delete BEFORE DELETE ON assets
                     BEGIN SELECT RAISE(ABORT, 'Assets are immutable'); END;
             """)
+            synthesis.initialize(db)
             for row in db.execute("SELECT payload FROM jobs WHERE status IN ('queued','running')").fetchall():
                 job = json.loads(row[0])
                 job.update(status="failed", error="Rendering was interrupted by a server restart. Request a new preview or edition to retry.", finished_at=utc_now())
@@ -241,6 +243,7 @@ class Store:
             jobs = [self.public_job(json.loads(row[0])) for row in db.execute("SELECT payload FROM jobs ORDER BY sequence DESC")]
             return {"mode": "TEST ONLY local workflow prototype. Self-declared students; no authentication.", "team": dict(TEAM),
                     "members": self._current(bundle, "members"), "issues": issues, "entries": entries,
+                    "syntheses": synthesis.current(db, entries),
                     "assets": [self.public_asset(record) for record in bundle["assets"]], "editions": [job for job in jobs if job["kind"] == "edition"],
                     "jobs": jobs, "runtime_ready": runtime_ready}
 
@@ -272,6 +275,10 @@ class Store:
             snapshot = job_root / "input"
             snapshot.mkdir(parents=True)
             paths = {}
+            drafts = synthesis.current(db, self._current(bundle, "entries"))
+            for draft in drafts:
+                for reference in (draft["original_payload"], draft["capture_request"]):
+                    paths[reference["path"]] = reference["sha256"]
             for group in GROUP_IDS:
                 for record in bundle[group]:
                     for reference in (record["original_payload"], record["capture_request"]):
@@ -295,20 +302,23 @@ class Store:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(self.root / request["path"], target)
             input_sha256 = write_immutable(snapshot / "bundle.json", json_bytes(bundle))
+            synthesis_sha256 = write_immutable(snapshot / "syntheses.json", json_bytes(drafts))
             job = {"job_id": job_id, "edition_id": edition_id, "kind": kind, "status": "queued", "created_at": created_at,
                    "label": label, "requested_by": member, "entry_count": len(selected["entries"]), "capture_request": request,
-                   "input_bundle_sha256": input_sha256}
+                   "input_bundle_sha256": input_sha256, "synthesis_sha256": synthesis_sha256, "has_synthesis": bool(drafts)}
             db.execute("INSERT INTO jobs(job_id,status,payload) VALUES(?,?,?)", (job_id, "queued", json.dumps(job)))
             return self.public_job(job)
 
     @staticmethod
     def public_job(job):
         # Do not disclose paths to database files or internal rendering directories.
-        allowed = {"job_id", "edition_id", "kind", "status", "created_at", "started_at", "finished_at", "label", "requested_by", "entry_count", "pdf_sha256", "error", "page_count"}
+        allowed = {"job_id", "edition_id", "kind", "status", "created_at", "started_at", "finished_at", "label", "requested_by", "entry_count", "pdf_sha256", "error", "page_count", "has_synthesis"}
         value = {key: item for key, item in job.items() if key in allowed}
         if job["status"] == "complete":
             prefix = "/artifacts/" + job["job_id"] + "/"
             value.update(pdf_url=prefix + "notebook.pdf", tex_url=prefix + "notebook.tex", manifest_url=prefix + "manifest.json", bundle_url=prefix + "source-bundle.json")
+            if job.get("has_synthesis"):
+                value.update(reading_url=prefix + "synthesis.pdf", synthesis_url=prefix + "syntheses.json")
         return value
 
     def get_job(self, job_id, public=True):

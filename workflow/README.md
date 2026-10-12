@@ -41,7 +41,17 @@ Local records and uploads are excluded from Git. The default data directory is `
 7. Open the saved entry, begin a correction, give the reason and save a new revision.
 8. Create another edition. Open both PDFs and the source history to compare them.
 
-Each save keeps supplied writing as entered. Students edit source records in the interface; generated LaTeX is an artifact. Corrections retain the original submission receipt, add a new system receipt and link to the preceding revision. The platform does not generate engineering explanations or retrospective summaries.
+Each entry save keeps supplied writing as entered. Students edit source records in the interface; generated LaTeX is an artifact. Corrections retain the original submission receipt, add a new system receipt and link to the preceding revision.
+
+## Read and synthesize related entries
+
+Selecting an issue opens its synthesis as the primary reading view. A synthesis connects the students' observations, decisions and reasons into one account, with short captions and inline original pictures. Source entries remain in the index. Import notes, technical identifiers, file fingerprints and history are expandable details.
+
+Use **Write synthesis** or **Edit synthesis** to save a combined account based on all current entries in that issue, including entries from different students. Every version pins its source entry revisions and records writing assistance. AI-assisted writing is labelled **For student review** and keeps that attribution after later edits. Each synthesis save creates a new version. New or corrected source entries mark the synthesis as needing an update; they do not silently rewrite it.
+
+This local app stores supplied synthesis writing and does not call an AI model. The historical ACM example was synthesized by Codex at the owner's request and entered through the editor. Automatic model generation is a future integration, not a shipped button.
+
+When a synthesis exists, PDF builds also produce a readable `synthesis.pdf`, available through **Read PDF**. It contains the combined account, supporting-entry references and selected pictures, with a draft label and no internal record IDs. The original-entry PDF and source/manifest files remain under **Files and sources**. Each edition pins both the synthesis and the original entries at request time. Old editions retain their bytes. Unsynthesized issues and outdated syntheses are explicitly identified in the reading PDF.
 
 ## Implementation boundaries
 
@@ -49,7 +59,7 @@ Identity is self-declared, not authenticated. The process binds to loopback and 
 
 Rendering runs in one local background worker. Completed artifacts survive restarts. An interrupted job is reported as failed with a retry message; this milestone does not provide a durable distributed queue. PNG/JPEG and UTF-8 code/text uploads are supported, with a 10 MiB limit. Uploaded text is displayed and rendered as source, never executed.
 
-The prototype does not yet collect coauthor/contributor lists, issue state changes, external-source credits, fabricated-part records or student-authored season/code summaries through the interface. The renderer already has contracts for those records; the next workflows must expose them explicitly rather than synthesize them. Accounts, team isolation, backup/restore, hosted storage and deployment are future milestones.
+The prototype does not yet collect coauthor lists within a single entry, issue state changes, external-source credit records, fabricated-part records or student-authored season/code summaries through the interface. Issue syntheses can combine entries from multiple students and name the source contributors. Accounts, team isolation, backup/restore, hosted storage, automatic model generation and deployment are future milestones.
 
 See [API.md](API.md) for the request contract, [DESIGN.md](DESIGN.md) for the owner's interface brief, and the [test report](../WORKFLOW_PROTOTYPE_TEST_REPORT.md) for executed evidence.
 
@@ -60,8 +70,9 @@ From this directory, with the renderer dependencies installed:
 ```sh
 PYTHONPATH=../notebook-renderer-poc/.deps:../notebook-renderer-poc:. python3 -m unittest discover -s tests -v
 PYTHONPATH=../notebook-renderer-poc/.deps:../notebook-renderer-poc:. python3 scripts/test_acceptance.py --output .test-output/acceptance
+PYTHONPATH=../notebook-renderer-poc/.deps:../notebook-renderer-poc:. python3 scripts/test_synthesis_acceptance.py --output .test-output/synthesis-acceptance
 ```
 
-The acceptance runner starts its own loopback server and uses the real compiler. Use a new output directory for each run. Set `NOTEBOOK_TECTONIC` if the compiler is not at the renderer's standard local path. The executed run passed all 13 checks with zero skips; the storage suite passed 14 tests and the renderer suite passed 44 tests.
+The acceptance runners start their own loopback servers and use the real compiler. Use a new output directory for each run. Set `NOTEBOOK_TECTONIC` if the compiler is not at the renderer's standard local path. The current storage suite passed 20 tests; the existing HTTP/compiler suite passed 13 checks and the synthesis suite passed four. The unchanged renderer's original suite passed 44 tests. See the [synthesis report](../SYNTHESIS_WORKFLOW_TEST_REPORT.md) for the executed reading-view checks.
 
 Saved examples are in [evidence/final-artifact-index.json](evidence/final-artifact-index.json). Each example contains its PDF, LaTeX, selected source bundle, raw capture requests, original assets, renderer snapshot and manifest. Earlier evidence is retained separately without changing its bytes. The reports may contain the original execution paths; the artifact indexes supply portable paths relative to `evidence/`.

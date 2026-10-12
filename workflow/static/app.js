@@ -1,4 +1,6 @@
 "use strict";
+import { renderEntryWriting, renderGallery } from "./presentation.js";
+import { synthesisView } from "./synthesis.js";
 
 const $ = (id) => document.getElementById(id);
 const detailFields = {
@@ -6,7 +8,7 @@ const detailFields = {
   test_configuration: "Configuration", test_results: "Results",
   decision_choice: "Chosen action", decision_basis: "Reasons and supporting evidence"
 };
-let notebook = { members: [], issues: [], entries: [], assets: [], editions: [], jobs: [] };
+let notebook = { members: [], issues: [], entries: [], assets: [], editions: [], jobs: [], syntheses: [] };
 let selectedIssue = null;
 let selectedEntry = null;
 let correctingEntry = null;
@@ -16,6 +18,8 @@ let uploading = false;
 let activeJobId = null;
 let jobTimer = null;
 let selectedMember = readPreference("notebook-test-member");
+const synthesis = synthesisView({ notebook: () => notebook, issue: () => selectedIssue,
+  member: () => selectedMember, request, refresh: refreshState, status, chooseEntry });
 
 function readPreference(key) {
   try { return localStorage.getItem(key) || ""; } catch { return ""; }
@@ -69,6 +73,7 @@ function memberRequired() {
 
 function discardEditor() {
   if (editorDirty && !window.confirm("Discard the unsaved changes in this entry form?")) return false;
+  if (!synthesis.close()) return false;
   editorDirty = false;
   return true;
 }
@@ -102,7 +107,7 @@ async function refreshState(initial = false) {
   refresh.textContent = "Refreshing…";
   try {
     notebook = await request("/api/state");
-    for (const key of ["members", "issues", "entries", "assets", "editions", "jobs"]) notebook[key] ||= [];
+    for (const key of ["members", "issues", "entries", "assets", "editions", "jobs", "syntheses"]) notebook[key] ||= [];
     if (!notebook.members.some((member) => member.member_id === selectedMember)) selectedMember = "";
     if (selectedIssue && !notebook.issues.some((issue) => issue.issue_id === selectedIssue)) selectedIssue = null;
     if (selectedEntry && !notebook.entries.some((entry) => entry.entry_id === selectedEntry)) selectedEntry = null;
@@ -110,10 +115,13 @@ async function refreshState(initial = false) {
     $("notebook-count").textContent = `${notebook.issues.length} ${notebook.issues.length === 1 ? "issue" : "issues"} · ${notebook.entries.length} ${notebook.entries.length === 1 ? "entry" : "entries"} in the current notebook`;
     if (!notebook.runtime_ready) status("Writing and saving are available. PDF building needs the local renderer runtime to be set up.");
     if (initial) {
+      selectedIssue = notebook.issues[0]?.issue_id || null;
+      if (selectedIssue) chooseIssue(selectedIssue);
       const unfinished = notebook.jobs.find((job) => ["queued", "running"].includes(job.status));
       if (unfinished) watchJob(unfinished);
     }
     if (selectedEntry && $("entry-form").hidden) renderEntry();
+    else if (selectedIssue && $("entry-form").hidden && !synthesis.isEditing()) showSynthesis();
     return true;
   } catch (error) {
     status(error.message, true);
@@ -165,7 +173,7 @@ function renderIndexes() {
 
 function renderIssueContext() {
   const issue = notebook.issues.find((record) => record.issue_id === selectedIssue);
-  $("issue-context").hidden = !issue;
+  $("issue-context").hidden = !issue || (!selectedEntry && $("entry-form").hidden);
   if (issue) {
     $("context-title").textContent = issue.title;
     $("context-purpose").textContent = issue.purpose;
@@ -177,9 +185,18 @@ function chooseIssue(id) {
   selectedIssue = id; selectedEntry = null; correctingEntry = null;
   $("entry-form").hidden = true;
   $("entry-detail").hidden = true;
-  $("workspace-empty").hidden = false;
+  $("workspace-empty").hidden = true;
   $("evidence-feedback").hidden = true;
   renderIndexes(); updateAvailability();
+  showSynthesis();
+}
+
+function showSynthesis() {
+  $("workspace-empty").hidden = true;
+  $("entry-detail").hidden = true;
+  $("issue-context").hidden = true;
+  $("synthesis-purpose").textContent = notebook.issues.find((issue) => issue.issue_id === selectedIssue)?.purpose || "";
+  synthesis.render();
 }
 
 function chooseEntry(id) {
@@ -207,10 +224,16 @@ function renderEntry() {
   const metadata = $("detail-metadata"); metadata.replaceChildren();
   metadataPair(metadata, "Writer", authorNames(entry));
   metadataPair(metadata, "Work date", entryDate(entry));
-  metadataPair(metadata, "First received", receivedDate(entry.submitted_at));
-  metadataPair(metadata, "Revision received", receivedDate(entry.revision_received_at));
-  metadataPair(metadata, "Source revision", entry.source_revision);
-  $("detail-body").textContent = entry.body;
+  const technical = $("detail-technical"); technical.replaceChildren();
+  metadataPair(technical, "First received", receivedDate(entry.submitted_at));
+  metadataPair(technical, "Revision received", receivedDate(entry.revision_received_at));
+  metadataPair(technical, "Source revision", entry.source_revision);
+  $("record-details").open = false;
+  $("detail-assets").open = false;
+  renderEntryWriting($("detail-body"), entry.body);
+  const draft = notebook.syntheses.find((item) => item.issue_id === entry.primary_issue);
+  renderGallery($("detail-gallery"), (entry.assets || []).map((id) => ({ asset_id: id,
+    caption: draft?.figures.find((figure) => figure.asset_id === id)?.caption || notebook.assets.find((asset) => asset.asset_id === id)?.caption })), notebook.assets);
   const extra = $("detail-extra"); extra.replaceChildren();
   for (const [key, label] of Object.entries(detailFields)) {
     if (entry[key] === undefined || entry[key] === "") continue;
@@ -280,9 +303,13 @@ function renderEditions() {
 }
 
 function addArtifactLinks(container, job) {
-  for (const [label, key] of [["Open PDF", "pdf_url"], ["LaTeX", "tex_url"], ["Manifest", "manifest_url"], ["Source snapshot", "bundle_url"]]) {
-    if (job[key]) container.append(artifactLink(label, job[key]));
+  container.append(artifactLink(job.reading_url ? "Read PDF" : "Original-entry PDF", job.reading_url || job.pdf_url));
+  const details = node("details", undefined, "artifact-details"); details.append(node("summary", "Files and sources"));
+  const links = node("div", undefined, "artifact-links");
+  for (const [label, key] of [["Original-entry PDF", "pdf_url"], ["LaTeX", "tex_url"], ["Manifest", "manifest_url"], ["Source snapshot", "bundle_url"], ["Synthesis snapshot", "synthesis_url"]]) {
+    if (job[key]) links.append(artifactLink(label, job[key]));
   }
+  details.append(links); container.append(details);
 }
 
 function editorType() {
@@ -303,7 +330,7 @@ function openEditor(entry = null) {
   correctingEntry = entry;
   attachedAssets = [...(entry?.assets || [])];
   $("editor-title").textContent = entry ? "Correct this entry" : "New entry";
-  $("editor-kind").textContent = entry ? `Correction of ${entry.source_revision}` : "Student writing";
+  $("editor-kind").textContent = entry ? "Correction to a saved entry" : "Student writing";
   $("correction-notice").hidden = !entry;
   $("correction-reason-field").hidden = !entry;
   $("correction-reason").required = Boolean(entry);
@@ -318,6 +345,7 @@ function openEditor(entry = null) {
   feedback($("entry-feedback"), ""); feedback($("upload-feedback"), "");
   renderAssetList($("pending-assets"), attachedAssets, true);
   form.hidden = false;
+  renderIssueContext();
   $("entry-detail").hidden = true;
   $("workspace-empty").hidden = true;
   $("evidence-feedback").hidden = true;
@@ -531,6 +559,7 @@ async function addIssue(event) {
 $("member-select").addEventListener("change", () => {
   selectedMember = $("member-select").value; savePreference("notebook-test-member", selectedMember);
   updateAvailability(); $("correct-entry").disabled = !selectedMember;
+  if (!$("synthesis-panel").hidden) synthesis.render();
   if (selectedMember) status("Selected writer updated. Saved source revisions keep their original attribution.");
 });
 $("add-student").addEventListener("click", () => { $("student-form").reset(); feedback($("student-form").querySelector(".form-feedback"), ""); $("student-dialog").showModal(); });
@@ -547,7 +576,7 @@ $("correct-entry").addEventListener("click", () => openEditor(notebook.entries.f
 $("cancel-entry").addEventListener("click", () => {
   if (!discardEditor()) return;
   $("entry-form").hidden = true;
-  if (selectedEntry) renderEntry(); else $("workspace-empty").hidden = false;
+  if (selectedEntry) renderEntry(); else showSynthesis();
   $("new-entry").focus();
 });
 $("entry-form").addEventListener("input", () => { editorDirty = true; });
@@ -557,6 +586,7 @@ $("unknown-date").addEventListener("change", dateMode);
 $("upload-asset").addEventListener("click", uploadAsset);
 $("entry-search").addEventListener("input", renderIndexes);
 $("history-panel").addEventListener("toggle", loadHistory);
+$("show-synthesis").addEventListener("click", () => chooseIssue(selectedIssue));
 $("preview-notebook").addEventListener("click", requestPreview);
 $("create-edition").addEventListener("click", () => { if (!memberRequired()) return; $("edition-form").reset(); feedback($("edition-form").querySelector(".form-feedback"), ""); $("edition-dialog").showModal(); });
 $("cancel-edition").addEventListener("click", () => $("edition-dialog").close());
@@ -570,5 +600,5 @@ $("refresh-state").addEventListener("click", async () => {
     else { const unfinished = notebook.jobs.find((job) => ["queued", "running"].includes(job.status)); if (unfinished) watchJob(unfinished); }
   }
 });
-window.addEventListener("beforeunload", (event) => { if (editorDirty) { event.preventDefault(); event.returnValue = ""; } });
+window.addEventListener("beforeunload", (event) => { if (editorDirty || synthesis.dirty()) { event.preventDefault(); event.returnValue = ""; } });
 refreshState(true);

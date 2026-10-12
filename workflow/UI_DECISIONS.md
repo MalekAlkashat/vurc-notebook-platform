@@ -23,6 +23,19 @@ Design read before generation: a notebook workbench for VURC students, compact u
 - Reduced-width screens stack the writing surface below two compact index panes, with wrapping text and controls at least 44 pixels high. There is no entrance or scrolling animation.
 - Missing evidence is displayed as a question after a saved entry, rather than silently fabricating test detail or claiming judging quality.
 
+## Combined reading view
+
+The owner requested that scattered student entries be reorganized into new coherent writing and that technical bookkeeping be removed from the main reading surface.
+
+- Selecting an issue opens the combined account, making the design's progression the focal point. Original entries remain one click away in the source index.
+- A plain AI-assisted / student-review label explains authorship without a promotional badge. Source names and entry counts identify the evidence behind the writing.
+- Pictures use their original aspect ratios and short editorial captions. A two-column gallery on desktop becomes one column on mobile; each picture opens the original file.
+- Original reports render a small safe Markdown vocabulary using DOM text nodes. Imported provenance notes, receipts, revisions and file fingerprints sit in expandable sections to preserve evidence while keeping reading concise.
+- Synthesis editing is a separate form and version history. It reorganizes supplied ideas without changing the original source record or disguising AI assistance as student writing.
+- A new or corrected entry produces a visible update request. The reader can distinguish the current working account from a retained edition.
+- Read PDF is the primary export when a synthesis exists. Technical files and the original-entry PDF are grouped under Files and sources.
+- The readable PDF starts with the actual design title and human source references. It omits the prototype season header, internal identifiers and empty archive pages because those obscure the account being reviewed.
+
 ## Delivery gate evidence
 
 The mandatory antislop Delivery Gate was executed after integration. The [gate report](UI_GATE.md), [browser record](evidence/browser-checks.json), [desktop screenshot](evidence/workbench-desktop.png) and [mobile screenshot](evidence/workbench-mobile.png) record the evidence.

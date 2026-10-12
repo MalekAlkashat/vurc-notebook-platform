@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Notebook workbench</title>
   <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+  <script src="/app.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#workspace">Skip to notebook workspace</a>
@@ -33,20 +33,43 @@
         </form>
       </section>
       <section class="entry-index">
-        <div class="section-heading"><h2>Entries</h2><button id="new-entry" class="quiet" type="button" disabled>Write entry</button></div>
+        <div class="section-heading"><h2>Source entries</h2><button id="new-entry" class="quiet" type="button" disabled>Write entry</button></div>
         <label class="sr-only" for="entry-search">Filter entries by title or writing</label><input id="entry-search" type="search" placeholder="Filter entries" autocomplete="off">
         <ul id="entry-list" class="index-list"><li class="empty">Loading entries…</li></ul>
       </section>
     </aside>
     <main id="workspace" class="workspace" tabindex="-1">
-      <section id="issue-context" class="issue-context" hidden><p class="overline">Current issue</p><h2 id="context-title"></h2><p id="context-purpose" class="source-text"></p></section>
+      <section id="issue-context" class="issue-context" hidden><div class="section-heading"><div><p class="overline">Current issue</p><h2 id="context-title"></h2></div><button id="show-synthesis" type="button">Read synthesis</button></div><details class="reading-details"><summary>Issue notes</summary><p id="context-purpose" class="source-text"></p></details></section>
+      <section id="synthesis-panel" hidden aria-label="Issue synthesis">
+        <div class="record-heading"><div><p id="synthesis-status" class="overline">Issue synthesis</p><h2 id="synthesis-title">Bring the entries together</h2></div><button id="edit-synthesis" type="button">Write synthesis</button></div>
+        <p id="synthesis-empty" class="empty">Use the entries to explain the problem, the choices and how the design developed. A synthesis combines the ideas into one readable account. The originals stay available as sources.</p>
+        <div id="synthesis-reading" hidden>
+          <p id="synthesis-byline" class="reading-byline"></p>
+          <p id="synthesis-stale" class="correction-notice" hidden>New or revised entries are available. Review and update this synthesis to include them.</p>
+          <div id="synthesis-body" class="entry-writing"></div>
+          <div id="synthesis-figures" class="figure-gallery"></div>
+          <details class="reading-details"><summary>Supporting entries and issue notes</summary><ol id="synthesis-sources" class="source-list"></ol><p id="synthesis-purpose" class="field-help source-text"></p></details>
+          <details id="synthesis-version-history" class="reading-details"><summary>Previous synthesis versions</summary><div id="synthesis-revisions"></div></details>
+        </div>
+      </section>
+      <form id="synthesis-editor" hidden>
+        <div class="record-heading"><div><p class="overline">Working draft</p><h2>Bring the ideas together</h2></div><button id="cancel-synthesis" type="button">Cancel</button></div>
+        <p class="field-help">Reorganize and connect what the sources say. Preserve the reasons, uncertainties and changes of direction. This editor saves supplied writing; it does not call an AI model.</p>
+        <p id="synthesis-editor-sources" class="field-help"></p>
+        <label for="synthesis-edit-title">Synthesis title</label><input id="synthesis-edit-title" required maxlength="300">
+        <label for="synthesis-authorship">Writing assistance</label><select id="synthesis-authorship"><option value="ai_assisted">AI-assisted draft</option><option value="student_written">Written by students</option></select>
+        <label for="synthesis-edit-body">Combined account</label><textarea id="synthesis-edit-body" class="writing-input" rows="14" required maxlength="50000"></textarea>
+        <details class="reading-details"><summary>Picture captions</summary><p class="field-help">Add a short caption to include a picture in the synthesis. Leave blank to keep it only with the original entry.</p><div id="synthesis-edit-figures"></div></details>
+        <div class="editor-footer"><button id="save-synthesis" type="submit" class="primary">Save synthesis</button><p id="synthesis-feedback" class="form-feedback" role="status"></p></div>
+      </form>
       <section id="workspace-empty" class="workspace-empty"><h2>Record the work as it happens</h2><p>Choose a student and create an issue, then add a dated entry. Saved revisions stay in the source history. A PDF preview assembles the current entries; a fixed edition keeps the revisions chosen when you create it.</p></section>
       <section id="entry-detail" hidden aria-label="Selected entry">
         <div class="record-heading"><div><p id="detail-kind" class="overline"></p><h2 id="detail-title"></h2></div><button id="correct-entry" type="button">Record a correction</button></div>
         <dl id="detail-metadata" class="metadata"></dl>
-        <div id="detail-body" class="entry-writing source-text"></div>
-        <div id="detail-extra"></div>
-        <section id="detail-assets" class="attachments" hidden><h3>Original attachments</h3><ul id="detail-asset-list" class="attachment-list"></ul></section>
+        <div id="detail-body" class="entry-writing"></div>
+        <div id="detail-gallery" class="figure-gallery"></div>
+        <details id="record-details" class="reading-details"><summary>Record details</summary><dl id="detail-technical" class="metadata"></dl><div id="detail-extra"></div></details>
+        <details id="detail-assets" class="reading-details" hidden><summary>Original files and verification details</summary><ul id="detail-asset-list" class="attachment-list"></ul></details>
         <details id="history-panel" class="history-panel"><summary>Source revision history</summary><div id="revision-list"><p class="empty">Open history to load the saved revisions.</p></div></details>
       </section>
       <form id="entry-form" hidden>

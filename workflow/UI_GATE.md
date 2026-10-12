@@ -1,5 +1,7 @@
 # Interface delivery gate
 
+The combined reading workflow was additionally checked on 2026-10-12. Its scoped PASS report, executed tests and control walkthrough are in [SYNTHESIS_WORKFLOW_TEST_REPORT.md](../SYNTHESIS_WORKFLOW_TEST_REPORT.md). The original milestone evidence below is retained as the baseline.
+
 2026-10-12. Scope: the implemented local prototype and recorded desktop/mobile states. The owner chose during-build application and a compact workbench. Evidence: [decisions](UI_DECISIONS.md), [browser scenarios](evidence/browser-checks.json), [desktop image](evidence/workbench-desktop.png), [mobile image](evidence/workbench-mobile.png), [end-to-end tests](evidence/final-http-acceptance.json). PASS is limited to these checks; it does not imply production or accessibility certification.
 
 ## Hard gate

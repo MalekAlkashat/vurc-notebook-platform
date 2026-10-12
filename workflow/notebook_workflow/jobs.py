@@ -11,6 +11,7 @@ from notebook_poc.build import PROJECT, build, write_json
 from notebook_poc.contracts import GROUP_IDS
 
 from .common import utc_now
+from .reading_pdf import build_reading_pdf
 
 
 def runtime_ready():
@@ -67,14 +68,27 @@ class RenderWorker:
         if hashlib.sha256(input_bytes).hexdigest() != job["input_bundle_sha256"]:
             raise ValueError("Queued source bundle changed after request-time selection.")
         bundle = json.loads(input_bytes)
+        drafts = []
+        if job.get("synthesis_sha256"):
+            draft_bytes = (snapshot / "syntheses.json").read_bytes()
+            if hashlib.sha256(draft_bytes).hexdigest() != job["synthesis_sha256"]:
+                raise ValueError("Queued synthesis changed after request-time selection.")
+            drafts = json.loads(draft_bytes)
         requests = [record["capture_request"] for group in GROUP_IDS for record in bundle[group]]
         requests += [asset["capture_request"] for asset in bundle["assets"]]
         requests.append(job["capture_request"])
+        for draft in drafts:
+            requests.extend([draft["capture_request"], draft["original_payload"]])
         for reference in requests:
             path = (snapshot / reference["path"]).resolve()
             if not path.is_relative_to(snapshot.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest() != reference["sha256"]:
                 raise ValueError("Queued original request bytes changed after capture.")
         output = build(snapshot / "bundle.json", job["edition_id"], directory / "output", offline=True, publication=False)
+        reading_check = None
+        if drafts:
+            shutil.copy2(snapshot / "syntheses.json", output / "syntheses.json")
+            shutil.copytree(snapshot / "syntheses", output / "syntheses")
+            reading_check = build_reading_pdf(output, bundle, drafts)
         # Preserve exact HTTP JSON bytes as additional frozen capture evidence.
         # Baseline renderer snapshots are untouched; this job's files are still
         # private to the worker until the database marks the job complete.
@@ -87,6 +101,11 @@ class RenderWorker:
                 request_hashes[str(path.relative_to(output))] = hashlib.sha256(path.read_bytes()).hexdigest()
         manifest_path = output / "manifest.json"
         manifest = json.loads(manifest_path.read_text())
+        if drafts:
+            manifest["synthesis_versions"] = [{"issue_id": draft["issue_id"], "revision": draft["source_revision"],
+                                                "sources": draft["sources"], "stale": draft["stale"]} for draft in drafts]
+            for name in ("synthesis.pdf", "synthesis.tex", "syntheses.json"):
+                manifest["artifacts"][name] = hashlib.sha256((output / name).read_bytes()).hexdigest()
         manifest["workflow"] = {"kind": job["kind"], "job_id": job["job_id"], "label": job["label"],
                                 "capture_request_files": request_hashes, "capture_mode": "local_workflow_test",
                                 "identity": "Self-declared student identity, not authenticated",
@@ -97,6 +116,8 @@ class RenderWorker:
         if any(hashlib.sha256((output / locator).read_bytes()).hexdigest() != digest for locator, digest in request_hashes.items()):
             raise ValueError("Frozen capture request bytes changed.")
         verification["checks"].append({"id": "WORKFLOW-RAW-CAPTURE", "result": "PASS", "files": len(request_hashes)})
+        if reading_check:
+            verification["checks"].append({"id": "WORKFLOW-SYNTHESIS-TEXT", **reading_check})
         write_json(verification_path, verification)
         # verification.json wasn't listed in the renderer's manifest at build time;
         # include the final workflow check rather than leaving an untracked result.
