@@ -1,0 +1,35 @@
+{
+  "entry_id": "TEST-STRESS-E1",
+  "source_revision": "TEST-STRESS-E1-r1",
+  "submitted_at": "2026-10-09T18:00:00+03:00",
+  "revision_received_at": "2026-10-09T18:00:00+03:00",
+  "test_only": true,
+  "record_status": "eligible",
+  "title": "TEST ONLY long-table test",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "contributors": [],
+  "primary_issue": "TEST-issue-roller",
+  "related_issues": [],
+  "entry_type": "test",
+  "work_time": {
+    "precision": "date_only",
+    "reported_label": "2026-10-09",
+    "start": "2026-10-09",
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "on_time",
+  "body": "TEST ONLY all 55 observations below are invented layout stress values. No actual experiment was conducted.\n\n| Run | Fixture condition | Fictional displacement (mm) |\n| --- | --- | --- |\n| 01 | synthetic configuration 1 | 1.0 |\n| 02 | synthetic configuration 2 | 2.0 |\n| 03 | synthetic configuration 3 | 3.0 |\n| 04 | synthetic configuration 1 | 4.0 |\n| 05 | synthetic configuration 2 | 5.0 |\n| 06 | synthetic configuration 3 | 6.0 |\n| 07 | synthetic configuration 1 | 0.0 |\n| 08 | synthetic configuration 2 | 1.0 |\n| 09 | synthetic configuration 3 | 2.0 |\n| 10 | synthetic configuration 1 | 3.0 |\n| 11 | synthetic configuration 2 | 4.0 |\n| 12 | synthetic configuration 3 | 5.0 |\n| 13 | synthetic configuration 1 | 6.0 |\n| 14 | synthetic configuration 2 | 0.0 |\n| 15 | synthetic configuration 3 | 1.0 |\n| 16 | synthetic configuration 1 | 2.0 |\n| 17 | synthetic configuration 2 | 3.0 |\n| 18 | synthetic configuration 3 | 4.0 |\n| 19 | synthetic configuration 1 | 5.0 |\n| 20 | synthetic configuration 2 | 6.0 |\n| 21 | synthetic configuration 3 | 0.0 |\n| 22 | synthetic configuration 1 | 1.0 |\n| 23 | synthetic configuration 2 | 2.0 |\n| 24 | synthetic configuration 3 | 3.0 |\n| 25 | synthetic configuration 1 | 4.0 |\n| 26 | synthetic configuration 2 | 5.0 |\n| 27 | synthetic configuration 3 | 6.0 |\n| 28 | synthetic configuration 1 | 0.0 |\n| 29 | synthetic configuration 2 | 1.0 |\n| 30 | synthetic configuration 3 | 2.0 |\n| 31 | synthetic configuration 1 | 3.0 |\n| 32 | synthetic configuration 2 | 4.0 |\n| 33 | synthetic configuration 3 | 5.0 |\n| 34 | synthetic configuration 1 | 6.0 |\n| 35 | synthetic configuration 2 | 0.0 |\n| 36 | synthetic configuration 3 | 1.0 |\n| 37 | synthetic configuration 1 | 2.0 |\n| 38 | synthetic configuration 2 | 3.0 |\n| 39 | synthetic configuration 3 | 4.0 |\n| 40 | synthetic configuration 1 | 5.0 |\n| 41 | synthetic configuration 2 | 6.0 |\n| 42 | synthetic configuration 3 | 0.0 |\n| 43 | synthetic configuration 1 | 1.0 |\n| 44 | synthetic configuration 2 | 2.0 |\n| 45 | synthetic configuration 3 | 3.0 |\n| 46 | synthetic configuration 1 | 4.0 |\n| 47 | synthetic configuration 2 | 5.0 |\n| 48 | synthetic configuration 3 | 6.0 |\n| 49 | synthetic configuration 1 | 0.0 |\n| 50 | synthetic configuration 2 | 1.0 |\n| 51 | synthetic configuration 3 | 2.0 |\n| 52 | synthetic configuration 1 | 3.0 |\n| 53 | synthetic configuration 2 | 4.0 |\n| 54 | synthetic configuration 3 | 5.0 |\n| 55 | synthetic configuration 1 | 6.0 |",
+  "assets": [
+    "TEST-wide-image",
+    "TEST-captionless-image"
+  ],
+  "credits": [],
+  "relationships": [],
+  "test_question": "TEST ONLY does a 55-row fixture table paginate legibly?",
+  "test_method": "TEST ONLY fabricate a numbered table for renderer testing; no engineering method is asserted.",
+  "test_configuration": "TEST ONLY synthetic configuration labels 1–3.",
+  "test_results": "TEST ONLY fictional values in the 55-row body table; mm column units are printed."
+}

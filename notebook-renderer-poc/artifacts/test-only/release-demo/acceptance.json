@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "id": "UNIT",
+      "result": "PASS",
+      "skipped": 0,
+      "tests": 44
+    },
+    {
+      "id": "A-UNCHANGED-AFTER-B",
+      "result": "PASS",
+      "sha256": "311044acb620a6d1a8ba619a63c4a18b7df0aa8b9970b3241751907ef125d65c"
+    },
+    {
+      "id": "FROZEN-REPLACEMENT-REJECTED",
+      "result": "PASS"
+    },
+    {
+      "byte_identical_pdf": true,
+      "id": "SELF-CONTAINED-REBUILD",
+      "result": "PASS"
+    },
+    {
+      "id": "CORRECTION-HISTORY-VISIBLE",
+      "result": "PASS"
+    },
+    {
+      "id": "TAMPER-MEDIA-REJECTED",
+      "result": "PASS"
+    },
+    {
+      "id": "TAMPER-FONTS-REJECTED",
+      "result": "PASS"
+    },
+    {
+      "id": "BOTH-SUMMARY-PROFILES",
+      "result": "PASS"
+    },
+    {
+      "id": "OVERLONG-SUMMARY-REJECTED",
+      "result": "PASS"
+    }
+  ],
+  "editions": {
+    "a": "/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/edition-a",
+    "b": "/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/edition-b"
+  },
+  "limits": [
+    "Fictional inputs do not prove real student authorship or event compliance.",
+    "This is an offline renderer; no student capture application is implemented."
+  ],
+  "ok": true,
+  "visual_review": "PASS: 55 notebook pages and 9 standalone summary pages covered; see visual-review.json"
+}

@@ -1,0 +1,30 @@
+{
+  "summary_id": "TEST-code-summary-B",
+  "source_revision": "TEST-code-summary-B-r1",
+  "submitted_at": "2026-10-12T15:00:00+03:00",
+  "revision_received_at": "2026-10-12T15:00:00+03:00",
+  "test_only": true,
+  "summary_type": "code",
+  "authors": [
+    "TEST-member-C"
+  ],
+  "body": "TEST ONLY fictional code summary for event B. The exact attachment TEST-code-file contains a synthetic target clamp and five timed values. We have not measured physical robot performance. This fixture demonstrates student-text preservation and a pinned code reference.",
+  "source_entry_ids": [
+    "TEST-CODE-E1"
+  ],
+  "highlights": [
+    {
+      "entry_id": "TEST-CODE-E1",
+      "source_revision": "TEST-CODE-E1-r1"
+    }
+  ],
+  "code_references": [
+    {
+      "asset_id": "TEST-code-file",
+      "path": "assets/fictional-controller.cpp",
+      "sha256": "c4f19b49e9b2a7e4e0db85ef309be6ec3eac9110103bb1bb69856e6e1d490d1f",
+      "source_revision": "TEST-CODE-r1",
+      "locator": "assets/fictional-controller.cpp"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "method": "Perceptual-hash nearest-page comparison across all239 author and246 official low-resolution renders, followed by five enlarged visual page-pair checks.",
+  "same_number_best_matches": 232,
+  "author_pages_compared": 239,
+  "official_extra_pdf_pages": [
+    [
+      240,
+      246
+    ]
+  ],
+  "visually_confirmed_updated_pages": [
+    3,
+    137,
+    139
+  ],
+  "counting": "Same notebook corpus; never count editions as independent practice observations."
+}

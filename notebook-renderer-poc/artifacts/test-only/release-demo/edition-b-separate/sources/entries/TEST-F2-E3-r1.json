@@ -1,0 +1,43 @@
+{
+  "entry_id": "TEST-F2-E3",
+  "source_revision": "TEST-F2-E3-r1",
+  "submitted_at": "2026-10-05T15:00:00+03:00",
+  "revision_received_at": "2026-10-05T15:00:00+03:00",
+  "record_status": "eligible",
+  "title": "Gap change",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "primary_issue": "TEST-issue-roller",
+  "related_issues": [],
+  "entry_type": "update",
+  "work_time": {
+    "precision": "date_only",
+    "reported_label": "2026-10-05",
+    "start": "2026-10-05",
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "unknown",
+  "body": "We moved the rail 2 mm away from the roller.",
+  "assets": [],
+  "credits": [],
+  "relationships": [
+    {
+      "type": "changes",
+      "target_id": "TEST-F2-E1",
+      "basis": "fixture:TEST-F2-E3",
+      "target_revision": "TEST-F2-E1-r1",
+      "target_kind": "entry"
+    },
+    {
+      "type": "follows",
+      "target_id": "TEST-F2-E2",
+      "basis": "fixture:TEST-F2-E3",
+      "target_revision": "TEST-F2-E2-r1",
+      "target_kind": "entry"
+    }
+  ],
+  "test_only": true,
+  "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook."
+}

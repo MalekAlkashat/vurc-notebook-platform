@@ -1,0 +1,36 @@
+{
+  "entry_id": "TEST-F2-E2",
+  "source_revision": "TEST-F2-E2-r1",
+  "submitted_at": "2026-10-04T15:00:00+03:00",
+  "revision_received_at": "2026-10-04T15:00:00+03:00",
+  "original_payload": "fixture:TEST-F2-E2",
+  "record_status": "captured",
+  "title": "Gap decision",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "primary_issue": "TEST-issue-roller",
+  "related_issues": [],
+  "entry_type": "decision",
+  "work_time": {
+    "precision": "date_only",
+    "reported_label": "2026-10-04",
+    "start": "2026-10-04",
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "unknown",
+  "body": "We will move the rail 2 mm away from the roller and repeat the three runs.",
+  "assets": [],
+  "credits": [],
+  "relationships": [
+    {
+      "type": "supports",
+      "target_id": "TEST-F2-E1",
+      "basis": "fixture:TEST-F2-E2",
+      "target_revision": "TEST-F2-E1-r1"
+    }
+  ],
+  "decision_choice": "Move the rail 2 mm away; committed.",
+  "decision_basis": "Two of three runs jammed. We chose a gap change before replacing the roller."
+}

@@ -1,0 +1,144 @@
+[
+  {
+    "entry_id": "TEST-F1-E1",
+    "template": "templates/base-entry.md",
+    "section": "S06",
+    "issue_view": "S05 links only",
+    "eligible": true,
+    "flags": [],
+    "relationships": [
+      {
+        "type": "supports",
+        "target_id": "TEST-F1-photo",
+        "basis": "fixture:TEST-F1-E1"
+      }
+    ],
+    "verbatim_body": "The roller rubbed the left rail once. We have not measured the gap."
+  },
+  {
+    "entry_id": "TEST-F2-E1",
+    "template": "templates/test-entry.md",
+    "section": "S06",
+    "issue_view": "S05 links only",
+    "eligible": true,
+    "flags": [],
+    "relationships": [],
+    "verbatim_body": "Three runs: 2 jams and 1 clear pass."
+  },
+  {
+    "entry_id": "TEST-F2-E2",
+    "template": "templates/decision-entry.md",
+    "section": "S06",
+    "issue_view": "S05 links only",
+    "eligible": true,
+    "flags": [],
+    "relationships": [
+      {
+        "type": "supports",
+        "target_id": "TEST-F2-E1",
+        "basis": "fixture:TEST-F2-E2",
+        "target_revision": "TEST-F2-E1-r1"
+      }
+    ],
+    "verbatim_body": "We will move the rail 2 mm away from the roller and repeat the three runs."
+  },
+  {
+    "entry_id": "TEST-F2-E3",
+    "template": "templates/base-entry.md",
+    "section": "S06",
+    "issue_view": "S05 links only",
+    "eligible": true,
+    "flags": [],
+    "relationships": [
+      {
+        "type": "changes",
+        "target_id": "TEST-F2-E1",
+        "basis": "fixture:TEST-F2-E3",
+        "target_revision": "TEST-F2-E1-r1"
+      },
+      {
+        "type": "follows",
+        "target_id": "TEST-F2-E2",
+        "basis": "fixture:TEST-F2-E3",
+        "target_revision": "TEST-F2-E2-r1"
+      }
+    ],
+    "verbatim_body": "We moved the rail 2 mm away from the roller."
+  },
+  {
+    "entry_id": "TEST-F2-E4",
+    "template": "templates/test-entry.md",
+    "section": "S06",
+    "issue_view": "S05 links only",
+    "eligible": true,
+    "flags": [],
+    "relationships": [
+      {
+        "type": "retests",
+        "target_id": "TEST-F2-E1",
+        "basis": "fixture:TEST-F2-E4",
+        "target_revision": "TEST-F2-E1-r1"
+      },
+      {
+        "type": "tests",
+        "target_id": "TEST-F2-E3",
+        "basis": "fixture:TEST-F2-E4",
+        "target_revision": "TEST-F2-E3-r1"
+      }
+    ],
+    "verbatim_body": "Three runs: all clear. We have not tried a different object."
+  },
+  {
+    "entry_id": "TEST-F3-E0",
+    "template": "templates/base-entry.md",
+    "section": "S06",
+    "issue_view": "S05 links only",
+    "eligible": true,
+    "flags": [],
+    "relationships": [],
+    "verbatim_body": "The battery indicator was green during the run."
+  },
+  {
+    "entry_id": "TEST-F3-E1",
+    "template": "templates/test-entry.md",
+    "section": "S06",
+    "issue_view": "S05 links only",
+    "eligible": false,
+    "flags": [
+      [
+        "VI05",
+        "integrity",
+        "Referenced upload incomplete"
+      ],
+      [
+        "VE03",
+        "evidence",
+        "No student caption"
+      ],
+      [
+        "VE01",
+        "evidence",
+        "Test field not reported: test_method"
+      ],
+      [
+        "VE01",
+        "evidence",
+        "Test field not reported: test_configuration"
+      ],
+      [
+        "VE04",
+        "evidence",
+        "Conflicting attributed observation requires student clarification"
+      ]
+    ],
+    "relationships": [
+      {
+        "type": "follows",
+        "target_id": "TEST-F3-E0",
+        "basis": "fixture:TEST-F3-E1",
+        "target_revision": "TEST-F3-E0-r1"
+      }
+    ],
+    "verbatim_body": "I think the battery was low during that run. I do not remember which battery we used."
+  }
+]

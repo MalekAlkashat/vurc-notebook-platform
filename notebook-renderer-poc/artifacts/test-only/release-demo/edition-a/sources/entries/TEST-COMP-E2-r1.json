@@ -1,0 +1,52 @@
+{
+  "entry_id": "TEST-COMP-E2",
+  "source_revision": "TEST-COMP-E2-r1",
+  "submitted_at": "2026-10-12T18:00:00+03:00",
+  "revision_received_at": "2026-10-12T18:00:00+03:00",
+  "test_only": true,
+  "record_status": "eligible",
+  "title": "TEST ONLY second event recap",
+  "authors": [
+    "TEST-member-B",
+    "TEST-member-C"
+  ],
+  "contributors": [],
+  "primary_issue": "TEST-issue-planning",
+  "related_issues": [],
+  "entry_type": "competition",
+  "work_time": {
+    "precision": "date_only",
+    "reported_label": "2026-10-12",
+    "start": "2026-10-12",
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "on_time",
+  "body": "TEST ONLY fictional event B recap. This event uses revised summaries and an updated current-use credit record. Event A retains its earlier versions. The new issue overview records reopening; the first closure remains in the issue history.",
+  "assets": [],
+  "credits": [],
+  "relationships": [
+    {
+      "type": "supports",
+      "target_id": "TEST-season-B",
+      "target_kind": "summary",
+      "basis": "TEST ONLY literal fixture relationship",
+      "target_revision": "TEST-season-B-r1"
+    },
+    {
+      "type": "supports",
+      "target_id": "TEST-code-summary-B",
+      "target_kind": "summary",
+      "basis": "TEST ONLY literal fixture relationship",
+      "target_revision": "TEST-code-summary-B-r1"
+    },
+    {
+      "type": "follows",
+      "target_id": "TEST-COMP-E1",
+      "target_kind": "entry",
+      "basis": "TEST ONLY literal fixture relationship",
+      "target_revision": "TEST-COMP-E1-r1"
+    }
+  ],
+  "competition_context": "TEST-EVENT-B, fictional event on 2026-10-12"
+}

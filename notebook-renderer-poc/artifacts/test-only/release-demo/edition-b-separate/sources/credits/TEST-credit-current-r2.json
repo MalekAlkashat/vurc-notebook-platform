@@ -1,0 +1,16 @@
+{
+  "credit_id": "TEST-credit-current",
+  "source_revision": "TEST-credit-current-r2",
+  "submitted_at": "2026-10-02T18:00:00+03:00",
+  "revision_received_at": "2026-10-11T18:00:00+03:00",
+  "test_only": true,
+  "authors": [
+    "TEST-member-C"
+  ],
+  "source": "TEST ONLY fictional controller tutorial; no real external source is asserted.",
+  "student_use_note": "TEST ONLY the same fictional tutorial remains used in synthetic controller version TEST-CODE-r1; this attribution adds the exact attachment ID TEST-code-file.",
+  "current_use": true,
+  "related_entry_ids": [
+    "TEST-CODE-E1"
+  ]
+}

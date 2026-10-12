@@ -1,0 +1,27 @@
+# VURC notebook platform
+
+An issue and entry based engineering notebook platform, beginning with a verified LaTeX/PDF renderer. Student records are the source of truth. New knowledge is recorded in later entries; attributed corrections retain earlier source revisions. A generated edition pins its sources and artifacts instead of changing when new entries arrive.
+
+## Current checkpoint
+
+The initial repository commit preserves the project **before the student workflow prototype is built**. See [CURRENT_STATE.md](CURRENT_STATE.md) for the verified state and remaining work.
+
+- [Renderer and running instructions](notebook-renderer-poc/README.md)
+- [Implemented export contract](notebook-renderer-poc/CONTRACT.md)
+- [Executable schema](notebook-renderer-poc/schemas/bundle.schema.json)
+- [Research audit](VURC_notebook_standard_audit.md)
+- [Renderer test report](NOTEBOOK_POC_TEST_REPORT.md)
+- [Rendering implementation prompt](Notebook_rendering_POC_agent_prompt.md)
+- [Untouched research standard](audited-source/notebook-standard/README.md)
+- [Executed renderer acceptance evidence](notebook-renderer-poc/artifacts/test-only/release-demo/acceptance.json)
+- [Recorded page inspection](notebook-renderer-poc/artifacts/test-only/release-demo/visual-review.json)
+
+The original research standard, including its archived `AGENTS.md`, is reference material. The renderer's implemented contract and schema describe its actual behavior. The audit identifies corrections and unresolved event-specific packaging questions.
+
+## First workflow milestone
+
+Identify a student, create an issue, save an entry and original attachment, preview a current PDF, create a fixed edition, then save a correction and create another edition. Test that the earlier edition remains unchanged and the original writing remains reachable.
+
+All committed example engineering content is fictional and marked TEST ONLY. Accounts, a real student pilot, production storage and deployment follow this local workflow test. The repository does not establish event eligibility or student authorship.
+
+Some archived reports retain the absolute paths of the original workspace. Use the relative navigation above when reading this repository elsewhere. Frozen evidence is retained byte for byte.

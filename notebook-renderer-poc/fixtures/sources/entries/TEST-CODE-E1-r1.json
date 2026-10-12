@@ -1,0 +1,37 @@
+{
+  "entry_id": "TEST-CODE-E1",
+  "source_revision": "TEST-CODE-E1-r1",
+  "submitted_at": "2026-10-02T18:00:00+03:00",
+  "revision_received_at": "2026-10-02T18:00:00+03:00",
+  "test_only": true,
+  "record_status": "eligible",
+  "title": "TEST ONLY exact controller attachment",
+  "authors": [
+    "TEST-member-C"
+  ],
+  "contributors": [],
+  "primary_issue": "TEST-issue-code",
+  "related_issues": [],
+  "entry_type": "update",
+  "work_time": {
+    "precision": "instant",
+    "reported_label": "2026-10-02 07:30 -05:00",
+    "start": "2026-10-02T07:30:00-05:00",
+    "end": null,
+    "timezone": "-05:00"
+  },
+  "late_status": "on_time",
+  "body": "TEST ONLY synthetic code exercise. The attached source sets five fictional targets over two seconds. The symbol θ labels an angle, Δt labels an interval, and μ is a fictional parameter; no measured motor response is claimed. The literal text \\input{untrusted_file}, 50% duty, gain_1, A&B, #1 and $5 must print as source text.\n\nThe code remains an exact attachment; the renderer must not rewrite it.",
+  "assets": [
+    "TEST-code-file"
+  ],
+  "credits": [],
+  "relationships": [],
+  "code_reference": {
+    "asset_id": "TEST-code-file",
+    "path": "assets/fictional-controller.cpp",
+    "sha256": "c4f19b49e9b2a7e4e0db85ef309be6ec3eac9110103bb1bb69856e6e1d490d1f",
+    "source_revision": "TEST-CODE-r1",
+    "locator": "assets/fictional-controller.cpp"
+  }
+}

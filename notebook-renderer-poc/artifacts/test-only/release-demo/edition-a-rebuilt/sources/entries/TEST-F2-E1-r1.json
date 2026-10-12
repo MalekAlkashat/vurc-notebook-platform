@@ -1,0 +1,32 @@
+{
+  "entry_id": "TEST-F2-E1",
+  "source_revision": "TEST-F2-E1-r1",
+  "submitted_at": "2026-10-03T15:00:00+03:00",
+  "revision_received_at": "2026-10-03T15:00:00+03:00",
+  "record_status": "eligible",
+  "title": "Roller test",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "primary_issue": "TEST-issue-roller",
+  "related_issues": [],
+  "entry_type": "test",
+  "work_time": {
+    "precision": "date_only",
+    "reported_label": "2026-10-03",
+    "start": "2026-10-03",
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "unknown",
+  "body": "Three runs: 2 jams and 1 clear pass.",
+  "assets": [],
+  "credits": [],
+  "relationships": [],
+  "test_question": "Will the current roller pass the object without a jam?",
+  "test_method": "Start the same object at the marked line. Run the roller once. Repeat three times.",
+  "test_configuration": "Roller v1; object A; same starting mark.",
+  "test_results": "Run 1: jam. Run 2: clear. Run 3: jam.",
+  "test_only": true,
+  "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook."
+}

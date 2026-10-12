@@ -1,0 +1,16 @@
+{
+  "credit_id": "TEST-credit-unknown",
+  "source_revision": "TEST-credit-unknown-r1",
+  "submitted_at": "2026-10-09T18:00:00+03:00",
+  "revision_received_at": "2026-10-09T18:00:00+03:00",
+  "test_only": true,
+  "authors": [
+    "TEST-member-B"
+  ],
+  "source": "TEST ONLY fictional undated discussion source.",
+  "student_use_note": "TEST ONLY source credited for the undated research fixture; current use has not been confirmed.",
+  "current_use": null,
+  "related_entry_ids": [
+    "TEST-UNKNOWN-E1"
+  ]
+}

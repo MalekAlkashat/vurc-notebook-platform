@@ -1,0 +1,16 @@
+{
+  "credit_id": "TEST-credit-historical",
+  "source_revision": "TEST-credit-historical-r1",
+  "submitted_at": "2026-10-03T18:00:00+03:00",
+  "revision_received_at": "2026-10-03T18:00:00+03:00",
+  "test_only": true,
+  "authors": [
+    "TEST-member-A"
+  ],
+  "source": "TEST ONLY fictional former bracket sketch source.",
+  "student_use_note": "TEST ONLY this synthetic source informed the earlier design fixture; it is no longer used.",
+  "current_use": false,
+  "related_entry_ids": [
+    "TEST-DESIGN-E1"
+  ]
+}

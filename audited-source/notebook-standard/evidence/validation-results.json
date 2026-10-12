@@ -1,0 +1,67 @@
+[
+  {
+    "check": "XV01",
+    "result": "PASS",
+    "evidence": "Ruby Psych safe_load parsed native YAML; its data exactly equals canonical contract."
+  },
+  {
+    "check": "XV02",
+    "result": "PASS",
+    "evidence": "Final inventory: all 24 required pack/evidence paths exist and are nonempty; all generated local Markdown links resolve with companion source folder present."
+  },
+  {
+    "check": "XV03",
+    "result": "PASS",
+    "evidence": "All 29 requirement IDs and 9 section IDs exist in specification; IDs/order are unique and consecutive."
+  },
+  {
+    "check": "XV04",
+    "result": "PASS",
+    "evidence": "All 32 entry field IDs,5 entry types and 7 template paths resolve; requirement references exist."
+  },
+  {
+    "check": "XV05",
+    "result": "PASS",
+    "evidence": "Three TEST-ONLY walkthroughs executed; F1/F2 eligible; late F3 held for pending upload, semantic gaps/conflict retained."
+  },
+  {
+    "check": "XV06",
+    "result": "PASS",
+    "evidence": "Every eligible fixture body, supplied test/decision answers and caption copied exactly; source/late headers and pinned relationships emitted; no replacement narrative produced."
+  },
+  {
+    "check": "XV07",
+    "result": "PASS",
+    "evidence": "All fixture IDs use excluded TEST- prefix and stay in evidence/test-only; no real notebook created."
+  },
+  {
+    "check": "XV08",
+    "result": "NOT RUN",
+    "evidence": "Real notebook renderer, final pagination, summary page limits and production asset/link checks require actual student records and renderer."
+  },
+  {
+    "check": "XV09",
+    "result": "NOT RUN",
+    "evidence": "Student adoption, event summary format, fabricated-part compliance and student understanding are human/event decisions."
+  },
+  {
+    "check": "XV10",
+    "result": "PASS",
+    "evidence": "Pinned fixture relationships resolve to exact target revisions; negative graph controls reject same-revision self links, cycles and missing revision while accepting same-entry prior-revision correction."
+  },
+  {
+    "check": "XV11",
+    "result": "PASS",
+    "evidence": "All 32 field types/suppliers/stages and requirement references exactly match specification tables; all 29 requirement statements/origins and 9 section orders/statuses match YAML; all 16 rubric mapping IDs and cited pattern IDs resolve."
+  },
+  {
+    "check": "XV12",
+    "result": "PASS",
+    "evidence": "Coverage visual/unviewed ranges partition each downloaded export exactly; canonical totals 2,515 text/OCR slots and 417 visual pages agree with independent logs. N8 author comparison contributes 5 extra visual pages only; nine preserved source sizes unchanged."
+  },
+  {
+    "check": "XV13",
+    "result": "PASS",
+    "evidence": "All pack JSON parses, required deliverable inventory is complete, and generated relative file links resolve. ZIP CRC/file-list check is recorded separately after packaging."
+  }
+]

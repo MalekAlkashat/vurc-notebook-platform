@@ -1,0 +1,182 @@
+{
+  "blockers": [],
+  "eligible": [
+    {
+      "id": "TEST-member-A",
+      "revision": "TEST-member-A-r1"
+    },
+    {
+      "id": "TEST-member-B",
+      "revision": "TEST-member-B-r1"
+    },
+    {
+      "id": "TEST-member-C",
+      "revision": "TEST-member-C-r1"
+    },
+    {
+      "id": "TEST-issue-code",
+      "revision": "TEST-issue-code-r1"
+    },
+    {
+      "id": "TEST-issue-planning",
+      "revision": "TEST-issue-planning-r1"
+    },
+    {
+      "id": "TEST-issue-roller",
+      "revision": "TEST-issue-roller-r1"
+    },
+    {
+      "id": "TEST-issue-roller",
+      "revision": "TEST-issue-roller-r2"
+    },
+    {
+      "id": "TEST-issue-roller",
+      "revision": "TEST-issue-roller-r3"
+    },
+    {
+      "id": "TEST-CODE-E1",
+      "revision": "TEST-CODE-E1-r1"
+    },
+    {
+      "id": "TEST-COMP-E1",
+      "revision": "TEST-COMP-E1-r1"
+    },
+    {
+      "id": "TEST-COMP-E2",
+      "revision": "TEST-COMP-E2-r1"
+    },
+    {
+      "id": "TEST-DESIGN-E1",
+      "revision": "TEST-DESIGN-E1-r1"
+    },
+    {
+      "id": "TEST-DESIGN-E2",
+      "revision": "TEST-DESIGN-E2-r1"
+    },
+    {
+      "id": "TEST-F1-E1",
+      "revision": "TEST-F1-E1-r1"
+    },
+    {
+      "id": "TEST-F2-E1",
+      "revision": "TEST-F2-E1-r1"
+    },
+    {
+      "id": "TEST-F2-E2",
+      "revision": "TEST-F2-E2-r1"
+    },
+    {
+      "id": "TEST-F2-E3",
+      "revision": "TEST-F2-E3-r1"
+    },
+    {
+      "id": "TEST-F2-E4",
+      "revision": "TEST-F2-E4-r1"
+    },
+    {
+      "id": "TEST-F3-E0",
+      "revision": "TEST-F3-E0-r1"
+    },
+    {
+      "id": "TEST-F3-E0",
+      "revision": "TEST-F3-E0-r2"
+    },
+    {
+      "id": "TEST-F3-E1",
+      "revision": "TEST-F3-E1-r2"
+    },
+    {
+      "id": "TEST-MEETING-E1",
+      "revision": "TEST-MEETING-E1-r1"
+    },
+    {
+      "id": "TEST-STRESS-E1",
+      "revision": "TEST-STRESS-E1-r1"
+    },
+    {
+      "id": "TEST-UNKNOWN-E1",
+      "revision": "TEST-UNKNOWN-E1-r1"
+    },
+    {
+      "id": "TEST-credit-current",
+      "revision": "TEST-credit-current-r1"
+    },
+    {
+      "id": "TEST-credit-current",
+      "revision": "TEST-credit-current-r2"
+    },
+    {
+      "id": "TEST-credit-historical",
+      "revision": "TEST-credit-historical-r1"
+    },
+    {
+      "id": "TEST-credit-unknown",
+      "revision": "TEST-credit-unknown-r1"
+    },
+    {
+      "id": "TEST-code-summary-A",
+      "revision": "TEST-code-summary-A-r1"
+    },
+    {
+      "id": "TEST-code-summary-B",
+      "revision": "TEST-code-summary-B-r1"
+    },
+    {
+      "id": "TEST-season-A",
+      "revision": "TEST-season-A-r1"
+    },
+    {
+      "id": "TEST-season-B",
+      "revision": "TEST-season-B-r1"
+    },
+    {
+      "id": "TEST-part-bracket",
+      "revision": "TEST-part-bracket-r1"
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "code": "VE-late",
+      "id": "TEST-F1-E1",
+      "message": "Late status is unconfirmed; retain the source label.",
+      "revision": "TEST-F1-E1-r1"
+    },
+    {
+      "code": "VE-late",
+      "id": "TEST-F2-E1",
+      "message": "Late status is unconfirmed; retain the source label.",
+      "revision": "TEST-F2-E1-r1"
+    },
+    {
+      "code": "VE-late",
+      "id": "TEST-F2-E2",
+      "message": "Late status is unconfirmed; retain the source label.",
+      "revision": "TEST-F2-E2-r1"
+    },
+    {
+      "code": "VE-late",
+      "id": "TEST-F2-E3",
+      "message": "Late status is unconfirmed; retain the source label.",
+      "revision": "TEST-F2-E3-r1"
+    },
+    {
+      "code": "VE-late",
+      "id": "TEST-F2-E4",
+      "message": "Late status is unconfirmed; retain the source label.",
+      "revision": "TEST-F2-E4-r1"
+    },
+    {
+      "code": "VE-late",
+      "id": "TEST-F3-E0",
+      "message": "Late status is unconfirmed; retain the source label.",
+      "revision": "TEST-F3-E0-r1"
+    }
+  ],
+  "held": [
+    {
+      "id": "TEST-F3-E1",
+      "revision": "TEST-F3-E1-r1"
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,292 @@
+{
+  "notice": "TEST ONLY. All engineering statements and member/issue IDs are artificial fixtures, excluded from any real notebook. The JPEG simulates a photo upload and depicts no robot.",
+  "members": [
+    "TEST-member-A"
+  ],
+  "issues": [
+    {
+      "issue_id": "TEST-issue-roller",
+      "title": "TEST ONLY roller work",
+      "authors": [
+        "TEST-member-A"
+      ],
+      "purpose": "TEST ONLY investigate a roller gap.",
+      "state": "open"
+    }
+  ],
+  "walkthroughs": {
+    "F1": [
+      {
+        "entry_id": "TEST-F1-E1",
+        "source_revision": "TEST-F1-E1-r1",
+        "submitted_at": "2026-10-02T12:03:00+03:00",
+        "revision_received_at": "2026-10-02T12:03:00+03:00",
+        "original_payload": "fixture:TEST-F1-E1",
+        "record_status": "captured",
+        "title": "Rail observation",
+        "authors": [
+          "TEST-member-A"
+        ],
+        "primary_issue": "TEST-issue-roller",
+        "related_issues": [],
+        "entry_type": "update",
+        "work_time": {
+          "precision": "date_only",
+          "reported_label": "2026-10-02",
+          "start": "2026-10-02",
+          "end": null,
+          "timezone": null
+        },
+        "late_status": "unknown",
+        "body": "The roller rubbed the left rail once. We have not measured the gap.",
+        "assets": [
+          {
+            "asset_id": "TEST-F1-photo",
+            "original_locator": "TEST-photo.jpg",
+            "sha256": "31dc14dc0e0cc625cb61d20e863ff9d0e2ccbd3b83fbcd7beb891d336b15a118",
+            "status": "verified",
+            "caption": "Left roller next to the rail.",
+            "credit_id": null
+          }
+        ],
+        "credits": [],
+        "relationships": [
+          {
+            "type": "supports",
+            "target_id": "TEST-F1-photo",
+            "basis": "fixture:TEST-F1-E1"
+          }
+        ]
+      }
+    ],
+    "F2": [
+      {
+        "entry_id": "TEST-F2-E1",
+        "source_revision": "TEST-F2-E1-r1",
+        "submitted_at": "2026-10-03T15:00:00+03:00",
+        "revision_received_at": "2026-10-03T15:00:00+03:00",
+        "original_payload": "fixture:TEST-F2-E1",
+        "record_status": "captured",
+        "title": "Roller test",
+        "authors": [
+          "TEST-member-A"
+        ],
+        "primary_issue": "TEST-issue-roller",
+        "related_issues": [],
+        "entry_type": "test",
+        "work_time": {
+          "precision": "date_only",
+          "reported_label": "2026-10-03",
+          "start": "2026-10-03",
+          "end": null,
+          "timezone": null
+        },
+        "late_status": "unknown",
+        "body": "Three runs: 2 jams and 1 clear pass.",
+        "assets": [],
+        "credits": [],
+        "relationships": [],
+        "test_question": "Will the current roller pass the object without a jam?",
+        "test_method": "Start the same object at the marked line. Run the roller once. Repeat three times.",
+        "test_configuration": "Roller v1; object A; same starting mark.",
+        "test_results": "Run 1: jam. Run 2: clear. Run 3: jam."
+      },
+      {
+        "entry_id": "TEST-F2-E2",
+        "source_revision": "TEST-F2-E2-r1",
+        "submitted_at": "2026-10-04T15:00:00+03:00",
+        "revision_received_at": "2026-10-04T15:00:00+03:00",
+        "original_payload": "fixture:TEST-F2-E2",
+        "record_status": "captured",
+        "title": "Gap decision",
+        "authors": [
+          "TEST-member-A"
+        ],
+        "primary_issue": "TEST-issue-roller",
+        "related_issues": [],
+        "entry_type": "decision",
+        "work_time": {
+          "precision": "date_only",
+          "reported_label": "2026-10-04",
+          "start": "2026-10-04",
+          "end": null,
+          "timezone": null
+        },
+        "late_status": "unknown",
+        "body": "We will move the rail 2 mm away from the roller and repeat the three runs.",
+        "assets": [],
+        "credits": [],
+        "relationships": [
+          {
+            "type": "supports",
+            "target_id": "TEST-F2-E1",
+            "basis": "fixture:TEST-F2-E2",
+            "target_revision": "TEST-F2-E1-r1"
+          }
+        ],
+        "decision_choice": "Move the rail 2 mm away; committed.",
+        "decision_basis": "Two of three runs jammed. We chose a gap change before replacing the roller."
+      },
+      {
+        "entry_id": "TEST-F2-E3",
+        "source_revision": "TEST-F2-E3-r1",
+        "submitted_at": "2026-10-05T15:00:00+03:00",
+        "revision_received_at": "2026-10-05T15:00:00+03:00",
+        "original_payload": "fixture:TEST-F2-E3",
+        "record_status": "captured",
+        "title": "Gap change",
+        "authors": [
+          "TEST-member-A"
+        ],
+        "primary_issue": "TEST-issue-roller",
+        "related_issues": [],
+        "entry_type": "update",
+        "work_time": {
+          "precision": "date_only",
+          "reported_label": "2026-10-05",
+          "start": "2026-10-05",
+          "end": null,
+          "timezone": null
+        },
+        "late_status": "unknown",
+        "body": "We moved the rail 2 mm away from the roller.",
+        "assets": [],
+        "credits": [],
+        "relationships": [
+          {
+            "type": "changes",
+            "target_id": "TEST-F2-E1",
+            "basis": "fixture:TEST-F2-E3",
+            "target_revision": "TEST-F2-E1-r1"
+          },
+          {
+            "type": "follows",
+            "target_id": "TEST-F2-E2",
+            "basis": "fixture:TEST-F2-E3",
+            "target_revision": "TEST-F2-E2-r1"
+          }
+        ]
+      },
+      {
+        "entry_id": "TEST-F2-E4",
+        "source_revision": "TEST-F2-E4-r1",
+        "submitted_at": "2026-10-06T15:00:00+03:00",
+        "revision_received_at": "2026-10-06T15:00:00+03:00",
+        "original_payload": "fixture:TEST-F2-E4",
+        "record_status": "captured",
+        "title": "Gap retest",
+        "authors": [
+          "TEST-member-A"
+        ],
+        "primary_issue": "TEST-issue-roller",
+        "related_issues": [],
+        "entry_type": "test",
+        "work_time": {
+          "precision": "date_only",
+          "reported_label": "2026-10-06",
+          "start": "2026-10-06",
+          "end": null,
+          "timezone": null
+        },
+        "late_status": "unknown",
+        "body": "Three runs: all clear. We have not tried a different object.",
+        "assets": [],
+        "credits": [],
+        "relationships": [
+          {
+            "type": "retests",
+            "target_id": "TEST-F2-E1",
+            "basis": "fixture:TEST-F2-E4",
+            "target_revision": "TEST-F2-E1-r1"
+          },
+          {
+            "type": "tests",
+            "target_id": "TEST-F2-E3",
+            "basis": "fixture:TEST-F2-E4",
+            "target_revision": "TEST-F2-E3-r1"
+          }
+        ],
+        "test_question": "Will the current roller pass the object without a jam?",
+        "test_method": "Start the same object at the marked line. Run the roller once. Repeat three times.",
+        "test_configuration": "Roller v1; rail moved 2 mm; object A; same starting mark.",
+        "test_results": "Run 1: clear. Run 2: clear. Run 3: clear."
+      }
+    ],
+    "F3": [
+      {
+        "entry_id": "TEST-F3-E0",
+        "source_revision": "TEST-F3-E0-r1",
+        "submitted_at": "2026-10-02T12:03:00+03:00",
+        "revision_received_at": "2026-10-02T12:03:00+03:00",
+        "original_payload": "fixture:TEST-F3-E0",
+        "record_status": "captured",
+        "title": "Earlier battery observation",
+        "authors": [
+          "TEST-member-A"
+        ],
+        "primary_issue": "TEST-issue-roller",
+        "related_issues": [],
+        "entry_type": "update",
+        "work_time": {
+          "precision": "date_only",
+          "reported_label": "2026-10-02",
+          "start": "2026-10-02",
+          "end": null,
+          "timezone": null
+        },
+        "late_status": "unknown",
+        "body": "The battery indicator was green during the run.",
+        "assets": [],
+        "credits": [],
+        "relationships": []
+      },
+      {
+        "entry_id": "TEST-F3-E1",
+        "source_revision": "TEST-F3-E1-r1",
+        "submitted_at": "2026-10-10T18:00:00+03:00",
+        "revision_received_at": "2026-10-10T18:00:00+03:00",
+        "original_payload": "fixture:TEST-F3-E1",
+        "record_status": "captured",
+        "title": "Late battery observation",
+        "authors": [
+          "TEST-member-A"
+        ],
+        "primary_issue": "TEST-issue-roller",
+        "related_issues": [],
+        "entry_type": "test",
+        "work_time": {
+          "precision": "date_only",
+          "reported_label": "2026-10-02",
+          "start": "2026-10-02",
+          "end": null,
+          "timezone": null
+        },
+        "late_status": "late",
+        "body": "I think the battery was low during that run. I do not remember which battery we used.",
+        "assets": [
+          {
+            "asset_id": "TEST-F3-photo",
+            "original_locator": "not-uploaded.jpg",
+            "sha256": null,
+            "status": "pending",
+            "caption": null
+          }
+        ],
+        "credits": [],
+        "relationships": [
+          {
+            "type": "follows",
+            "target_id": "TEST-F3-E0",
+            "basis": "fixture:TEST-F3-E1",
+            "target_revision": "TEST-F3-E0-r1"
+          }
+        ],
+        "test_question": "Was the low battery related to the stall?",
+        "test_results": "The robot stalled once.",
+        "uncertainties": [
+          "I do not remember which battery we used."
+        ]
+      }
+    ]
+  }
+}

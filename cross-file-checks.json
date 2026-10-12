@@ -1,0 +1,31 @@
+{
+  "errors": [],
+  "requirement_count": 29,
+  "section_count": 9,
+  "entry_field_count": 32,
+  "entry_type_count": 5,
+  "unique_template_count": 7,
+  "eligible_assemblies_checked": [
+    "TEST-F1-E1",
+    "TEST-F2-E1",
+    "TEST-F2-E2",
+    "TEST-F2-E3",
+    "TEST-F2-E4",
+    "TEST-F3-E0"
+  ],
+  "verified_asset_hash_checks": [
+    {
+      "asset_id": "TEST-F1-photo",
+      "matches_recorded_hash": true
+    }
+  ],
+  "fixture_issue_capture_omissions": {
+    "TEST-issue-roller": [
+      "source_revision",
+      "submitted_at",
+      "revision_received_at",
+      "original_payload"
+    ]
+  },
+  "packaged_executable_sources": []
+}

@@ -1,0 +1,16 @@
+# Machine dependencies and disposable outputs
+**/.deps
+**/.runtime
+**/__pycache__/
+*.pyc
+.DS_Store
+*.zip
+notebook-renderer-poc/artifacts/test-only/demo-*/
+
+# Future local workflow records are private data, not source code
+workflow/.data/
+workflow/.test-output/
+workflow/.venv/
+workflow/node_modules/
+.env
+.env.*

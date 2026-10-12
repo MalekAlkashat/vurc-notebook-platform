@@ -1,0 +1,13 @@
+note: "version 2" Tectonic command-line interface activated
+note: using only cached resource files
+note: Running TeX ...
+note: Rerunning TeX because "notebook.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/.edition-waefi8rx/notebook.toc` (2.3359375 KiB)
+note: Writing `/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/.edition-waefi8rx/notebook.log` (19.36328125 KiB)
+note: Writing `/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/.edition-waefi8rx/notebook.aux` (7.5810546875 KiB)
+note: Writing `/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/.edition-waefi8rx/notebook.out` (4.6171875 KiB)
+note: Writing `/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/.edition-waefi8rx/notebook.pdf` (139.91796875 KiB)
+warning: notebook.tex:357: Underfull \hbox (badness 1472) in paragraph at lines 356--357
+warning: notebook.tex:357: Underfull \hbox (badness 1472) in paragraph at lines 356--357
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.

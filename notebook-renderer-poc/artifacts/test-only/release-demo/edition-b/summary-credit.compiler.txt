@@ -1,0 +1,9 @@
+note: "version 2" Tectonic command-line interface activated
+note: using only cached resource files
+note: Running TeX ...
+note: Rerunning TeX because "summary-credit.aux" changed ...
+note: Running xdvipdfmx ...
+note: Not writing `summary-credit.out`: it would be empty.
+note: Writing `/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/.edition-lxr2e4yy/summary-credit.aux` (832 B)
+note: Writing `/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/.edition-lxr2e4yy/summary-credit.log` (18.501953125 KiB)
+note: Writing `/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/.edition-lxr2e4yy/summary-credit.pdf` (23.19140625 KiB)

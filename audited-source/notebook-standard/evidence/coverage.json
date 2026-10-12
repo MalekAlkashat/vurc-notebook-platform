@@ -1,0 +1,2071 @@
+{
+  "version": "0.1.0",
+  "review_date": "2026-10-12",
+  "timezone": "Asia/Kuwait",
+  "page_unit": "One-based PDF page; N3 page is generally a two-page physical spread. Printed numbering can restart.",
+  "aggregation": {
+    "indexed_notebook_leads": 8,
+    "retrieved_distinct_corpora": 7,
+    "retrieved_notebook_pdf_files": 9,
+    "canonical_text_or_ocr_page_slots_read": 2515,
+    "canonical_visual_pdf_pages_inspected": 417,
+    "additional_author_edition_visual_pages_inspected": 5,
+    "canonical_pdf_pages_not_visually_inspected": 2098,
+    "counting_rule": "N7volumes one corpus; N8editions one corpus; N4 excluded from assessed denominator."
+  },
+  "coverage_boundary": "End-to-end available text/OCR-layer reading with partial visual confirmation. N3 actual-content review remains partial. No claim of all-page image/content audit or full-season/physical completeness.",
+  "unreviewed_external_media": [
+    "QR-linked videos",
+    "private code repositories",
+    "CAD execution",
+    "compiled/running robot code"
+  ],
+  "sources": [
+    {
+      "resource_id": "N1",
+      "notebook_id": "N1",
+      "canonical_for_corpus_reading": true,
+      "source_file_relative_to_pack_root": "../reference-notebooks/N1-1469A.pdf",
+      "pages_in_export": 350,
+      "sha256": "c4b4f7a8f8d1ba055b1db1267172b5afd19a24693ac022fbd93dddf3b69df5ee",
+      "review_date": "2026-10-12",
+      "text_review": {
+        "status": "native-text complete; visual partial",
+        "method": "readable native text; all available slots independently read in ordered batches; truncated gaps reread.",
+        "pdf_page_ranges_read": [
+          [
+            1,
+            350
+          ]
+        ],
+        "page_slots_read": 350,
+        "pdf_page_ranges_not_read": [],
+        "nonempty_available_text_slots": 348,
+        "zero_text_pdf_pages": [
+          2,
+          10
+        ]
+      },
+      "visual_review": {
+        "status": "selected partial",
+        "pdf_pages_viewed": [
+          9,
+          17,
+          26,
+          32,
+          49,
+          62,
+          85,
+          90,
+          104,
+          116,
+          122,
+          149,
+          154,
+          157,
+          158,
+          159,
+          160,
+          257,
+          258,
+          264,
+          265,
+          278,
+          279,
+          280,
+          283,
+          302,
+          314,
+          343,
+          344,
+          345,
+          350
+        ],
+        "pdf_page_ranges_viewed": [
+          [
+            9,
+            9
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            85,
+            85
+          ],
+          [
+            90,
+            90
+          ],
+          [
+            104,
+            104
+          ],
+          [
+            116,
+            116
+          ],
+          [
+            122,
+            122
+          ],
+          [
+            149,
+            149
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            157,
+            160
+          ],
+          [
+            257,
+            258
+          ],
+          [
+            264,
+            265
+          ],
+          [
+            278,
+            280
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            302,
+            302
+          ],
+          [
+            314,
+            314
+          ],
+          [
+            343,
+            345
+          ],
+          [
+            350,
+            350
+          ]
+        ],
+        "pages_viewed": 31,
+        "pdf_page_ranges_not_viewed": [
+          [
+            1,
+            8
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            18,
+            25
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            33,
+            48
+          ],
+          [
+            50,
+            61
+          ],
+          [
+            63,
+            84
+          ],
+          [
+            86,
+            89
+          ],
+          [
+            91,
+            103
+          ],
+          [
+            105,
+            115
+          ],
+          [
+            117,
+            121
+          ],
+          [
+            123,
+            148
+          ],
+          [
+            150,
+            153
+          ],
+          [
+            155,
+            156
+          ],
+          [
+            161,
+            256
+          ],
+          [
+            259,
+            263
+          ],
+          [
+            266,
+            277
+          ],
+          [
+            281,
+            282
+          ],
+          [
+            284,
+            301
+          ],
+          [
+            303,
+            313
+          ],
+          [
+            315,
+            342
+          ],
+          [
+            346,
+            349
+          ]
+        ],
+        "pages_not_viewed": 319
+      },
+      "limitations": [
+        "All native text slots were read. Other 319 pages were not visually inspected; image-only content outside the 31-page sample remains unassessed.",
+        "Dated main log ends 2024-03-03 despite 2024-05-19 export; full seasonal coverage is not established.",
+        "Text extraction can contain invisible spreadsheet/template artifacts; visible findings are explicitly separated in N1.md."
+      ]
+    },
+    {
+      "resource_id": "N2",
+      "notebook_id": "N2",
+      "canonical_for_corpus_reading": true,
+      "source_file_relative_to_pack_root": "../reference-notebooks/N2-BLRS2.pdf",
+      "pages_in_export": 315,
+      "sha256": "c58dc97e72ebe47f5b59e10a30a3b6e626578fc28fe085988b26b80f9bf6247a",
+      "review_date": "2026-10-12",
+      "text_review": {
+        "status": "native-text complete; visual partial",
+        "method": "readable native text; all available slots independently read in ordered batches; truncated gaps reread.",
+        "pdf_page_ranges_read": [
+          [
+            1,
+            315
+          ]
+        ],
+        "page_slots_read": 315,
+        "pdf_page_ranges_not_read": [],
+        "nonempty_available_text_slots": 315,
+        "zero_text_pdf_pages": []
+      },
+      "visual_review": {
+        "status": "selected partial",
+        "pdf_pages_viewed": [
+          4,
+          7,
+          17,
+          25,
+          36,
+          37,
+          48,
+          50,
+          51,
+          63,
+          64,
+          71,
+          80,
+          90,
+          94,
+          95,
+          96,
+          98,
+          115,
+          121,
+          125,
+          132,
+          142,
+          184,
+          200,
+          209,
+          227,
+          228,
+          229,
+          230,
+          242,
+          261,
+          263,
+          268,
+          269,
+          276,
+          282,
+          308,
+          313,
+          315
+        ],
+        "pdf_page_ranges_viewed": [
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            50,
+            51
+          ],
+          [
+            63,
+            64
+          ],
+          [
+            71,
+            71
+          ],
+          [
+            80,
+            80
+          ],
+          [
+            90,
+            90
+          ],
+          [
+            94,
+            96
+          ],
+          [
+            98,
+            98
+          ],
+          [
+            115,
+            115
+          ],
+          [
+            121,
+            121
+          ],
+          [
+            125,
+            125
+          ],
+          [
+            132,
+            132
+          ],
+          [
+            142,
+            142
+          ],
+          [
+            184,
+            184
+          ],
+          [
+            200,
+            200
+          ],
+          [
+            209,
+            209
+          ],
+          [
+            227,
+            230
+          ],
+          [
+            242,
+            242
+          ],
+          [
+            261,
+            261
+          ],
+          [
+            263,
+            263
+          ],
+          [
+            268,
+            269
+          ],
+          [
+            276,
+            276
+          ],
+          [
+            282,
+            282
+          ],
+          [
+            308,
+            308
+          ],
+          [
+            313,
+            313
+          ],
+          [
+            315,
+            315
+          ]
+        ],
+        "pages_viewed": 40,
+        "pdf_page_ranges_not_viewed": [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            26,
+            35
+          ],
+          [
+            38,
+            47
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            52,
+            62
+          ],
+          [
+            65,
+            70
+          ],
+          [
+            72,
+            79
+          ],
+          [
+            81,
+            89
+          ],
+          [
+            91,
+            93
+          ],
+          [
+            97,
+            97
+          ],
+          [
+            99,
+            114
+          ],
+          [
+            116,
+            120
+          ],
+          [
+            122,
+            124
+          ],
+          [
+            126,
+            131
+          ],
+          [
+            133,
+            141
+          ],
+          [
+            143,
+            183
+          ],
+          [
+            185,
+            199
+          ],
+          [
+            201,
+            208
+          ],
+          [
+            210,
+            226
+          ],
+          [
+            231,
+            241
+          ],
+          [
+            243,
+            260
+          ],
+          [
+            262,
+            262
+          ],
+          [
+            264,
+            267
+          ],
+          [
+            270,
+            275
+          ],
+          [
+            277,
+            281
+          ],
+          [
+            283,
+            307
+          ],
+          [
+            309,
+            312
+          ],
+          [
+            314,
+            314
+          ]
+        ],
+        "pages_not_viewed": 275
+      },
+      "limitations": [
+        "All native text slots were read. Other 275 pages were not visually inspected; image-only content outside the 40-page sample remains unassessed.",
+        "Category logs end February 2024 despite August 2023-May 2024 cover; full seasonal coverage is not established.",
+        "Native-text pages 64 and 115 are very short and have graphical content; both were visually inspected. Other low-text dividers are identified by extraction, not inferred empty of graphics."
+      ]
+    },
+    {
+      "resource_id": "N3",
+      "notebook_id": "N3",
+      "canonical_for_corpus_reading": true,
+      "source_file_relative_to_pack_root": "../reference-notebooks/N3-515R.pdf",
+      "pages_in_export": 200,
+      "sha256": "b30845afa4182675b31d4409e67d040c90ef51728ae2005a0a8489d0772de8f4",
+      "review_date": "2026-10-12",
+      "text_review": {
+        "status": "partial actual-content review; OCR layer complete; visual partial",
+        "method": "existing noisy OCR of photographed/image content; all available slots independently read in ordered batches; truncated gaps reread.",
+        "pdf_page_ranges_read": [
+          [
+            1,
+            200
+          ]
+        ],
+        "page_slots_read": 200,
+        "pdf_page_ranges_not_read": [],
+        "nonempty_available_text_slots": 196,
+        "zero_text_pdf_pages": [
+          15,
+          18,
+          124,
+          185
+        ]
+      },
+      "visual_review": {
+        "status": "selected partial",
+        "pdf_pages_viewed": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          11,
+          15,
+          17,
+          18,
+          21,
+          22,
+          26,
+          29,
+          33,
+          37,
+          38,
+          41,
+          45,
+          54,
+          56,
+          58,
+          59,
+          61,
+          62,
+          67,
+          73,
+          76,
+          83,
+          89,
+          94,
+          100,
+          104,
+          113,
+          122,
+          123,
+          124,
+          131,
+          136,
+          142,
+          144,
+          146,
+          150,
+          151,
+          152,
+          158,
+          159,
+          163,
+          164,
+          168,
+          173,
+          177,
+          178,
+          181,
+          184,
+          185,
+          186,
+          200
+        ],
+        "pdf_page_ranges_viewed": [
+          [
+            1,
+            3
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            17,
+            18
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            37,
+            38
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            54,
+            54
+          ],
+          [
+            56,
+            56
+          ],
+          [
+            58,
+            59
+          ],
+          [
+            61,
+            62
+          ],
+          [
+            67,
+            67
+          ],
+          [
+            73,
+            73
+          ],
+          [
+            76,
+            76
+          ],
+          [
+            83,
+            83
+          ],
+          [
+            89,
+            89
+          ],
+          [
+            94,
+            94
+          ],
+          [
+            100,
+            100
+          ],
+          [
+            104,
+            104
+          ],
+          [
+            113,
+            113
+          ],
+          [
+            122,
+            124
+          ],
+          [
+            131,
+            131
+          ],
+          [
+            136,
+            136
+          ],
+          [
+            142,
+            142
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            150,
+            152
+          ],
+          [
+            158,
+            159
+          ],
+          [
+            163,
+            164
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            173,
+            173
+          ],
+          [
+            177,
+            178
+          ],
+          [
+            181,
+            181
+          ],
+          [
+            184,
+            186
+          ],
+          [
+            200,
+            200
+          ]
+        ],
+        "pages_viewed": 58,
+        "pdf_page_ranges_not_viewed": [
+          [
+            4,
+            5
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            27,
+            28
+          ],
+          [
+            30,
+            32
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            42,
+            44
+          ],
+          [
+            46,
+            53
+          ],
+          [
+            55,
+            55
+          ],
+          [
+            57,
+            57
+          ],
+          [
+            60,
+            60
+          ],
+          [
+            63,
+            66
+          ],
+          [
+            68,
+            72
+          ],
+          [
+            74,
+            75
+          ],
+          [
+            77,
+            82
+          ],
+          [
+            84,
+            88
+          ],
+          [
+            90,
+            93
+          ],
+          [
+            95,
+            99
+          ],
+          [
+            101,
+            103
+          ],
+          [
+            105,
+            112
+          ],
+          [
+            114,
+            121
+          ],
+          [
+            125,
+            130
+          ],
+          [
+            132,
+            135
+          ],
+          [
+            137,
+            141
+          ],
+          [
+            143,
+            143
+          ],
+          [
+            145,
+            145
+          ],
+          [
+            147,
+            149
+          ],
+          [
+            153,
+            157
+          ],
+          [
+            160,
+            162
+          ],
+          [
+            165,
+            167
+          ],
+          [
+            169,
+            172
+          ],
+          [
+            174,
+            176
+          ],
+          [
+            179,
+            180
+          ],
+          [
+            182,
+            183
+          ],
+          [
+            187,
+            199
+          ]
+        ],
+        "pages_not_viewed": 142
+      },
+      "limitations": [
+        "All 200 existing OCR page-text slots were read, including four empty slots. This is complete available-OCR-layer coverage and partial actual-content review.",
+        "Source is photographed two-page spreads plus two-up programming appendix; OCR is noisy, misses handwriting/diagrams and is not a faithful transcription.",
+        "Other 142 PDF pages were not visually inspected; their handwriting, graphics, charts, photographs and code are unassessed. No new OCR or code execution was performed.",
+        "Zero-OCR PDF 15 and 18 contain substantive strategy charts and drivetrain alternatives, recovered visually; 124 is book-two cover and 185 book-two back cover. No unviewed zero-OCR pages remain.",
+        "OCR-noisy PDF 123 is crossed unused pages 230-231 and 184 is empty book-two pages 106-107, visually verified.",
+        "Some visually blacked-out personal details remain in OCR; generated outputs omit those details.",
+        "Book two last substantive OCR entry is dated 2023-04-07; April 29 release/export does not establish complete season reflection or Worlds coverage.",
+        "Do not use the source page count or full OCR-layer reading to describe N3 as 200 pages of fully assessed notebook content."
+      ]
+    },
+    {
+      "resource_id": "N4",
+      "notebook_id": "N4",
+      "canonical_for_corpus_reading": false,
+      "pages_in_export": null,
+      "review_date": "2026-10-12",
+      "text_review": {
+        "status": "not retrieved",
+        "pdf_page_ranges_read": [],
+        "page_slots_read": 0
+      },
+      "visual_review": {
+        "status": "not retrieved",
+        "pdf_pages_viewed": [],
+        "pages_viewed": 0
+      },
+      "limitations": [
+        "Published URL returns 301 to destination whose DNS cannot resolve even with permitted network access. Web fetch also fails. Team release and repository confirm notebook link, not notebook contents.",
+        "No notebook contents, page count, pattern presence or absence assessed."
+      ]
+    },
+    {
+      "resource_id": "N5",
+      "notebook_id": "N5",
+      "canonical_for_corpus_reading": true,
+      "source_file_relative_to_pack_root": "../reference-notebooks/N5.pdf",
+      "pages_in_export": 427,
+      "sha256": "65297f3757324718d80d6b961ce304d7b1360d6bfdf9ad78fc22d315dc0093d1",
+      "review_date": "2026-10-12",
+      "text_review": {
+        "status": "complete",
+        "method": "All 18 pypdf text batches independently read in ascending order; outputs not truncated. Handwriting, drawings, photographs and screenshots not faithfully captured by extraction.",
+        "pdf_page_ranges_read": [
+          [
+            1,
+            427
+          ]
+        ],
+        "page_slots_read": 427,
+        "pdf_page_ranges_not_read": []
+      },
+      "visual_review": {
+        "status": "selected partial",
+        "pdf_pages_viewed": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          48,
+          49,
+          50,
+          74,
+          75,
+          76,
+          77,
+          78,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          253,
+          254,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          330,
+          331,
+          332,
+          333,
+          334,
+          362,
+          363,
+          364,
+          385,
+          386,
+          424,
+          425,
+          426,
+          427
+        ],
+        "pdf_page_ranges_viewed": [
+          [
+            13,
+            20
+          ],
+          [
+            48,
+            50
+          ],
+          [
+            74,
+            78
+          ],
+          [
+            100,
+            134
+          ],
+          [
+            137,
+            164
+          ],
+          [
+            253,
+            254
+          ],
+          [
+            266,
+            294
+          ],
+          [
+            302,
+            310
+          ],
+          [
+            330,
+            334
+          ],
+          [
+            362,
+            364
+          ],
+          [
+            385,
+            386
+          ],
+          [
+            424,
+            427
+          ]
+        ],
+        "pages_viewed": 133,
+        "pdf_page_ranges_not_viewed": [
+          [
+            1,
+            12
+          ],
+          [
+            21,
+            47
+          ],
+          [
+            51,
+            73
+          ],
+          [
+            79,
+            99
+          ],
+          [
+            135,
+            136
+          ],
+          [
+            165,
+            252
+          ],
+          [
+            255,
+            265
+          ],
+          [
+            295,
+            301
+          ],
+          [
+            311,
+            329
+          ],
+          [
+            335,
+            361
+          ],
+          [
+            365,
+            384
+          ],
+          [
+            387,
+            423
+          ]
+        ],
+        "pages_not_viewed": 294,
+        "method": "95dpi page PNGs read in labeled 4-page contact sheets; all 38 sheets inspected. Dimensions/source code not audited line-by-line."
+      },
+      "limitations": [
+        "Historical school-level V5RC 2024\u201325 example, not VURC 2026\u201327 rules.",
+        "No independent award or performance verification.",
+        "No editable revision/submission history available.",
+        "Handwritten names are visible on reviewed pages; text-only Name lines do not imply blank attribution.",
+        "No enabled flipbook PDF export verified; retrieved asset is publicly served by the viewer.",
+        "294 exported PDF pages not visually examined."
+      ],
+      "external_media": {
+        "qr_linked_videos_viewed": 0,
+        "claims_from_qr_captions_only": true
+      },
+      "text_and_visual_investigation_ranges": [
+        [
+          100,
+          134
+        ],
+        [
+          266,
+          270
+        ],
+        [
+          271,
+          288
+        ]
+      ]
+    },
+    {
+      "resource_id": "N6",
+      "notebook_id": "N6",
+      "canonical_for_corpus_reading": true,
+      "source_file_relative_to_pack_root": "../reference-notebooks/N6.pdf",
+      "pages_in_export": 835,
+      "sha256": "23e69a35fa5b4d825b2faeaa671dc41a747c012bb6db0509bb722c8ad05d8304",
+      "review_date": "2026-10-12",
+      "text_review": {
+        "status": "complete OCR",
+        "method": "Full AppleVisionOCR reading in23 successful untruncated batches; customfontdirecttext excluded; combined551\u2013630 truncation repaired by551\u2013645 reread.",
+        "pdf_page_ranges_read": [
+          [
+            1,
+            835
+          ]
+        ],
+        "page_slots_read": 835,
+        "pdf_page_ranges_not_read": []
+      },
+      "visual_review": {
+        "status": "selected partial",
+        "pdf_pages_viewed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          57,
+          67,
+          68,
+          94,
+          95,
+          96,
+          155,
+          156,
+          157,
+          186,
+          187,
+          188,
+          189,
+          190,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          507,
+          508,
+          509,
+          510,
+          526,
+          638,
+          639,
+          640,
+          641,
+          642,
+          663,
+          664,
+          665,
+          666,
+          692,
+          693,
+          694,
+          695,
+          696,
+          697,
+          698,
+          699,
+          700,
+          701,
+          702,
+          703,
+          704,
+          705,
+          706,
+          707,
+          708,
+          709,
+          710,
+          711,
+          712,
+          713,
+          714,
+          719,
+          720,
+          721,
+          722,
+          769,
+          770,
+          771,
+          772,
+          773,
+          783,
+          808,
+          809,
+          810,
+          811,
+          812,
+          813,
+          814,
+          815,
+          816,
+          817,
+          818,
+          819,
+          820,
+          821,
+          825,
+          826,
+          835
+        ],
+        "pdf_page_ranges_viewed": [
+          [
+            1,
+            15
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            57,
+            57
+          ],
+          [
+            67,
+            68
+          ],
+          [
+            94,
+            96
+          ],
+          [
+            155,
+            157
+          ],
+          [
+            186,
+            190
+          ],
+          [
+            249,
+            255
+          ],
+          [
+            300,
+            308
+          ],
+          [
+            507,
+            510
+          ],
+          [
+            526,
+            526
+          ],
+          [
+            638,
+            642
+          ],
+          [
+            663,
+            666
+          ],
+          [
+            692,
+            714
+          ],
+          [
+            719,
+            722
+          ],
+          [
+            769,
+            773
+          ],
+          [
+            783,
+            783
+          ],
+          [
+            808,
+            821
+          ],
+          [
+            825,
+            826
+          ],
+          [
+            835,
+            835
+          ]
+        ],
+        "pages_viewed": 119,
+        "pdf_page_ranges_not_viewed": [
+          [
+            16,
+            42
+          ],
+          [
+            53,
+            56
+          ],
+          [
+            58,
+            66
+          ],
+          [
+            69,
+            93
+          ],
+          [
+            97,
+            154
+          ],
+          [
+            158,
+            185
+          ],
+          [
+            191,
+            248
+          ],
+          [
+            256,
+            299
+          ],
+          [
+            309,
+            506
+          ],
+          [
+            511,
+            525
+          ],
+          [
+            527,
+            637
+          ],
+          [
+            643,
+            662
+          ],
+          [
+            667,
+            691
+          ],
+          [
+            715,
+            718
+          ],
+          [
+            723,
+            768
+          ],
+          [
+            774,
+            782
+          ],
+          [
+            784,
+            807
+          ],
+          [
+            822,
+            824
+          ],
+          [
+            827,
+            834
+          ]
+        ],
+        "pages_not_viewed": 716,
+        "method": "Examined all30 four-page contact sheets of selected rendered page images; sourceimages1500pxwidth, sheets1800x2400 resizedin-tool1368x1824. PDF11 also individuallyviewed. Interpretation supported by full OCR. Noeverydimension/code-line audit."
+      },
+      "limitations": [
+        "OCRmaymisreadsymbols,code,dense tables; criticalquotednumericweaknessesvisuallyverified.",
+        "All835imagefilesexist butonly119pageimagesviewed.",
+        "HistoricalV5RC example notcurrentVURC complianceauthority.",
+        "Awards/rankings/matchoutcomes not independentlyverified.",
+        "Noauthorshipinferencefromstyle.",
+        "Nofile-derivednotebooktext insertedintousersstudentnotebook."
+      ],
+      "external_media": {
+        "qr_linked_videos_viewed": 0,
+        "inventory_sheet_opened": false,
+        "private_code_repository_opened": false
+      },
+      "text_and_visual_investigation_ranges": [
+        [
+          186,
+          190
+        ],
+        [
+          249,
+          255
+        ],
+        [
+          507,
+          510
+        ],
+        [
+          663,
+          666
+        ],
+        [
+          692,
+          714
+        ],
+        [
+          300,
+          308
+        ]
+      ]
+    },
+    {
+      "resource_id": "N7v1",
+      "notebook_id": "N7",
+      "canonical_for_corpus_reading": true,
+      "source_file_relative_to_pack_root": "../reference-notebooks/N7v1.pdf",
+      "pages_in_export": 90,
+      "sha256": "fba3ad6c0dfba563a7fcb3b3c3c3d8c6097dfd58e7b528418e6041904f316a99",
+      "review_date": "2026-10-12",
+      "text_review": {
+        "status": "complete available layer",
+        "method": "On-device Apple Vision OCR of scanned handwriting; all exported slots independently read in ordered batches.",
+        "pdf_page_ranges_read": [
+          [
+            1,
+            90
+          ]
+        ],
+        "page_slots_read": 90,
+        "pdf_page_ranges_not_read": []
+      },
+      "visual_review": {
+        "status": "selected partial",
+        "pdf_pages_viewed": [
+          1,
+          2,
+          3,
+          48,
+          50,
+          56
+        ],
+        "pdf_page_ranges_viewed": [
+          [
+            1,
+            3
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            56,
+            56
+          ]
+        ],
+        "pages_viewed": 6,
+        "pdf_page_ranges_not_viewed": [
+          [
+            4,
+            47
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            51,
+            55
+          ],
+          [
+            57,
+            90
+          ]
+        ],
+        "pages_not_viewed": 84
+      },
+      "limitations": [
+        "Selected visual inspection only: 84 pages unviewed.",
+        "Faint/skewed handwriting and small code/statistics limit exact transcription.",
+        "Physical-original/whole-season completeness unknown."
+      ]
+    },
+    {
+      "resource_id": "N7v2",
+      "notebook_id": "N7",
+      "canonical_for_corpus_reading": true,
+      "source_file_relative_to_pack_root": "../reference-notebooks/N7v2.pdf",
+      "pages_in_export": 52,
+      "sha256": "134fe6ad507ff4394bbde48694b8691a1fc114c2ec2a60ccc7f750c8bd814a67",
+      "review_date": "2026-10-12",
+      "text_review": {
+        "status": "complete available layer",
+        "method": "On-device Apple Vision OCR of scanned handwriting; all exported slots independently read in ordered batches.",
+        "pdf_page_ranges_read": [
+          [
+            1,
+            52
+          ]
+        ],
+        "page_slots_read": 52,
+        "pdf_page_ranges_not_read": []
+      },
+      "visual_review": {
+        "status": "selected partial",
+        "pdf_pages_viewed": [
+          1,
+          30,
+          36,
+          37,
+          38,
+          41
+        ],
+        "pdf_page_ranges_viewed": [
+          [
+            1,
+            1
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            41,
+            41
+          ]
+        ],
+        "pages_viewed": 6,
+        "pdf_page_ranges_not_viewed": [
+          [
+            2,
+            29
+          ],
+          [
+            31,
+            35
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            42,
+            52
+          ]
+        ],
+        "pages_not_viewed": 46
+      },
+      "limitations": [
+        "Selected visual inspection only: 46 pages unviewed.",
+        "Printed page 36 missing between PDF37/printed35 and PDF38/printed37; no activity absence inferred.",
+        "No code execution or exact character audit."
+      ]
+    },
+    {
+      "resource_id": "N8recf",
+      "notebook_id": "N8",
+      "canonical_for_corpus_reading": true,
+      "source_file_relative_to_pack_root": "../reference-notebooks/N8recf.pdf",
+      "pages_in_export": 246,
+      "sha256": "2ed78dae49944c70fa2ba362f2887a1d3e2887cbbd8865acfa1cb35df8cbc49c",
+      "review_date": "2026-10-12",
+      "text_review": {
+        "status": "complete available layer",
+        "method": "On-device Apple Vision OCR of scanned handwriting and pasted code; all exported slots read; truncated79-82 reread.",
+        "pdf_page_ranges_read": [
+          [
+            1,
+            246
+          ]
+        ],
+        "page_slots_read": 246,
+        "pdf_page_ranges_not_read": []
+      },
+      "visual_review": {
+        "status": "selected partial",
+        "pdf_pages_viewed": [
+          1,
+          2,
+          3,
+          4,
+          9,
+          10,
+          11,
+          12,
+          46,
+          51,
+          52,
+          63,
+          64,
+          65,
+          84,
+          137,
+          138,
+          139,
+          140,
+          153,
+          176,
+          177,
+          178,
+          239
+        ],
+        "pdf_page_ranges_viewed": [
+          [
+            1,
+            4
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            51,
+            52
+          ],
+          [
+            63,
+            65
+          ],
+          [
+            84,
+            84
+          ],
+          [
+            137,
+            140
+          ],
+          [
+            153,
+            153
+          ],
+          [
+            176,
+            178
+          ],
+          [
+            239,
+            239
+          ]
+        ],
+        "pages_viewed": 24,
+        "pdf_page_ranges_not_viewed": [
+          [
+            5,
+            8
+          ],
+          [
+            13,
+            45
+          ],
+          [
+            47,
+            50
+          ],
+          [
+            53,
+            62
+          ],
+          [
+            66,
+            83
+          ],
+          [
+            85,
+            136
+          ],
+          [
+            141,
+            152
+          ],
+          [
+            154,
+            175
+          ],
+          [
+            179,
+            238
+          ],
+          [
+            240,
+            246
+          ]
+        ],
+        "pages_not_viewed": 222
+      },
+      "limitations": [
+        "222 pages not visually inspected.",
+        "One-student source cannot demonstrate multi-author collaboration/meeting practice.",
+        "OCR is not a verbatim transcription; exact code, tiny annotations and compilation not audited.",
+        "Later compressed/redacted official-hosted edition of same corpus, not current-policy authority."
+      ]
+    },
+    {
+      "resource_id": "N8drive",
+      "notebook_id": "N8",
+      "canonical_for_corpus_reading": false,
+      "source_file_relative_to_pack_root": "../reference-notebooks/N8drive.pdf",
+      "pages_in_export": 239,
+      "sha256": "9968b7c7325f0837f23e57b1877fd3082e5f08dcbddc6a225d8abf1cdf618dbd",
+      "review_date": "2026-10-12",
+      "text_review": {
+        "status": "not independently text-reviewed",
+        "method": "Not independently read end-to-end; all239 low-resolution renders used only for edition similarity, not content reading.",
+        "pdf_page_ranges_read": [],
+        "page_slots_read": 0,
+        "pdf_page_ranges_not_read": [
+          [
+            1,
+            239
+          ]
+        ]
+      },
+      "visual_review": {
+        "status": "selected partial",
+        "pdf_pages_viewed": [
+          3,
+          84,
+          137,
+          139,
+          239
+        ],
+        "pdf_page_ranges_viewed": [
+          [
+            3,
+            3
+          ],
+          [
+            84,
+            84
+          ],
+          [
+            137,
+            137
+          ],
+          [
+            139,
+            139
+          ],
+          [
+            239,
+            239
+          ]
+        ],
+        "pages_viewed": 5,
+        "pdf_page_ranges_not_viewed": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            83
+          ],
+          [
+            85,
+            136
+          ],
+          [
+            138,
+            138
+          ],
+          [
+            140,
+            238
+          ]
+        ],
+        "pages_not_viewed": 234
+      },
+      "limitations": [
+        "Only five enlarged page pairs visually compared.",
+        "Low-resolution perceptual matches do not establish all shared words/pixels identical.",
+        "Author edition ends April19/Book2printed100; official adds7 pages through May29."
+      ],
+      "edition_comparison": {
+        "method": "Perceptual-hash nearest-page comparison across all239 author and246 official low-resolution renders, followed by five enlarged visual page-pair checks.",
+        "same_number_best_matches": 232,
+        "author_pages_compared": 239,
+        "official_extra_pdf_pages": [
+          [
+            240,
+            246
+          ]
+        ],
+        "visually_confirmed_updated_pages": [
+          3,
+          137,
+          139
+        ],
+        "counting": "Same notebook corpus; never count editions as independent practice observations."
+      }
+    }
+  ]
+}

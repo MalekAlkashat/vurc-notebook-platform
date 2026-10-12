@@ -1,0 +1,43 @@
+{
+  "entry_id": "TEST-F3-E1",
+  "source_revision": "TEST-F3-E1-r1",
+  "submitted_at": "2026-10-10T18:00:00+03:00",
+  "revision_received_at": "2026-10-10T18:00:00+03:00",
+  "record_status": "captured",
+  "title": "Late battery observation",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "primary_issue": "TEST-issue-roller",
+  "related_issues": [],
+  "entry_type": "test",
+  "work_time": {
+    "precision": "date_only",
+    "reported_label": "2026-10-02",
+    "start": "2026-10-02",
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "late",
+  "body": "I think the battery was low during that run. I do not remember which battery we used.",
+  "assets": [
+    "TEST-F3-photo"
+  ],
+  "credits": [],
+  "relationships": [
+    {
+      "type": "follows",
+      "target_id": "TEST-F3-E0",
+      "basis": "fixture:TEST-F3-E1",
+      "target_revision": "TEST-F3-E0-r1",
+      "target_kind": "entry"
+    }
+  ],
+  "test_question": "Was the low battery related to the stall?",
+  "test_results": "The robot stalled once.",
+  "uncertainties": [
+    "I do not remember which battery we used."
+  ],
+  "test_only": true,
+  "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook."
+}

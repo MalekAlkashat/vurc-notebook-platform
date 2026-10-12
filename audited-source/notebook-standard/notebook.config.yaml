@@ -1,0 +1,785 @@
+---
+schema_version: 1.0.0
+spec_version: 0.1.0
+normative_spec: NOTEBOOK_SPEC.md
+status: candidate_for_student_adaptation
+program: VURC
+season: 2026-27
+team_id: 
+requirement_registry:
+  R01:
+    statement: Students supply engineering substance, captions and summaries; assembly
+      copies it faithfully.
+    origin: U1 §1; O1 Ownership; O2 Notebooks
+  R02:
+    statement: Capture originals and source revisions without overwriting them.
+    origin: U1 §1/§5D; proposed storage default PD01
+  R03:
+    statement: Every included entry has exactly one primary issue; related issues
+      remain secondary links.
+    origin: U1 §1
+  R04:
+    statement: Keep work timing separate from immutable submission timing.
+    origin: U1 §1
+  R05:
+    statement: Represent date-only, ranges, unknown timing and late submissions honestly.
+    origin: U1 §1/§5C
+  R06:
+    statement: Identify writers separately from contributors.
+    origin: U1 §5C; O3 RB02
+  R07:
+    statement: Use a small entry vocabulary for engineering, research, meetings and
+      competition work.
+    origin: U1 §1/§4; proposed taxonomy PD02
+  R08:
+    statement: Keep original assets, credit and student explanation attached to the
+      record.
+    origin: U1 §4/§5D; O3 RB04/RB12
+  R09:
+    statement: Use typed stable links between records and assets.
+    origin: U1 §5C; proposed link vocabulary PD03
+  R10:
+    statement: Document investigations cumulatively rather than repeating the whole
+      design cycle.
+    origin: U1 §4/§5C; O1 Reviewing; O3 RB14/RB16
+  R11:
+    statement: Tests identify method, configuration, observations and units where
+      needed; gaps remain visible.
+    origin: U1 §4; O3 RB09/RB10
+  R12:
+    statement: Record student decisions, options, criteria and evidence when a decision
+      is asserted.
+    origin: U1 §4; O3 RB07/RB11
+  R13:
+    statement: Corrections are attributed revisions or linked correction entries;
+      preserve contradictions.
+    origin: U1 §1/§5D
+  R14:
+    statement: Freeze published editions with source revisions, checksums and a manifest.
+    origin: U1 §5D; proposed manifest PD04
+  R15:
+    statement: Stable IDs identify evidence; the renderer resolves page numbers and
+      links.
+    origin: U1 §5C
+  R16:
+    statement: Separate integrity failures from incomplete engineering evidence; ask
+      source-linked questions.
+    origin: U1 §5G
+  R17:
+    statement: Use restrained readable presentation; never generate meaningful figure
+      captions.
+    origin: U1 §4/§5C; O1 Reviewing
+  R18:
+    statement: Check current VURC rules and event submission requirements before publication.
+    origin: U2; O5 G2/Section6; O1 What You Receive
+  R19:
+    statement: Students write the one-page season summary and, when code is used,
+      code summary.
+    origin: O4 Writing and Submitting
+  R20:
+    statement: Students credit outside ideas at use and maintain the current-use event
+      credit list.
+    origin: O2 Help and Its Limits; O4
+  R21:
+    statement: Maintenance prepares drafts and reports; publication and destructive
+      changes require explicit authority.
+    origin: U1 §5D
+  R22:
+    statement: Use explicit capture, review and inclusion gates; do not silently discard
+      incomplete uploads.
+    origin: U1 §5D/§5G; proposed state model PD05
+  R23:
+    statement: Keep one canonical chronological entry stream and issue-oriented links
+      without duplicating bodies.
+    origin: U1 §5C; proposed assembly PD06
+  R24:
+    statement: Explain code intention and development in student words; link exact
+      code versions and tests.
+    origin: U1 §4; O3 RB13
+  R25:
+    statement: Omit unused prompts and empty future sections; prohibit published placeholders.
+    origin: U1 §5C/§5F
+  R26:
+    statement: Students evaluate, adapt, understand and credit this nonofficial template
+      proposal.
+    origin: O2 Starting points/Notebooks
+  R27:
+    statement: Keep issue lifecycle changes, reopened work and superseded designs
+      as history.
+    origin: U1 §5D; proposed issue model PD07
+  R28:
+    statement: Flag conflicting requirements and accounts; students resolve engineering
+      meaning.
+    origin: U1 §1/§5A/§5D
+  R29:
+    statement: Fabricated parts require student design/construction documentation
+      and multi-view drawings.
+    origin: O5 VUR7, PDF94 / printed82
+sections:
+- id: S01
+  title: Identity and contents
+  status: required
+  order: 1
+  requirement_ids:
+  - R06
+  - R15
+- id: S02
+  title: Season summary
+  status: conditional
+  order: 2
+  requirement_ids:
+  - R19
+  - R26
+- id: S03
+  title: Code summary
+  status: conditional
+  order: 3
+  requirement_ids:
+  - R19
+  - R24
+- id: S04
+  title: Current-use credits
+  status: conditional
+  order: 4
+  requirement_ids:
+  - R08
+  - R20
+- id: S05
+  title: Issue directory and overviews
+  status: required
+  order: 5
+  requirement_ids:
+  - R03
+  - R10
+  - R23
+  - R27
+- id: S06
+  title: Chronological entry stream
+  status: required
+  order: 6
+  requirement_ids:
+  - R01
+  - R04
+  - R05
+  - R23
+- id: S07
+  title: Fabricated-part evidence
+  status: conditional
+  order: 7
+  requirement_ids:
+  - R08
+  - R18
+  - R29
+- id: S08
+  title: Supporting appendices
+  status: conditional
+  order: 8
+  requirement_ids:
+  - R08
+  - R15
+  - R24
+  - R25
+- id: S09
+  title: Edition and integrity record
+  status: required
+  order: 9
+  requirement_ids:
+  - R14
+  - R16
+  - R21
+  - R28
+entry_types:
+- id: update
+  template: templates/base-entry.md
+  section: S06
+  requirement_ids:
+  - R07
+  - R10
+- id: test
+  template: templates/test-entry.md
+  section: S06
+  requirement_ids:
+  - R11
+- id: decision
+  template: templates/decision-entry.md
+  section: S06
+  requirement_ids:
+  - R12
+- id: meeting
+  template: templates/meeting-entry.md
+  section: S06
+  requirement_ids:
+  - R07
+- id: competition
+  template: templates/base-entry.md
+  section: S06
+  requirement_ids:
+  - R07
+other_templates:
+  issue_overview: templates/issue-overview.md
+  season_summary: templates/season-summary.md
+  code_summary: templates/code-summary.md
+fields:
+  entry_id:
+    type: id
+    supplier: system
+    requirement_stage: capture
+    meaning: Immutable record ID; never derived from page number.
+    requirement_ids:
+    - R02
+    - R15
+  source_revision:
+    type: id
+    supplier: system
+    requirement_stage: capture
+    meaning: Immutable source revision ID; a new revision never replaces the original.
+    requirement_ids:
+    - R02
+    - R13
+  submitted_at:
+    type: RFC3339 timestamp
+    supplier: system
+    requirement_stage: capture
+    meaning: Time original payload was received, including offset; retained on later
+      revisions.
+    requirement_ids:
+    - R04
+  revision_received_at:
+    type: RFC3339 timestamp
+    supplier: system
+    requirement_stage: capture
+    meaning: Receipt time for this immutable source revision; equals submitted_at
+      on first revision and changes for later revisions.
+    requirement_ids:
+    - R04
+    - R13
+  original_payload:
+    type: source locator
+    supplier: system
+    requirement_stage: capture
+    meaning: Immutable original form/message and upload references; exact wording
+      retained.
+    requirement_ids:
+    - R01
+    - R02
+  record_status:
+    type: enum
+    supplier: system
+    requirement_stage: capture
+    meaning: Processing state; inclusion needs the documented gate.
+    requirement_ids:
+    - R22
+    allowed_values:
+    - captured
+    - needs_review
+    - eligible
+    - included
+    - quarantined
+  title:
+    type: string
+    supplier: student
+    requirement_stage: inclusion
+    meaning: Student-supplied descriptive title; ask rather than invent.
+    requirement_ids:
+    - R01
+    - R25
+  authors:
+    type: member_id[]
+    supplier: student
+    requirement_stage: inclusion
+    meaning: Nonempty list of students who wrote this content; resolved through team
+      member records.
+    requirement_ids:
+    - R06
+  contributors:
+    type: member_id[]
+    supplier: student
+    requirement_stage: recommended
+    meaning: People contributing to the work but not necessarily writing the entry;
+      roles optional.
+    requirement_ids:
+    - R06
+  primary_issue:
+    type: issue_id
+    supplier: student
+    requirement_stage: inclusion
+    meaning: Exactly one primary issue; general planning may use a real planning issue.
+    requirement_ids:
+    - R03
+  related_issues:
+    type: issue_id[]
+    supplier: student
+    requirement_stage: recommended
+    meaning: Zero or more secondary issues, without duplicate entry bodies.
+    requirement_ids:
+    - R03
+    - R09
+  entry_type:
+    type: enum
+    supplier: student
+    requirement_stage: inclusion
+    meaning: Choose by the purpose of this record, not the subsystem.
+    requirement_ids:
+    - R07
+    allowed_values:
+    - update
+    - test
+    - decision
+    - meeting
+    - competition
+  domain:
+    type: enum[]
+    supplier: student
+    requirement_stage: recommended
+    meaning: Work area labels for filtering; more than one allowed.
+    requirement_ids:
+    - R07
+    allowed_values:
+    - mechanical
+    - electrical
+    - programming
+    - autonomous
+    - research
+    - strategy
+    - management
+    - other
+  work_time:
+    type: work_time object
+    supplier: student
+    requirement_stage: inclusion
+    meaning: Reported work timing with precision and original label; explicitly unknown
+      is valid but flagged.
+    requirement_ids:
+    - R04
+    - R05
+  late_status:
+    type: enum
+    supplier: student/system
+    requirement_stage: inclusion
+    meaning: Student-declared late/on-time; system may flag possible_late or unknown,
+      never invent a date.
+    requirement_ids:
+    - R05
+    allowed_values:
+    - on_time
+    - late
+    - possible_late
+    - unknown
+  body:
+    type: verbatim Markdown string
+    supplier: student
+    requirement_stage: inclusion
+    meaning: Student observations/actions/meaning in original words; at least meaningful
+      text or explained evidence.
+    requirement_ids:
+    - R01
+    - R10
+  assets:
+    type: asset[]
+    supplier: student/system
+    requirement_stage: conditional
+    meaning: Required when referenced; publisher adds hash/locator while student supplies
+      meaningful caption/annotation.
+    requirement_ids:
+    - R08
+    - R17
+  credits:
+    type: credit_id[]
+    supplier: student
+    requirement_stage: conditional
+    meaning: Required when outside ideas, code, images or sources are used; follows
+      historical as well as current use.
+    requirement_ids:
+    - R08
+    - R20
+  relationships:
+    type: relationship[]
+    supplier: student/system
+    requirement_stage: conditional
+    meaning: Required for asserted change/retest/correction/evidence links; semantic
+      links require student evidence.
+    requirement_ids:
+    - R09
+    - R13
+  uncertainties:
+    type: string[]
+    supplier: student
+    requirement_stage: recommended
+    meaning: Original uncertainty labels; never promoted to established conclusions.
+    requirement_ids:
+    - R01
+    - R16
+  next_steps:
+    type: string[]
+    supplier: student
+    requirement_stage: recommended
+    meaning: Student-reported next work; omission does not force invented reflection.
+    requirement_ids:
+    - R10
+  test_question:
+    type: string
+    supplier: student
+    requirement_stage: conditional
+    meaning: For a test, what is being checked; absent answer is evidence-gap flag.
+    requirement_ids:
+    - R11
+  test_method:
+    type: string
+    supplier: student
+    requirement_stage: conditional
+    meaning: For a test, repeatable method, repetitions, conditions and changes between
+      runs; distinguish development from unchanged-state confirmation.
+    requirement_ids:
+    - R11
+  test_configuration:
+    type: string/asset references
+    supplier: student
+    requirement_stage: conditional
+    meaning: For a test, robot/code/part version, relevant controlled conditions,
+      offered/result denominator and any per-run configuration change.
+    requirement_ids:
+    - R11
+    - R24
+  test_results:
+    type: verbatim text/table/asset references
+    supplier: student
+    requirement_stage: conditional
+    meaning: For a test, actual qualitative or quantitative observations, including
+      failures.
+    requirement_ids:
+    - R11
+  decision_choice:
+    type: string
+    supplier: student
+    requirement_stage: conditional
+    meaning: For a decision, student choice and status (tentative or committed) in
+      own words.
+    requirement_ids:
+    - R12
+  decision_basis:
+    type: string/reference[]
+    supplier: student
+    requirement_stage: conditional
+    meaning: For a decision, evidence, alternatives/criteria actually considered;
+      gaps flagged.
+    requirement_ids:
+    - R12
+  meeting_topics:
+    type: string[]
+    supplier: student
+    requirement_stage: conditional
+    meaning: For a meeting, topics; questions/actions are ordinary meeting evidence.
+    requirement_ids:
+    - R07
+  competition_context:
+    type: string
+    supplier: student
+    requirement_stage: conditional
+    meaning: For competition reflection, event/date or session identity; only claims
+      actually made.
+    requirement_ids:
+    - R07
+  code_reference:
+    type: versioned locator
+    supplier: student/system
+    requirement_stage: conditional
+    meaning: Required when code development claim relies on a specific version; preserve
+      exact commit/file or attachment.
+    requirement_ids:
+    - R24
+  review_flags:
+    type: flag[]
+    supplier: system/student
+    requirement_stage: recommended
+    meaning: Source-linked integrity/evidence questions; each has owner, state and
+      affected revision.
+    requirement_ids:
+    - R16
+    - R28
+  included_revision:
+    type: source_revision id
+    supplier: system
+    requirement_stage: conditional
+    meaning: Exact revision selected in an export; changes only in a new draft edition.
+    requirement_ids:
+    - R14
+stage_semantics:
+  capture: Record the raw submission plus immutable system metadata even when incomplete.
+  inclusion: Must exist and resolve before inclusion; explicitly unknown work_time
+    and flagged late_status are permitted.
+  conditional: Required when the stated condition is true; semantic/test detail omissions
+    are evidence flags, not invented replacements.
+  recommended: Helpful; omission alone is not an integrity failure.
+object_definitions:
+  work_time:
+    required:
+    - precision
+    - reported_label
+    properties:
+      precision:
+        enum:
+        - instant
+        - date_only
+        - range
+        - unknown
+      reported_label: original student label or explicit unknown
+      start: ISO date or RFC3339 timestamp or null
+      end: ISO date or RFC3339 timestamp or null
+      timezone: IANA zone or offset or null
+    rules:
+    - Date-only never becomes midnight.
+    - Instant requires timezone or explicit timezone-unknown flag; preserve original
+      label.
+    - Range start/end must be ordered when both are known.
+    - Unknown has null start/end; no manufactured date.
+  asset:
+    required:
+    - asset_id
+    - original_locator
+    - sha256
+    - status
+    properties:
+      asset_id: immutable id
+      original_locator: original source locator
+      sha256: hex SHA256 for completed upload; null while pending
+      status:
+        enum:
+        - pending
+        - verified
+        - missing
+        - unreadable
+      caption: student text or null
+      credit_id: student credit id or null
+      filename: original name
+    rules:
+    - Pending/missing/unreadable referenced asset blocks including that revision.
+    - Verified but unexplained visual triggers an evidence flag.
+  credit:
+    required:
+    - credit_id
+    - source
+    - student_use_note
+    - authors
+    - current_use
+    properties:
+      credit_id: stable id
+      source: URL/file/author/title available from student
+      student_use_note: what students used/adapted in own words
+      authors: member_id[]
+      current_use: student-confirmed boolean or null while historical status is unknown;
+        resolve before event current-use list
+      related_entry_ids: entry_id[]
+  relationship:
+    required:
+    - type
+    - target_id
+    properties:
+      type: permitted_relationships key
+      target_id: stable target entry/issue/asset ID
+      target_revision: exact source revision for entry/issue targets; omitted for
+        immutable asset targets
+      basis: student source revision or literal source link
+    rules:
+    - All targets resolve; entry/issue target_revision is required and pinned.
+    - No link to the same (target_id, target_revision) pair as the source; same entry
+      with a prior revision is valid.
+    - Correction and supersession revision graphs must be acyclic.
+  fabricated_part:
+    required:
+    - part_id
+    - source_revision
+    - authors
+    - makers
+    - current_use
+    - drawings
+    - design_provenance
+    - construction_provenance
+    properties:
+      part_id: stable system ID
+      source_revision: immutable source revision ID
+      authors: student designer member_id[]
+      makers: student maker member_id[]
+      current_use: student-confirmed boolean
+      drawings: original asset_id[] with drawing revision, including multi-view engineering
+        drawing
+      design_provenance: student source records/entry IDs documenting design
+      construction_provenance: student source records/entry IDs documenting construction
+    rules:
+    - For current_use true, multi-view drawings and student provenance must exist
+      and be available under VUR7.
+    - Publisher resolves links; students supply and verify all design/construction
+      claims.
+  flag:
+    required:
+    - check_id
+    - entry_id
+    - source_revision
+    - owner
+    - state
+    - question
+    properties:
+      state:
+        enum:
+        - open
+        - answered
+        - waived_with_reason
+      owner: student or publisher
+      question: specific source-linked question; no guessed answer
+issue_fields:
+  issue_id:
+    type: id
+    supplier: system
+    requirement_stage: capture
+  source_revision:
+    type: id
+    supplier: system
+    requirement_stage: capture
+  submitted_at:
+    type: RFC3339 timestamp
+    supplier: system
+    requirement_stage: capture
+  revision_received_at:
+    type: RFC3339 timestamp
+    supplier: system
+    requirement_stage: capture
+  original_payload:
+    type: immutable source locator
+    supplier: system
+    requirement_stage: capture
+  title:
+    type: string
+    supplier: student
+    requirement_stage: inclusion
+  authors:
+    type: member_id[]
+    supplier: student
+    requirement_stage: inclusion
+  purpose:
+    type: verbatim Markdown
+    supplier: student
+    requirement_stage: inclusion
+  constraints:
+    type: string[]
+    supplier: student
+    requirement_stage: recommended
+  criteria:
+    type: string[]
+    supplier: student
+    requirement_stage: recommended
+  state:
+    type: enum
+    allowed_values:
+    - open
+    - paused
+    - resolved
+    - abandoned
+    supplier: student
+    requirement_stage: inclusion
+  state_history:
+    type: attributed transitions[]
+    supplier: student/system
+    requirement_stage: conditional
+  evidence_links:
+    type: entry_id[]
+    supplier: system
+    requirement_stage: recommended
+  closure_reason:
+    type: student text/reference[]
+    supplier: student
+    requirement_stage: conditional
+summary_fields:
+  summary_type:
+    type: enum
+    allowed_values:
+    - season
+    - code
+    supplier: student
+    requirement_stage: inclusion
+  body:
+    type: verbatim Markdown
+    supplier: student
+    requirement_stage: inclusion
+  authors:
+    type: member_id[]
+    supplier: student
+    requirement_stage: inclusion
+  source_revision:
+    type: id
+    supplier: system
+    requirement_stage: capture
+  submitted_at:
+    type: RFC3339 timestamp
+    supplier: system
+    requirement_stage: capture
+  revision_received_at:
+    type: RFC3339 timestamp
+    supplier: system
+    requirement_stage: capture
+  original_payload:
+    type: immutable source locator
+    supplier: system
+    requirement_stage: capture
+  source_entry_ids:
+    type: entry_id[]
+    supplier: student
+    requirement_stage: conditional
+  code_references:
+    type: versioned locator[]
+    supplier: student/system
+    requirement_stage: conditional
+permitted_relationships:
+  follows: earlier related work
+  tests: design/code/entry being tested
+  informs: this evidence record informs the target later record
+  changes: earlier design/configuration being changed
+  retests: prior test being repeated after a change
+  corrects: prior record whose claim is explicitly corrected
+  supersedes: prior design version replaced but preserved
+  supports: target asset/data/source supports this record claim
+routing_rules:
+  canonical_entry_section: S06
+  issue_overviews_section: S05
+  related_issue_views: links_only
+  large_supporting_assets_section: S08
+  fabricated_parts_section: S07
+  no_empty_sections: true
+  every_entry_type_uses_primary_issue: true
+display:
+  heading_levels:
+    section: 1
+    issue_or_entry: 2
+    student_subheading: 3
+  header_fields:
+  - entry_id
+  - title
+  - authors
+  - work_time
+  - submitted_at
+  - revision_received_at
+  - late_status
+  - primary_issue
+  - source_revision
+  figures: stable asset ID plus original student caption; unresolved caption flag
+    displayed
+  tables: units in headers where applicable; original observations retained
+  code: monospace excerpts, exact version and student explanation; full source may
+    be appendix
+  pagination: resolved_at_render
+  ordering: known work dates ascending; ties submitted_at then entry_id; unknown work
+    dates in explicit undated group
+  timezone_default: 
+  page_break: avoid splitting headers/captions; do not force one page per entry
+  color: optional single accent; never sole carrier of meaning
+defaults:
+  auto_publish: false
+  ai_rewrite: false
+  raw_sources_immutable: true
+  fixture_ids_excluded_prefix: TEST-
+  summary_submission: event_confirmed; digital proposed front pages plus separate
+    exports
+  issue_views_duplicate_body: false
+adoption_blockers:
+- Students evaluate/adapt/credit proposal and choose their own content.
+- Team identity/membership and real source records not supplied.
+- Event-specific summary format and submission requirements must be checked.
+- Conditional VUR7 fabricated-part documentation must exist when applicable.

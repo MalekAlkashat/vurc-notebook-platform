@@ -1,0 +1,32 @@
+{
+  "part_id": "TEST-part-bracket",
+  "source_revision": "TEST-part-bracket-r1",
+  "submitted_at": "2026-10-07T18:00:00+03:00",
+  "revision_received_at": "2026-10-07T18:00:00+03:00",
+  "test_only": true,
+  "authors": [
+    "TEST-member-A"
+  ],
+  "makers": [
+    "TEST-member-B"
+  ],
+  "title": "TEST ONLY fictional bracket",
+  "current_use": true,
+  "drawings": [
+    "TEST-part-drawing"
+  ],
+  "drawing_revision": "TEST-PART-DRAWING-r1",
+  "design_provenance": [
+    {
+      "entry_id": "TEST-DESIGN-E2",
+      "source_revision": "TEST-DESIGN-E2-r1"
+    }
+  ],
+  "construction_provenance": [
+    {
+      "entry_id": "TEST-DESIGN-E2",
+      "source_revision": "TEST-DESIGN-E2-r1"
+    }
+  ],
+  "body": "TEST ONLY hypothetical fabricated-part record. Authors and makers are fictional; no physical fabrication occurred. The multiview drawing and source links exist solely to test conditional section rendering."
+}

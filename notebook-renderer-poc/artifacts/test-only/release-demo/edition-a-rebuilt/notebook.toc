@@ -1,0 +1,28 @@
+\contentsline {section}{\numberline {1}Season summary}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}TEST-season-A}{2}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Code summary}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}TEST-code-summary-A}{3}{subsection.2.1}%
+\contentsline {section}{\numberline {3}Credit register}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}TEST-credit-current}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}TEST-credit-historical}{4}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Issue directory}{5}{section.4}%
+\contentsline {subsection}{\numberline {4.1}TEST ONLY roller work}{5}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}TEST ONLY team planning}{5}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}TEST ONLY controller timing}{5}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Chronological entries}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}TEST ONLY planning meeting}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Rail observation}{6}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Earlier battery observation}{7}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}TEST ONLY exact controller attachment}{7}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Roller test}{8}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}TEST ONLY initial bracket design}{9}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Gap decision}{9}{subsection.5.7}%
+\contentsline {subsection}{\numberline {5.8}Gap change}{10}{subsection.5.8}%
+\contentsline {subsection}{\numberline {5.9}Gap retest}{10}{subsection.5.9}%
+\contentsline {subsection}{\numberline {5.10}TEST ONLY superseded bracket}{10}{subsection.5.10}%
+\contentsline {subsection}{\numberline {5.11}TEST ONLY first event recap}{11}{subsection.5.11}%
+\contentsline {section}{\numberline {6}Fabricated-part fixture evidence}{12}{section.6}%
+\contentsline {subsection}{\numberline {6.1}TEST ONLY fictional bracket}{12}{subsection.6.1}%
+\contentsline {section}{\numberline {7}Source history and event summary archive}{13}{section.7}%
+\contentsline {subsection}{\numberline {7.1}TEST ONLY fictional event A}{13}{subsection.7.1}%
+\contentsline {section}{\numberline {8}Edition and integrity record}{14}{section.8}%

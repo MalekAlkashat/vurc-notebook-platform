@@ -1,0 +1,1504 @@
+{
+  "assets": [
+    {
+      "asset_id": "TEST-wide-image",
+      "caption": "TEST ONLY synthetic landscape diagram. The original supplied caption deliberately spans several sentences to check wrapping without detached labels or hidden content. It contains no photograph, observation, or claim about an actual team. The same drawing is used to test whether the renderer scales a very wide image within printable page margins and keeps this entire student-text fixture caption attached to the correct stable asset ID.",
+      "credit_id": null,
+      "fixture_notice": "Synthetic fictional drawing. This is not real robot evidence.",
+      "mime_type": "image/png",
+      "original_locator": "assets/wide-layout.png",
+      "path": "assets/wide-layout.png",
+      "sha256": "60b465a1c27b1f6c05b6b46a511cf5d3a0eb93fc4c5279bd1714cb8e7557541b",
+      "status": "verified",
+      "test_only": true
+    },
+    {
+      "asset_id": "TEST-portrait-image",
+      "caption": "TEST ONLY synthetic portrait diagram, not real robot evidence.",
+      "credit_id": null,
+      "fixture_notice": "Synthetic fictional drawing. This is not real robot evidence.",
+      "mime_type": "image/png",
+      "original_locator": "assets/portrait-layout.png",
+      "path": "assets/portrait-layout.png",
+      "sha256": "4727676164e324681e93a537b20608b6e43711c48e6fe135c35fa45cd5a06084",
+      "status": "verified",
+      "test_only": true
+    },
+    {
+      "asset_id": "TEST-part-drawing",
+      "caption": "TEST ONLY fictional part, drawing revision TEST-PART-DRAWING-r1. Top, front and side views are illustrated; dimensions are fictional.",
+      "credit_id": null,
+      "fixture_notice": "Synthetic fictional drawing. This is not real robot evidence.",
+      "mime_type": "image/png",
+      "original_locator": "assets/part-multiview.png",
+      "path": "assets/part-multiview.png",
+      "sha256": "3e2d9ae9c060f1b43cc592af355c0991276cb5c35300b0baa7929bf85a87dd17",
+      "status": "verified",
+      "test_only": true
+    },
+    {
+      "asset_id": "TEST-captionless-image",
+      "caption": null,
+      "credit_id": null,
+      "fixture_notice": "Synthetic fictional drawing. This is not real robot evidence.",
+      "mime_type": "image/png",
+      "original_locator": "assets/captionless-layout.png",
+      "path": "assets/captionless-layout.png",
+      "sha256": "deca733f34860e5257fef8309d1732823deb594255ccd6ff19f74c52a5e29f32",
+      "status": "verified",
+      "test_only": true
+    },
+    {
+      "asset_id": "TEST-F1-photo",
+      "caption": "Left roller next to the rail.",
+      "credit_id": null,
+      "fixture_flags": [
+        "Deliberate original fixture caption/bytes mismatch: this JPEG depicts no robot. Caption is preserved exactly as supplied, not validated as real evidence."
+      ],
+      "mime_type": "image/jpeg",
+      "original_locator": "assets/TEST-photo.jpg",
+      "path": "assets/TEST-photo.jpg",
+      "sha256": "31dc14dc0e0cc625cb61d20e863ff9d0e2ccbd3b83fbcd7beb891d336b15a118",
+      "status": "verified",
+      "test_only": true
+    },
+    {
+      "asset_id": "TEST-F3-photo",
+      "caption": null,
+      "mime_type": "image/jpeg",
+      "original_locator": "not-uploaded.jpg",
+      "path": "assets/not-uploaded.jpg",
+      "sha256": null,
+      "status": "pending",
+      "test_only": true
+    },
+    {
+      "asset_id": "TEST-code-file",
+      "caption": "TEST ONLY exact synthetic source attachment, TEST-CODE-r1.",
+      "credit_id": null,
+      "mime_type": "text/x-c++src",
+      "original_locator": "assets/fictional-controller.cpp",
+      "path": "assets/fictional-controller.cpp",
+      "sha256": "c4f19b49e9b2a7e4e0db85ef309be6ec3eac9110103bb1bb69856e6e1d490d1f",
+      "status": "verified",
+      "test_only": true
+    },
+    {
+      "asset_id": "TEST-event-A-snapshot",
+      "caption": "TEST ONLY exact fictional event A snapshot source; not an official event submission.",
+      "mime_type": "application/json",
+      "original_locator": "assets/event-A-submission-snapshot.json",
+      "path": "assets/event-A-submission-snapshot.json",
+      "sha256": "7a373152381b1bac95d0ce88c8f23c2e91493936d52a43907707a529f9f93012",
+      "status": "verified",
+      "test_only": true
+    },
+    {
+      "asset_id": "TEST-event-B-snapshot",
+      "caption": "TEST ONLY exact fictional event B snapshot source; not an official event submission.",
+      "mime_type": "application/json",
+      "original_locator": "assets/event-B-submission-snapshot.json",
+      "path": "assets/event-B-submission-snapshot.json",
+      "sha256": "6df444d5c164869ce5582ad395e71aaa185563009f8695675d4cf174da1b062b",
+      "status": "verified",
+      "test_only": true
+    }
+  ],
+  "credits": [
+    {
+      "authors": [
+        "TEST-member-C"
+      ],
+      "credit_id": "TEST-credit-current",
+      "current_use": true,
+      "original_payload": {
+        "path": "sources/credits/TEST-credit-current-r2.json",
+        "sha256": "2b0d9bbc09b61ef3efa7025caad1d7780ecd1126c25f949da2ccb510ae4a4d1a"
+      },
+      "related_entry_ids": [
+        "TEST-CODE-E1"
+      ],
+      "revision_received_at": "2026-10-11T18:00:00+03:00",
+      "source": "TEST ONLY fictional controller tutorial; no real external source is asserted.",
+      "source_revision": "TEST-credit-current-r2",
+      "student_use_note": "TEST ONLY the same fictional tutorial remains used in synthetic controller version TEST-CODE-r1; this attribution adds the exact attachment ID TEST-code-file.",
+      "submitted_at": "2026-10-02T18:00:00+03:00",
+      "test_only": true
+    },
+    {
+      "authors": [
+        "TEST-member-A"
+      ],
+      "credit_id": "TEST-credit-historical",
+      "current_use": false,
+      "original_payload": {
+        "path": "sources/credits/TEST-credit-historical-r1.json",
+        "sha256": "cb83cb23254bf5419b52fa8d7989bacc92a11cc39a3fc06e04bab62d1dc94392"
+      },
+      "related_entry_ids": [
+        "TEST-DESIGN-E1"
+      ],
+      "revision_received_at": "2026-10-03T18:00:00+03:00",
+      "source": "TEST ONLY fictional former bracket sketch source.",
+      "source_revision": "TEST-credit-historical-r1",
+      "student_use_note": "TEST ONLY this synthetic source informed the earlier design fixture; it is no longer used.",
+      "submitted_at": "2026-10-03T18:00:00+03:00",
+      "test_only": true
+    },
+    {
+      "authors": [
+        "TEST-member-B"
+      ],
+      "credit_id": "TEST-credit-unknown",
+      "current_use": null,
+      "original_payload": {
+        "path": "sources/credits/TEST-credit-unknown-r1.json",
+        "sha256": "d34be6115cdc8089f951f230773945648a90d9c412443dda0bbe1cd5380f5990"
+      },
+      "related_entry_ids": [
+        "TEST-UNKNOWN-E1"
+      ],
+      "revision_received_at": "2026-10-09T18:00:00+03:00",
+      "source": "TEST ONLY fictional undated discussion source.",
+      "source_revision": "TEST-credit-unknown-r1",
+      "student_use_note": "TEST ONLY source credited for the undated research fixture; current use has not been confirmed.",
+      "submitted_at": "2026-10-09T18:00:00+03:00",
+      "test_only": true
+    },
+    {
+      "authors": [
+        "TEST-member-C"
+      ],
+      "credit_id": "TEST-credit-current",
+      "current_use": true,
+      "original_payload": {
+        "path": "sources/credits/TEST-credit-current-r1.json",
+        "sha256": "d293d29ab598c4c162e3616f126b72d0221243d2836fbb14868b28149aae66ea"
+      },
+      "related_entry_ids": [
+        "TEST-CODE-E1"
+      ],
+      "revision_received_at": "2026-10-02T18:00:00+03:00",
+      "source": "TEST ONLY fictional controller tutorial; no real external source is asserted.",
+      "source_revision": "TEST-credit-current-r1",
+      "student_use_note": "TEST ONLY we used the idea of clamping a requested target to a range in the synthetic controller fixture.",
+      "submitted_at": "2026-10-02T18:00:00+03:00",
+      "test_only": true
+    }
+  ],
+  "editions": [
+    {
+      "assets": [
+        "TEST-wide-image",
+        "TEST-portrait-image",
+        "TEST-part-drawing",
+        "TEST-captionless-image",
+        "TEST-F1-photo",
+        "TEST-code-file",
+        "TEST-event-A-snapshot",
+        "TEST-event-B-snapshot"
+      ],
+      "created_at": "2026-10-12T20:00:00+03:00",
+      "edition_id": "TEST-EDITION-B-SEPARATE",
+      "events": [
+        "TEST-EVENT-A",
+        "TEST-EVENT-B"
+      ],
+      "omissions": [
+        {
+          "id": "TEST-F3-E0",
+          "reason": "Historical original remains reachable through correction link; canonical stream selects r2.",
+          "revision": "TEST-F3-E0-r1"
+        },
+        {
+          "id": "TEST-F3-E1",
+          "reason": "Pending photograph blocks original inclusion; r2 explicitly withdraws the reference.",
+          "revision": "TEST-F3-E1-r1"
+        }
+      ],
+      "profile": "separate",
+      "selected": {
+        "credits": [
+          {
+            "id": "TEST-credit-current",
+            "revision": "TEST-credit-current-r2"
+          },
+          {
+            "id": "TEST-credit-historical",
+            "revision": "TEST-credit-historical-r1"
+          },
+          {
+            "id": "TEST-credit-unknown",
+            "revision": "TEST-credit-unknown-r1"
+          }
+        ],
+        "entries": [
+          {
+            "id": "TEST-F1-E1",
+            "revision": "TEST-F1-E1-r1"
+          },
+          {
+            "id": "TEST-F2-E1",
+            "revision": "TEST-F2-E1-r1"
+          },
+          {
+            "id": "TEST-F2-E2",
+            "revision": "TEST-F2-E2-r1"
+          },
+          {
+            "id": "TEST-F2-E3",
+            "revision": "TEST-F2-E3-r1"
+          },
+          {
+            "id": "TEST-F2-E4",
+            "revision": "TEST-F2-E4-r1"
+          },
+          {
+            "id": "TEST-F3-E0",
+            "revision": "TEST-F3-E0-r2"
+          },
+          {
+            "id": "TEST-F3-E1",
+            "revision": "TEST-F3-E1-r2"
+          },
+          {
+            "id": "TEST-MEETING-E1",
+            "revision": "TEST-MEETING-E1-r1"
+          },
+          {
+            "id": "TEST-CODE-E1",
+            "revision": "TEST-CODE-E1-r1"
+          },
+          {
+            "id": "TEST-DESIGN-E1",
+            "revision": "TEST-DESIGN-E1-r1"
+          },
+          {
+            "id": "TEST-DESIGN-E2",
+            "revision": "TEST-DESIGN-E2-r1"
+          },
+          {
+            "id": "TEST-COMP-E1",
+            "revision": "TEST-COMP-E1-r1"
+          },
+          {
+            "id": "TEST-STRESS-E1",
+            "revision": "TEST-STRESS-E1-r1"
+          },
+          {
+            "id": "TEST-UNKNOWN-E1",
+            "revision": "TEST-UNKNOWN-E1-r1"
+          },
+          {
+            "id": "TEST-COMP-E2",
+            "revision": "TEST-COMP-E2-r1"
+          }
+        ],
+        "issues": [
+          {
+            "id": "TEST-issue-roller",
+            "revision": "TEST-issue-roller-r3"
+          },
+          {
+            "id": "TEST-issue-planning",
+            "revision": "TEST-issue-planning-r1"
+          },
+          {
+            "id": "TEST-issue-code",
+            "revision": "TEST-issue-code-r1"
+          }
+        ],
+        "members": [
+          {
+            "id": "TEST-member-A",
+            "revision": "TEST-member-A-r1"
+          },
+          {
+            "id": "TEST-member-B",
+            "revision": "TEST-member-B-r1"
+          },
+          {
+            "id": "TEST-member-C",
+            "revision": "TEST-member-C-r1"
+          }
+        ],
+        "parts": [
+          {
+            "id": "TEST-part-bracket",
+            "revision": "TEST-part-bracket-r1"
+          }
+        ],
+        "summaries": [
+          {
+            "id": "TEST-season-B",
+            "revision": "TEST-season-B-r1"
+          },
+          {
+            "id": "TEST-code-summary-B",
+            "revision": "TEST-code-summary-B-r1"
+          }
+        ]
+      },
+      "test_only": true
+    }
+  ],
+  "entries": [
+    {
+      "assets": [
+        "TEST-F1-photo"
+      ],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "The roller rubbed the left rail once. We have not measured the gap.",
+      "credits": [],
+      "entry_id": "TEST-F1-E1",
+      "entry_type": "update",
+      "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook.",
+      "late_status": "unknown",
+      "original_payload": {
+        "path": "sources/entries/TEST-F1-E1-r1.json",
+        "sha256": "62d576f28a19592db785cc22a333b40e5fe9d75ae8cd944947afe5a440bede7f"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [
+        {
+          "basis": "fixture:TEST-F1-E1",
+          "target_id": "TEST-F1-photo",
+          "target_kind": "asset",
+          "type": "supports"
+        }
+      ],
+      "revision_received_at": "2026-10-02T12:03:00+03:00",
+      "source_revision": "TEST-F1-E1-r1",
+      "submitted_at": "2026-10-02T12:03:00+03:00",
+      "test_only": true,
+      "title": "Rail observation",
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-02",
+        "start": "2026-10-02",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "Three runs: 2 jams and 1 clear pass.",
+      "credits": [],
+      "entry_id": "TEST-F2-E1",
+      "entry_type": "test",
+      "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook.",
+      "late_status": "unknown",
+      "original_payload": {
+        "path": "sources/entries/TEST-F2-E1-r1.json",
+        "sha256": "d4d9a5d767cf2e73a8fd32ea25b6761dd0b8d12b44ec26c10fffbb2adfe6b915"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [],
+      "revision_received_at": "2026-10-03T15:00:00+03:00",
+      "source_revision": "TEST-F2-E1-r1",
+      "submitted_at": "2026-10-03T15:00:00+03:00",
+      "test_configuration": "Roller v1; object A; same starting mark.",
+      "test_method": "Start the same object at the marked line. Run the roller once. Repeat three times.",
+      "test_only": true,
+      "test_question": "Will the current roller pass the object without a jam?",
+      "test_results": "Run 1: jam. Run 2: clear. Run 3: jam.",
+      "title": "Roller test",
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-03",
+        "start": "2026-10-03",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "We will move the rail 2 mm away from the roller and repeat the three runs.",
+      "credits": [],
+      "decision_basis": "Two of three runs jammed. We chose a gap change before replacing the roller.",
+      "decision_choice": "Move the rail 2 mm away; committed.",
+      "entry_id": "TEST-F2-E2",
+      "entry_type": "decision",
+      "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook.",
+      "late_status": "unknown",
+      "original_payload": {
+        "path": "sources/entries/TEST-F2-E2-r1.json",
+        "sha256": "981f155e389ab108f620d52831716fcfe24f44108a2658a1b3a1fb372d6fe804"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [
+        {
+          "basis": "fixture:TEST-F2-E2",
+          "target_id": "TEST-F2-E1",
+          "target_kind": "entry",
+          "target_revision": "TEST-F2-E1-r1",
+          "type": "supports"
+        }
+      ],
+      "revision_received_at": "2026-10-04T15:00:00+03:00",
+      "source_revision": "TEST-F2-E2-r1",
+      "submitted_at": "2026-10-04T15:00:00+03:00",
+      "test_only": true,
+      "title": "Gap decision",
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-04",
+        "start": "2026-10-04",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "We moved the rail 2 mm away from the roller.",
+      "credits": [],
+      "entry_id": "TEST-F2-E3",
+      "entry_type": "update",
+      "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook.",
+      "late_status": "unknown",
+      "original_payload": {
+        "path": "sources/entries/TEST-F2-E3-r1.json",
+        "sha256": "84f1070df46cab385c6ed3356e5626c8c6911d882d96dd7073f2c9f340d78e25"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [
+        {
+          "basis": "fixture:TEST-F2-E3",
+          "target_id": "TEST-F2-E1",
+          "target_kind": "entry",
+          "target_revision": "TEST-F2-E1-r1",
+          "type": "changes"
+        },
+        {
+          "basis": "fixture:TEST-F2-E3",
+          "target_id": "TEST-F2-E2",
+          "target_kind": "entry",
+          "target_revision": "TEST-F2-E2-r1",
+          "type": "follows"
+        }
+      ],
+      "revision_received_at": "2026-10-05T15:00:00+03:00",
+      "source_revision": "TEST-F2-E3-r1",
+      "submitted_at": "2026-10-05T15:00:00+03:00",
+      "test_only": true,
+      "title": "Gap change",
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-05",
+        "start": "2026-10-05",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "Three runs: all clear. We have not tried a different object.",
+      "credits": [],
+      "entry_id": "TEST-F2-E4",
+      "entry_type": "test",
+      "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook.",
+      "late_status": "unknown",
+      "original_payload": {
+        "path": "sources/entries/TEST-F2-E4-r1.json",
+        "sha256": "a31dfded123f3a21a2a3b8b7de8956231a797e294df614bef6be11422cea5e61"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [
+        {
+          "basis": "fixture:TEST-F2-E4",
+          "target_id": "TEST-F2-E1",
+          "target_kind": "entry",
+          "target_revision": "TEST-F2-E1-r1",
+          "type": "retests"
+        },
+        {
+          "basis": "fixture:TEST-F2-E4",
+          "target_id": "TEST-F2-E3",
+          "target_kind": "entry",
+          "target_revision": "TEST-F2-E3-r1",
+          "type": "tests"
+        }
+      ],
+      "revision_received_at": "2026-10-06T15:00:00+03:00",
+      "source_revision": "TEST-F2-E4-r1",
+      "submitted_at": "2026-10-06T15:00:00+03:00",
+      "test_configuration": "Roller v1; rail moved 2 mm; object A; same starting mark.",
+      "test_method": "Start the same object at the marked line. Run the roller once. Repeat three times.",
+      "test_only": true,
+      "test_question": "Will the current roller pass the object without a jam?",
+      "test_results": "Run 1: clear. Run 2: clear. Run 3: clear.",
+      "title": "Gap retest",
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-06",
+        "start": "2026-10-06",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "TEST ONLY correction: The battery indicator was amber during the run. I wrote green in the original record; my fictional paper note says amber. This correction does not establish the battery charge or explain the stall.",
+      "correction_reason": "TEST ONLY indicator color transcription correction.",
+      "credits": [],
+      "entry_id": "TEST-F3-E0",
+      "entry_type": "update",
+      "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook.",
+      "late_status": "unknown",
+      "original_payload": {
+        "path": "sources/entries/TEST-F3-E0-r2.json",
+        "sha256": "a5325abe4e05224a2c3393f56789fc0075daf64a8d5cb675683c272e85a13409"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [
+        {
+          "basis": "TEST ONLY writer A corrects the recorded indicator color; keep the earlier green claim visible.",
+          "target_id": "TEST-F3-E0",
+          "target_kind": "entry",
+          "target_revision": "TEST-F3-E0-r1",
+          "type": "corrects"
+        }
+      ],
+      "revision_received_at": "2026-10-11T18:00:00+03:00",
+      "source_revision": "TEST-F3-E0-r2",
+      "submitted_at": "2026-10-02T12:03:00+03:00",
+      "test_only": true,
+      "title": "Earlier battery observation",
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-02",
+        "start": "2026-10-02",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "I think the battery was low during that run. I do not remember which battery we used.",
+      "credits": [],
+      "entry_id": "TEST-F3-E1",
+      "entry_type": "test",
+      "fixture_notice": "TEST ONLY fictional revision withdraws the unuploaded photograph reference. Original narrative is unchanged; the pending original remains preserved and omitted.",
+      "late_status": "late",
+      "original_payload": {
+        "path": "sources/entries/TEST-F3-E1-r2.json",
+        "sha256": "6c1a64b2deceffdef4201ea05577c1f81471cb8fcc4fc12fa8d3a48169f75850"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [
+        {
+          "basis": "fixture:TEST-F3-E1",
+          "target_id": "TEST-F3-E0",
+          "target_kind": "entry",
+          "target_revision": "TEST-F3-E0-r1",
+          "type": "follows"
+        }
+      ],
+      "revision_received_at": "2026-10-11T18:30:00+03:00",
+      "source_revision": "TEST-F3-E1-r2",
+      "submitted_at": "2026-10-10T18:00:00+03:00",
+      "test_only": true,
+      "test_question": "Was the low battery related to the stall?",
+      "test_results": "The robot stalled once.",
+      "title": "Late battery observation",
+      "uncertainties": [
+        "I do not remember which battery we used."
+      ],
+      "withdrawn_asset_references": [
+        {
+          "asset_id": "TEST-F3-photo",
+          "reason": "TEST ONLY I cannot supply that photograph, so I withdraw the reference rather than invent an image."
+        }
+      ],
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-02",
+        "start": "2026-10-02",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [],
+      "authors": [
+        "TEST-member-A",
+        "TEST-member-B"
+      ],
+      "body": "TEST ONLY fictional meeting: Writer A proposed a gap retest; Writer B recorded the fixture schedule. Writer C contributed to the discussion but did not write this record. We assigned no actual students or real event work.",
+      "contributors": [
+        "TEST-member-C"
+      ],
+      "credits": [],
+      "entry_id": "TEST-MEETING-E1",
+      "entry_type": "meeting",
+      "late_status": "on_time",
+      "meeting_topics": [
+        "TEST ONLY gap retest fixture",
+        "TEST ONLY submission archive fixture"
+      ],
+      "original_payload": {
+        "path": "sources/entries/TEST-MEETING-E1-r1.json",
+        "sha256": "50751d3e76f5d0fcf1afd89bfd278beaa7dd0c1d295d9b76b185401dede6e64a"
+      },
+      "primary_issue": "TEST-issue-planning",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [],
+      "revision_received_at": "2026-10-01T18:00:00+03:00",
+      "source_revision": "TEST-MEETING-E1-r1",
+      "submitted_at": "2026-10-01T18:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY planning meeting",
+      "work_time": {
+        "end": null,
+        "precision": "instant",
+        "reported_label": "2026-10-01 09:00 UTC",
+        "start": "2026-10-01T09:00:00+00:00",
+        "timezone": "+00:00"
+      }
+    },
+    {
+      "assets": [
+        "TEST-code-file"
+      ],
+      "authors": [
+        "TEST-member-C"
+      ],
+      "body": "TEST ONLY synthetic code exercise. The attached source sets five fictional targets over two seconds. The symbol θ labels an angle, Δt labels an interval, and μ is a fictional parameter; no measured motor response is claimed. The literal text \\input{untrusted_file}, 50% duty, gain_1, A&B, #1 and $5 must print as source text.\n\nThe code remains an exact attachment; the renderer must not rewrite it.",
+      "code_reference": {
+        "asset_id": "TEST-code-file",
+        "locator": "assets/fictional-controller.cpp",
+        "path": "assets/fictional-controller.cpp",
+        "sha256": "c4f19b49e9b2a7e4e0db85ef309be6ec3eac9110103bb1bb69856e6e1d490d1f",
+        "source_revision": "TEST-CODE-r1"
+      },
+      "contributors": [],
+      "credits": [],
+      "entry_id": "TEST-CODE-E1",
+      "entry_type": "update",
+      "late_status": "on_time",
+      "original_payload": {
+        "path": "sources/entries/TEST-CODE-E1-r1.json",
+        "sha256": "b30ef6c0a363f8f603d73cb3d241e51c878e0eeb566dfe029dc0e2e52577f700"
+      },
+      "primary_issue": "TEST-issue-code",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [],
+      "revision_received_at": "2026-10-02T18:00:00+03:00",
+      "source_revision": "TEST-CODE-E1-r1",
+      "submitted_at": "2026-10-02T18:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY exact controller attachment",
+      "work_time": {
+        "end": null,
+        "precision": "instant",
+        "reported_label": "2026-10-02 07:30 -05:00",
+        "start": "2026-10-02T07:30:00-05:00",
+        "timezone": "-05:00"
+      }
+    },
+    {
+      "assets": [
+        "TEST-portrait-image"
+      ],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "TEST ONLY fictional design v1: the diagram shows a rectangular bracket with two mounting holes. We have not evaluated strength. The portrait image is a layout stress fixture, not an engineering photograph.",
+      "contributors": [],
+      "credits": [
+        "TEST-credit-historical"
+      ],
+      "entry_id": "TEST-DESIGN-E1",
+      "entry_type": "update",
+      "late_status": "on_time",
+      "original_payload": {
+        "path": "sources/entries/TEST-DESIGN-E1-r1.json",
+        "sha256": "731153b83a364884cc172e13a52a78622b1afbc20a16c0c1ec2cb09297746d95"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [],
+      "revision_received_at": "2026-10-03T18:00:00+03:00",
+      "source_revision": "TEST-DESIGN-E1-r1",
+      "submitted_at": "2026-10-03T18:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY initial bracket design",
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-03",
+        "start": "2026-10-03",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [
+        "TEST-part-drawing"
+      ],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "TEST ONLY fictional design v2 supersedes TEST-DESIGN-E1-r1. The multiview drawing records a hypothetical 60 mm part. We chose the second fixture version to exercise a supersession link; no physical part was made and no performance improvement is claimed.",
+      "contributors": [],
+      "credits": [],
+      "entry_id": "TEST-DESIGN-E2",
+      "entry_type": "update",
+      "late_status": "on_time",
+      "original_payload": {
+        "path": "sources/entries/TEST-DESIGN-E2-r1.json",
+        "sha256": "687a2525e2f4e9c72292dd5d3a5a3e6bf49d40f2aaeb2a7f7d69d81d281fa96d"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [
+        {
+          "basis": "TEST ONLY literal fixture relationship",
+          "target_id": "TEST-DESIGN-E1",
+          "target_kind": "entry",
+          "target_revision": "TEST-DESIGN-E1-r1",
+          "type": "supersedes"
+        }
+      ],
+      "revision_received_at": "2026-10-07T18:00:00+03:00",
+      "source_revision": "TEST-DESIGN-E2-r1",
+      "submitted_at": "2026-10-07T18:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY superseded bracket",
+      "work_time": {
+        "end": "2026-10-07",
+        "precision": "range",
+        "reported_label": "2026-10-06 through 2026-10-07",
+        "start": "2026-10-06",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [],
+      "authors": [
+        "TEST-member-A",
+        "TEST-member-B"
+      ],
+      "body": "TEST ONLY fictional event A recap. We saved the exact season summary, code summary and current-use credits listed in TEST-EVENT-A. The summaries are retained as the event snapshot; later revisions must not replace these submitted versions.",
+      "competition_context": "TEST-EVENT-A, fictional event on 2026-10-08",
+      "contributors": [],
+      "credits": [],
+      "entry_id": "TEST-COMP-E1",
+      "entry_type": "competition",
+      "late_status": "on_time",
+      "original_payload": {
+        "path": "sources/entries/TEST-COMP-E1-r1.json",
+        "sha256": "9904d4328eb9f2c6be7bfb0a5ffd07e53f0352b4997992bf41d7c15950206df6"
+      },
+      "primary_issue": "TEST-issue-planning",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [
+        {
+          "basis": "TEST ONLY literal fixture relationship",
+          "target_id": "TEST-season-A",
+          "target_kind": "summary",
+          "target_revision": "TEST-season-A-r1",
+          "type": "supports"
+        },
+        {
+          "basis": "TEST ONLY literal fixture relationship",
+          "target_id": "TEST-code-summary-A",
+          "target_kind": "summary",
+          "target_revision": "TEST-code-summary-A-r1",
+          "type": "supports"
+        }
+      ],
+      "revision_received_at": "2026-10-08T18:00:00+03:00",
+      "source_revision": "TEST-COMP-E1-r1",
+      "submitted_at": "2026-10-08T18:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY first event recap",
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-08",
+        "start": "2026-10-08",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [
+        "TEST-wide-image",
+        "TEST-captionless-image"
+      ],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "TEST ONLY all 55 observations below are invented layout stress values. No actual experiment was conducted.\n\n| Run | Fixture condition | Fictional displacement (mm) |\n| --- | --- | --- |\n| 01 | synthetic configuration 1 | 1.0 |\n| 02 | synthetic configuration 2 | 2.0 |\n| 03 | synthetic configuration 3 | 3.0 |\n| 04 | synthetic configuration 1 | 4.0 |\n| 05 | synthetic configuration 2 | 5.0 |\n| 06 | synthetic configuration 3 | 6.0 |\n| 07 | synthetic configuration 1 | 0.0 |\n| 08 | synthetic configuration 2 | 1.0 |\n| 09 | synthetic configuration 3 | 2.0 |\n| 10 | synthetic configuration 1 | 3.0 |\n| 11 | synthetic configuration 2 | 4.0 |\n| 12 | synthetic configuration 3 | 5.0 |\n| 13 | synthetic configuration 1 | 6.0 |\n| 14 | synthetic configuration 2 | 0.0 |\n| 15 | synthetic configuration 3 | 1.0 |\n| 16 | synthetic configuration 1 | 2.0 |\n| 17 | synthetic configuration 2 | 3.0 |\n| 18 | synthetic configuration 3 | 4.0 |\n| 19 | synthetic configuration 1 | 5.0 |\n| 20 | synthetic configuration 2 | 6.0 |\n| 21 | synthetic configuration 3 | 0.0 |\n| 22 | synthetic configuration 1 | 1.0 |\n| 23 | synthetic configuration 2 | 2.0 |\n| 24 | synthetic configuration 3 | 3.0 |\n| 25 | synthetic configuration 1 | 4.0 |\n| 26 | synthetic configuration 2 | 5.0 |\n| 27 | synthetic configuration 3 | 6.0 |\n| 28 | synthetic configuration 1 | 0.0 |\n| 29 | synthetic configuration 2 | 1.0 |\n| 30 | synthetic configuration 3 | 2.0 |\n| 31 | synthetic configuration 1 | 3.0 |\n| 32 | synthetic configuration 2 | 4.0 |\n| 33 | synthetic configuration 3 | 5.0 |\n| 34 | synthetic configuration 1 | 6.0 |\n| 35 | synthetic configuration 2 | 0.0 |\n| 36 | synthetic configuration 3 | 1.0 |\n| 37 | synthetic configuration 1 | 2.0 |\n| 38 | synthetic configuration 2 | 3.0 |\n| 39 | synthetic configuration 3 | 4.0 |\n| 40 | synthetic configuration 1 | 5.0 |\n| 41 | synthetic configuration 2 | 6.0 |\n| 42 | synthetic configuration 3 | 0.0 |\n| 43 | synthetic configuration 1 | 1.0 |\n| 44 | synthetic configuration 2 | 2.0 |\n| 45 | synthetic configuration 3 | 3.0 |\n| 46 | synthetic configuration 1 | 4.0 |\n| 47 | synthetic configuration 2 | 5.0 |\n| 48 | synthetic configuration 3 | 6.0 |\n| 49 | synthetic configuration 1 | 0.0 |\n| 50 | synthetic configuration 2 | 1.0 |\n| 51 | synthetic configuration 3 | 2.0 |\n| 52 | synthetic configuration 1 | 3.0 |\n| 53 | synthetic configuration 2 | 4.0 |\n| 54 | synthetic configuration 3 | 5.0 |\n| 55 | synthetic configuration 1 | 6.0 |",
+      "contributors": [],
+      "credits": [],
+      "entry_id": "TEST-STRESS-E1",
+      "entry_type": "test",
+      "late_status": "on_time",
+      "original_payload": {
+        "path": "sources/entries/TEST-STRESS-E1-r1.json",
+        "sha256": "53a2af8bcc4b10fb07e91bf38c79d1586e318dcda61e643f737c24946a5363f6"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [],
+      "revision_received_at": "2026-10-09T18:00:00+03:00",
+      "source_revision": "TEST-STRESS-E1-r1",
+      "submitted_at": "2026-10-09T18:00:00+03:00",
+      "test_configuration": "TEST ONLY synthetic configuration labels 1–3.",
+      "test_method": "TEST ONLY fabricate a numbered table for renderer testing; no engineering method is asserted.",
+      "test_only": true,
+      "test_question": "TEST ONLY does a 55-row fixture table paginate legibly?",
+      "test_results": "TEST ONLY fictional values in the 55-row body table; mm column units are printed.",
+      "title": "TEST ONLY long-table test",
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-09",
+        "start": "2026-10-09",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [],
+      "authors": [
+        "TEST-member-B"
+      ],
+      "body": "TEST ONLY fictional research note. I do not remember when this discussion occurred. This explicit uncertainty must remain undated; the renderer may not assign midnight or invent a work date. The external fixture source has unknown current-use status.",
+      "contributors": [],
+      "credits": [
+        "TEST-credit-unknown"
+      ],
+      "entry_id": "TEST-UNKNOWN-E1",
+      "entry_type": "update",
+      "late_status": "unknown",
+      "original_payload": {
+        "path": "sources/entries/TEST-UNKNOWN-E1-r1.json",
+        "sha256": "a18d86dc69a07f0a9111c3fbd478df88e4e718f034a2d0dd30ffd6e44a077f3d"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [],
+      "revision_received_at": "2026-10-09T18:00:00+03:00",
+      "source_revision": "TEST-UNKNOWN-E1-r1",
+      "submitted_at": "2026-10-09T18:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY undated research note",
+      "work_time": {
+        "end": null,
+        "precision": "unknown",
+        "reported_label": "I do not remember when",
+        "start": null,
+        "timezone": null
+      }
+    },
+    {
+      "assets": [],
+      "authors": [
+        "TEST-member-B",
+        "TEST-member-C"
+      ],
+      "body": "TEST ONLY fictional event B recap. This event uses revised summaries and an updated current-use credit record. Event A retains its earlier versions. The new issue overview records reopening; the first closure remains in the issue history.",
+      "competition_context": "TEST-EVENT-B, fictional event on 2026-10-12",
+      "contributors": [],
+      "credits": [],
+      "entry_id": "TEST-COMP-E2",
+      "entry_type": "competition",
+      "late_status": "on_time",
+      "original_payload": {
+        "path": "sources/entries/TEST-COMP-E2-r1.json",
+        "sha256": "7467e1dcb28eeda75cff5c2b9706fc5b4417733f1f62a893a30a9278db32fbcd"
+      },
+      "primary_issue": "TEST-issue-planning",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [
+        {
+          "basis": "TEST ONLY literal fixture relationship",
+          "target_id": "TEST-season-B",
+          "target_kind": "summary",
+          "target_revision": "TEST-season-B-r1",
+          "type": "supports"
+        },
+        {
+          "basis": "TEST ONLY literal fixture relationship",
+          "target_id": "TEST-code-summary-B",
+          "target_kind": "summary",
+          "target_revision": "TEST-code-summary-B-r1",
+          "type": "supports"
+        },
+        {
+          "basis": "TEST ONLY literal fixture relationship",
+          "target_id": "TEST-COMP-E1",
+          "target_kind": "entry",
+          "target_revision": "TEST-COMP-E1-r1",
+          "type": "follows"
+        }
+      ],
+      "revision_received_at": "2026-10-12T18:00:00+03:00",
+      "source_revision": "TEST-COMP-E2-r1",
+      "submitted_at": "2026-10-12T18:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY second event recap",
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-12",
+        "start": "2026-10-12",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "The battery indicator was green during the run.",
+      "credits": [],
+      "entry_id": "TEST-F3-E0",
+      "entry_type": "update",
+      "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook.",
+      "late_status": "unknown",
+      "original_payload": {
+        "path": "sources/entries/TEST-F3-E0-r1.json",
+        "sha256": "af9af772081492ac6fafed74d460978f86cf8d7cf3e56793ffd7914220193f9d"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "eligible",
+      "related_issues": [],
+      "relationships": [],
+      "revision_received_at": "2026-10-02T12:03:00+03:00",
+      "source_revision": "TEST-F3-E0-r1",
+      "submitted_at": "2026-10-02T12:03:00+03:00",
+      "test_only": true,
+      "title": "Earlier battery observation",
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-02",
+        "start": "2026-10-02",
+        "timezone": null
+      }
+    },
+    {
+      "assets": [
+        "TEST-F3-photo"
+      ],
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "I think the battery was low during that run. I do not remember which battery we used.",
+      "credits": [],
+      "entry_id": "TEST-F3-E1",
+      "entry_type": "test",
+      "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook.",
+      "late_status": "late",
+      "original_payload": {
+        "path": "sources/entries/TEST-F3-E1-r1.json",
+        "sha256": "104df4df55e90eb8f9f6c3d30d11565501c6ac96a7924bf0e2b6148b4180fe5b"
+      },
+      "primary_issue": "TEST-issue-roller",
+      "record_status": "captured",
+      "related_issues": [],
+      "relationships": [
+        {
+          "basis": "fixture:TEST-F3-E1",
+          "target_id": "TEST-F3-E0",
+          "target_kind": "entry",
+          "target_revision": "TEST-F3-E0-r1",
+          "type": "follows"
+        }
+      ],
+      "revision_received_at": "2026-10-10T18:00:00+03:00",
+      "source_revision": "TEST-F3-E1-r1",
+      "submitted_at": "2026-10-10T18:00:00+03:00",
+      "test_only": true,
+      "test_question": "Was the low battery related to the stall?",
+      "test_results": "The robot stalled once.",
+      "title": "Late battery observation",
+      "uncertainties": [
+        "I do not remember which battery we used."
+      ],
+      "work_time": {
+        "end": null,
+        "precision": "date_only",
+        "reported_label": "2026-10-02",
+        "start": "2026-10-02",
+        "timezone": null
+      }
+    }
+  ],
+  "events": [
+    {
+      "credit_snapshots": [
+        {
+          "credit_id": "TEST-credit-current",
+          "source_revision": "TEST-credit-current-r1"
+        }
+      ],
+      "date": "2026-10-08",
+      "event_id": "TEST-EVENT-A",
+      "name": "TEST ONLY fictional event A",
+      "recap": {
+        "entry_id": "TEST-COMP-E1",
+        "source_revision": "TEST-COMP-E1-r1"
+      },
+      "submitted_artifacts": [
+        "TEST-event-A-snapshot"
+      ],
+      "summary_snapshots": [
+        {
+          "source_revision": "TEST-season-A-r1",
+          "summary_id": "TEST-season-A"
+        },
+        {
+          "source_revision": "TEST-code-summary-A-r1",
+          "summary_id": "TEST-code-summary-A"
+        }
+      ],
+      "test_only": true
+    },
+    {
+      "credit_snapshots": [
+        {
+          "credit_id": "TEST-credit-current",
+          "source_revision": "TEST-credit-current-r2"
+        }
+      ],
+      "date": "2026-10-12",
+      "event_id": "TEST-EVENT-B",
+      "name": "TEST ONLY fictional event B",
+      "recap": {
+        "entry_id": "TEST-COMP-E2",
+        "source_revision": "TEST-COMP-E2-r1"
+      },
+      "submitted_artifacts": [
+        "TEST-event-B-snapshot"
+      ],
+      "summary_snapshots": [
+        {
+          "source_revision": "TEST-season-B-r1",
+          "summary_id": "TEST-season-B"
+        },
+        {
+          "source_revision": "TEST-code-summary-B-r1",
+          "summary_id": "TEST-code-summary-B"
+        }
+      ],
+      "test_only": true
+    }
+  ],
+  "issues": [
+    {
+      "authors": [
+        "TEST-member-A"
+      ],
+      "closure_reason": "TEST ONLY: three clear passes were recorded for object A; other objects remain untested.",
+      "fixture_notice": "The imported issue lacks capture metadata. This separate fictional record adds it; the imported original stays untouched.",
+      "issue_id": "TEST-issue-roller",
+      "original_payload": {
+        "path": "sources/issues/TEST-issue-roller-r3.json",
+        "sha256": "a9ae8055268339d11207f8cdb61388dc2915e84298a15c63d1184a57ea9fd273"
+      },
+      "purpose": "TEST ONLY investigate a roller gap.",
+      "revision_received_at": "2026-10-10T18:00:00+03:00",
+      "source_revision": "TEST-issue-roller-r3",
+      "state": "open",
+      "state_history": [
+        {
+          "at": "2026-10-07T18:00:00+03:00",
+          "authors": [
+            "TEST-member-A"
+          ],
+          "from": "open",
+          "reason": "TEST ONLY close the initial object-A question.",
+          "to": "resolved"
+        },
+        {
+          "at": "2026-10-10T18:00:00+03:00",
+          "authors": [
+            "TEST-member-A",
+            "TEST-member-B"
+          ],
+          "from": "resolved",
+          "reason": "TEST ONLY: a different fictional object jammed; reopen for a new configuration.",
+          "to": "open"
+        }
+      ],
+      "submitted_at": "2026-10-02T12:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY roller work"
+    },
+    {
+      "authors": [
+        "TEST-member-A",
+        "TEST-member-B"
+      ],
+      "issue_id": "TEST-issue-planning",
+      "original_payload": {
+        "path": "sources/issues/TEST-issue-planning-r1.json",
+        "sha256": "d721427e18ddaaa19f14904115004e7217802ea679855d466f5a7e0f2fd3fdf6"
+      },
+      "purpose": "TEST ONLY document fictional meetings and event recaps.",
+      "revision_received_at": "2026-10-01T12:00:00+03:00",
+      "source_revision": "TEST-issue-planning-r1",
+      "state": "open",
+      "state_history": [],
+      "submitted_at": "2026-10-01T12:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY team planning"
+    },
+    {
+      "authors": [
+        "TEST-member-C"
+      ],
+      "issue_id": "TEST-issue-code",
+      "original_payload": {
+        "path": "sources/issues/TEST-issue-code-r1.json",
+        "sha256": "c16bbfed42e28625d1d2403db3cb4e42c55c3a4e09935f25142269f3fa3a843e"
+      },
+      "purpose": "TEST ONLY compare fictional controller versions and exact code attachments.",
+      "revision_received_at": "2026-10-01T12:00:00+03:00",
+      "source_revision": "TEST-issue-code-r1",
+      "state": "open",
+      "state_history": [],
+      "submitted_at": "2026-10-01T12:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY controller timing"
+    },
+    {
+      "authors": [
+        "TEST-member-A"
+      ],
+      "fixture_notice": "The imported issue lacks capture metadata. This separate fictional record adds it; the imported original stays untouched.",
+      "issue_id": "TEST-issue-roller",
+      "original_payload": {
+        "path": "sources/issues/TEST-issue-roller-r1.json",
+        "sha256": "742c398e127fba8b200c344695c39018d60cab0147a5e805d5a9c373a9381238"
+      },
+      "purpose": "TEST ONLY investigate a roller gap.",
+      "revision_received_at": "2026-10-02T12:00:00+03:00",
+      "source_revision": "TEST-issue-roller-r1",
+      "state": "open",
+      "state_history": [],
+      "submitted_at": "2026-10-02T12:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY roller work"
+    },
+    {
+      "authors": [
+        "TEST-member-A"
+      ],
+      "closure_reason": "TEST ONLY: three clear passes were recorded for object A; other objects remain untested.",
+      "fixture_notice": "The imported issue lacks capture metadata. This separate fictional record adds it; the imported original stays untouched.",
+      "issue_id": "TEST-issue-roller",
+      "original_payload": {
+        "path": "sources/issues/TEST-issue-roller-r2.json",
+        "sha256": "5e70529b086cb572cddec3f8ef0851645db039490ba9bc511ef60937b8e06ad0"
+      },
+      "purpose": "TEST ONLY investigate a roller gap.",
+      "revision_received_at": "2026-10-07T18:00:00+03:00",
+      "source_revision": "TEST-issue-roller-r2",
+      "state": "resolved",
+      "state_history": [
+        {
+          "at": "2026-10-07T18:00:00+03:00",
+          "authors": [
+            "TEST-member-A"
+          ],
+          "from": "open",
+          "reason": "TEST ONLY close the initial object-A question.",
+          "to": "resolved"
+        }
+      ],
+      "submitted_at": "2026-10-02T12:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY roller work"
+    }
+  ],
+  "members": [
+    {
+      "display_name": "Fictional Writer A",
+      "member_id": "TEST-member-A",
+      "original_payload": {
+        "path": "sources/members/TEST-member-A-r1.json",
+        "sha256": "4e26e303b55b3d99c9fef53861e52142868a7aa100374e109357e989dc7f8c4b"
+      },
+      "revision_received_at": "2026-10-01T12:00:00+03:00",
+      "source_revision": "TEST-member-A-r1",
+      "student": true,
+      "submitted_at": "2026-10-01T12:00:00+03:00",
+      "test_only": true
+    },
+    {
+      "display_name": "Fictional Writer B",
+      "member_id": "TEST-member-B",
+      "original_payload": {
+        "path": "sources/members/TEST-member-B-r1.json",
+        "sha256": "525ed144f42cc0001cddb831efa5d7926e00986029e970230534aa41c47b4c33"
+      },
+      "revision_received_at": "2026-10-01T12:00:00+03:00",
+      "source_revision": "TEST-member-B-r1",
+      "student": true,
+      "submitted_at": "2026-10-01T12:00:00+03:00",
+      "test_only": true
+    },
+    {
+      "display_name": "Fictional Writer C",
+      "member_id": "TEST-member-C",
+      "original_payload": {
+        "path": "sources/members/TEST-member-C-r1.json",
+        "sha256": "bd45610dbf86dff9179953197284b81ca6cc6f9601a39e2a2c5acc3cf41d3b69"
+      },
+      "revision_received_at": "2026-10-01T12:00:00+03:00",
+      "source_revision": "TEST-member-C-r1",
+      "student": true,
+      "submitted_at": "2026-10-01T12:00:00+03:00",
+      "test_only": true
+    }
+  ],
+  "notice": "ALL CONTENT IS FICTIONAL TEST DATA. Original pack fixtures and additional AI-created examples must never enter a real notebook or judging submission.",
+  "parts": [
+    {
+      "authors": [
+        "TEST-member-A"
+      ],
+      "body": "TEST ONLY hypothetical fabricated-part record. Authors and makers are fictional; no physical fabrication occurred. The multiview drawing and source links exist solely to test conditional section rendering.",
+      "construction_provenance": [
+        {
+          "entry_id": "TEST-DESIGN-E2",
+          "source_revision": "TEST-DESIGN-E2-r1"
+        }
+      ],
+      "current_use": true,
+      "design_provenance": [
+        {
+          "entry_id": "TEST-DESIGN-E2",
+          "source_revision": "TEST-DESIGN-E2-r1"
+        }
+      ],
+      "drawing_revision": "TEST-PART-DRAWING-r1",
+      "drawings": [
+        "TEST-part-drawing"
+      ],
+      "makers": [
+        "TEST-member-B"
+      ],
+      "original_payload": {
+        "path": "sources/parts/TEST-part-bracket-r1.json",
+        "sha256": "38a72f6f51a162d20750799af5591c5f7c98f7e08b91c84e3875ff601e23bb98"
+      },
+      "part_id": "TEST-part-bracket",
+      "revision_received_at": "2026-10-07T18:00:00+03:00",
+      "source_revision": "TEST-part-bracket-r1",
+      "submitted_at": "2026-10-07T18:00:00+03:00",
+      "test_only": true,
+      "title": "TEST ONLY fictional bracket"
+    }
+  ],
+  "schema_version": "0.1.0",
+  "summaries": [
+    {
+      "authors": [
+        "TEST-member-A",
+        "TEST-member-B"
+      ],
+      "body": "TEST ONLY fictional season summary for event B. The earlier gap sequence is preserved. The issue is reopened for a different fictional object. A dated correction changes the recorded battery indicator color and a late observation retains its uncertainty. No cause of the fictional stall has been established.",
+      "code_references": [],
+      "highlights": [
+        {
+          "entry_id": "TEST-F2-E4",
+          "source_revision": "TEST-F2-E4-r1"
+        },
+        {
+          "entry_id": "TEST-F3-E0",
+          "source_revision": "TEST-F3-E0-r2"
+        },
+        {
+          "entry_id": "TEST-F3-E1",
+          "source_revision": "TEST-F3-E1-r2"
+        },
+        {
+          "entry_id": "TEST-STRESS-E1",
+          "source_revision": "TEST-STRESS-E1-r1"
+        }
+      ],
+      "original_payload": {
+        "path": "sources/summaries/TEST-season-B-r1.json",
+        "sha256": "d1ca7e5eccba07961121490e8024a02fec9cd9b174b58932b7213dc0b64def1c"
+      },
+      "revision_received_at": "2026-10-12T15:00:00+03:00",
+      "source_entry_ids": [
+        "TEST-F2-E4",
+        "TEST-F3-E0",
+        "TEST-F3-E1",
+        "TEST-STRESS-E1"
+      ],
+      "source_revision": "TEST-season-B-r1",
+      "submitted_at": "2026-10-12T15:00:00+03:00",
+      "summary_id": "TEST-season-B",
+      "summary_type": "season",
+      "test_only": true
+    },
+    {
+      "authors": [
+        "TEST-member-C"
+      ],
+      "body": "TEST ONLY fictional code summary for event B. The exact attachment TEST-code-file contains a synthetic target clamp and five timed values. We have not measured physical robot performance. This fixture demonstrates student-text preservation and a pinned code reference.",
+      "code_references": [
+        {
+          "asset_id": "TEST-code-file",
+          "locator": "assets/fictional-controller.cpp",
+          "path": "assets/fictional-controller.cpp",
+          "sha256": "c4f19b49e9b2a7e4e0db85ef309be6ec3eac9110103bb1bb69856e6e1d490d1f",
+          "source_revision": "TEST-CODE-r1"
+        }
+      ],
+      "highlights": [
+        {
+          "entry_id": "TEST-CODE-E1",
+          "source_revision": "TEST-CODE-E1-r1"
+        }
+      ],
+      "original_payload": {
+        "path": "sources/summaries/TEST-code-summary-B-r1.json",
+        "sha256": "8c4d725a9ff43a02454c0ff78720670a7821143df3413f20211f5635ae5d3ff7"
+      },
+      "revision_received_at": "2026-10-12T15:00:00+03:00",
+      "source_entry_ids": [
+        "TEST-CODE-E1"
+      ],
+      "source_revision": "TEST-code-summary-B-r1",
+      "submitted_at": "2026-10-12T15:00:00+03:00",
+      "summary_id": "TEST-code-summary-B",
+      "summary_type": "code",
+      "test_only": true
+    },
+    {
+      "authors": [
+        "TEST-member-C"
+      ],
+      "body": "TEST ONLY fictional code summary for event A. The exact attachment TEST-code-file contains a synthetic target clamp and five timed values. We have not measured physical robot performance. This fixture demonstrates student-text preservation and a pinned code reference.",
+      "code_references": [
+        {
+          "asset_id": "TEST-code-file",
+          "locator": "assets/fictional-controller.cpp",
+          "path": "assets/fictional-controller.cpp",
+          "sha256": "c4f19b49e9b2a7e4e0db85ef309be6ec3eac9110103bb1bb69856e6e1d490d1f",
+          "source_revision": "TEST-CODE-r1"
+        }
+      ],
+      "highlights": [
+        {
+          "entry_id": "TEST-CODE-E1",
+          "source_revision": "TEST-CODE-E1-r1"
+        }
+      ],
+      "original_payload": {
+        "path": "sources/summaries/TEST-code-summary-A-r1.json",
+        "sha256": "eb620ee124b4ea2251638d03d12632059c1b1d56dc32697a1f677de25e693580"
+      },
+      "revision_received_at": "2026-10-08T15:00:00+03:00",
+      "source_entry_ids": [
+        "TEST-CODE-E1"
+      ],
+      "source_revision": "TEST-code-summary-A-r1",
+      "submitted_at": "2026-10-08T15:00:00+03:00",
+      "summary_id": "TEST-code-summary-A",
+      "summary_type": "code",
+      "test_only": true
+    },
+    {
+      "authors": [
+        "TEST-member-A",
+        "TEST-member-B"
+      ],
+      "body": "TEST ONLY fictional season summary for event A. We observed a rail rub, recorded two jams in three runs, changed the gap, and recorded three clear passes for the same object. Other objects remain untested. This short narrative tests layout and snapshots; it is not real student work.",
+      "code_references": [],
+      "highlights": [
+        {
+          "entry_id": "TEST-F1-E1",
+          "source_revision": "TEST-F1-E1-r1"
+        },
+        {
+          "entry_id": "TEST-F2-E1",
+          "source_revision": "TEST-F2-E1-r1"
+        },
+        {
+          "entry_id": "TEST-F2-E2",
+          "source_revision": "TEST-F2-E2-r1"
+        },
+        {
+          "entry_id": "TEST-F2-E3",
+          "source_revision": "TEST-F2-E3-r1"
+        },
+        {
+          "entry_id": "TEST-F2-E4",
+          "source_revision": "TEST-F2-E4-r1"
+        }
+      ],
+      "original_payload": {
+        "path": "sources/summaries/TEST-season-A-r1.json",
+        "sha256": "37be416a6873133ac9a8ed6b0bad9e1feae10e3519fe42b785d2a088991e9ebb"
+      },
+      "revision_received_at": "2026-10-08T15:00:00+03:00",
+      "source_entry_ids": [
+        "TEST-F1-E1",
+        "TEST-F2-E1",
+        "TEST-F2-E2",
+        "TEST-F2-E3",
+        "TEST-F2-E4"
+      ],
+      "source_revision": "TEST-season-A-r1",
+      "submitted_at": "2026-10-08T15:00:00+03:00",
+      "summary_id": "TEST-season-A",
+      "summary_type": "season",
+      "test_only": true
+    }
+  ],
+  "team": {
+    "name": "TEST ONLY Fictional Notebook Team",
+    "team_id": "TEST-VURC"
+  },
+  "test_only": true
+}

@@ -1,0 +1,42 @@
+{
+  "entry_id": "TEST-F1-E1",
+  "source_revision": "TEST-F1-E1-r1",
+  "submitted_at": "2026-10-02T12:03:00+03:00",
+  "revision_received_at": "2026-10-02T12:03:00+03:00",
+  "original_payload": "fixture:TEST-F1-E1",
+  "record_status": "captured",
+  "title": "Rail observation",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "primary_issue": "TEST-issue-roller",
+  "related_issues": [],
+  "entry_type": "update",
+  "work_time": {
+    "precision": "date_only",
+    "reported_label": "2026-10-02",
+    "start": "2026-10-02",
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "unknown",
+  "body": "The roller rubbed the left rail once. We have not measured the gap.",
+  "assets": [
+    {
+      "asset_id": "TEST-F1-photo",
+      "original_locator": "TEST-photo.jpg",
+      "sha256": "31dc14dc0e0cc625cb61d20e863ff9d0e2ccbd3b83fbcd7beb891d336b15a118",
+      "status": "verified",
+      "caption": "Left roller next to the rail.",
+      "credit_id": null
+    }
+  ],
+  "credits": [],
+  "relationships": [
+    {
+      "type": "supports",
+      "target_id": "TEST-F1-photo",
+      "basis": "fixture:TEST-F1-E1"
+    }
+  ]
+}

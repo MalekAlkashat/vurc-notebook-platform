@@ -1,0 +1,220 @@
+{
+  "archive": {
+    "path": "/var/folders/9r/mm05x_s97jgcbw49kn6sdr5r0000gn/T/codex-file-preview-sv94hm/VURC_2026-27_notebook-standard_v0.1.0.zip",
+    "sha256": "edbc6425124b7a0e6d307ac219f0cd027aeec6508a9f8263877a8d5e86f3cf51",
+    "bytes": 87928,
+    "members": [
+      {
+        "path": "notebook-standard/AGENTS.md",
+        "bytes": 7065
+      },
+      {
+        "path": "notebook-standard/NOTEBOOK_SPEC.md",
+        "bytes": 26860
+      },
+      {
+        "path": "notebook-standard/README.md",
+        "bytes": 3810
+      },
+      {
+        "path": "notebook-standard/REFERENCE_ANALYSIS.md",
+        "bytes": 47013
+      },
+      {
+        "path": "notebook-standard/VALIDATION.md",
+        "bytes": 15011
+      },
+      {
+        "path": "notebook-standard/evidence/README.md",
+        "bytes": 1851
+      },
+      {
+        "path": "notebook-standard/evidence/U1-analysis-brief.md",
+        "bytes": 17756
+      },
+      {
+        "path": "notebook-standard/evidence/U2-program-confirmation.md",
+        "bytes": 160
+      },
+      {
+        "path": "notebook-standard/evidence/coverage.json",
+        "bytes": 40322
+      },
+      {
+        "path": "notebook-standard/evidence/edition-comparison.json",
+        "bytes": 474
+      },
+      {
+        "path": "notebook-standard/evidence/official-pdf-integrity.json",
+        "bytes": 674
+      },
+      {
+        "path": "notebook-standard/evidence/original-source-index.md",
+        "bytes": 6918
+      },
+      {
+        "path": "notebook-standard/evidence/source-inventory.json",
+        "bytes": 10050
+      },
+      {
+        "path": "notebook-standard/evidence/test-only/TEST-F1-E1-assembled.md",
+        "bytes": 434
+      },
+      {
+        "path": "notebook-standard/evidence/test-only/TEST-F2-E1-assembled.md",
+        "bytes": 605
+      },
+      {
+        "path": "notebook-standard/evidence/test-only/TEST-F2-E2-assembled.md",
+        "bytes": 542
+      },
+      {
+        "path": "notebook-standard/evidence/test-only/TEST-F2-E3-assembled.md",
+        "bytes": 393
+      },
+      {
+        "path": "notebook-standard/evidence/test-only/TEST-F2-E4-assembled.md",
+        "bytes": 727
+      },
+      {
+        "path": "notebook-standard/evidence/test-only/TEST-F3-E0-assembled.md",
+        "bytes": 333
+      },
+      {
+        "path": "notebook-standard/evidence/test-only/TEST-photo.jpg",
+        "bytes": 12682
+      },
+      {
+        "path": "notebook-standard/evidence/test-only/dry-run-results.json",
+        "bytes": 3637
+      },
+      {
+        "path": "notebook-standard/evidence/test-only/fixtures.json",
+        "bytes": 9605
+      },
+      {
+        "path": "notebook-standard/evidence/validation-results.json",
+        "bytes": 2893
+      },
+      {
+        "path": "notebook-standard/notebook.config.yaml",
+        "bytes": 22410
+      },
+      {
+        "path": "notebook-standard/templates/README.md",
+        "bytes": 2725
+      },
+      {
+        "path": "notebook-standard/templates/base-entry.md",
+        "bytes": 1909
+      },
+      {
+        "path": "notebook-standard/templates/code-summary.md",
+        "bytes": 1053
+      },
+      {
+        "path": "notebook-standard/templates/decision-entry.md",
+        "bytes": 1540
+      },
+      {
+        "path": "notebook-standard/templates/issue-overview.md",
+        "bytes": 1254
+      },
+      {
+        "path": "notebook-standard/templates/meeting-entry.md",
+        "bytes": 1320
+      },
+      {
+        "path": "notebook-standard/templates/season-summary.md",
+        "bytes": 1032
+      },
+      {
+        "path": "notebook-standard/templates/test-entry.md",
+        "bytes": 2108
+      }
+    ]
+  },
+  "crc_bad_member": null,
+  "json_files_parsed": 7,
+  "coverage_sums": {
+    "text": 2515,
+    "visual": 417,
+    "unviewed": 2098
+  },
+  "coverage_errors": [],
+  "unresolved_zip_local_links": [
+    {
+      "file": "REFERENCE_ANALYSIS.md",
+      "line": 11,
+      "target": "../reference-notebooks/README.md"
+    }
+  ],
+  "companion_identity_checks": [
+    {
+      "id": "N1",
+      "exists": true,
+      "size_matches": true,
+      "hash_matches": true
+    },
+    {
+      "id": "N2",
+      "exists": true,
+      "size_matches": true,
+      "hash_matches": true
+    },
+    {
+      "id": "N3",
+      "exists": true,
+      "size_matches": true,
+      "hash_matches": true
+    },
+    {
+      "id": "N5",
+      "exists": true,
+      "size_matches": true,
+      "hash_matches": true
+    },
+    {
+      "id": "N6",
+      "exists": true,
+      "size_matches": true,
+      "hash_matches": true
+    },
+    {
+      "id": "N7v1",
+      "exists": true,
+      "size_matches": true,
+      "hash_matches": true
+    },
+    {
+      "id": "N7v2",
+      "exists": true,
+      "size_matches": true,
+      "hash_matches": true
+    },
+    {
+      "id": "N8drive",
+      "exists": true,
+      "size_matches": true,
+      "hash_matches": true
+    },
+    {
+      "id": "N8recf",
+      "exists": true,
+      "size_matches": true,
+      "hash_matches": true
+    },
+    {
+      "id": "O3",
+      "exists": true,
+      "size_matches": true,
+      "hash_matches": true
+    },
+    {
+      "id": "O5",
+      "exists": true,
+      "size_matches": true,
+      "hash_matches": true
+    }
+  ]
+}

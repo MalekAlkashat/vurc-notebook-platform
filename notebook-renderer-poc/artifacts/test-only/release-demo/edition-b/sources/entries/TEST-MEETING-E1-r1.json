@@ -1,0 +1,35 @@
+{
+  "entry_id": "TEST-MEETING-E1",
+  "source_revision": "TEST-MEETING-E1-r1",
+  "submitted_at": "2026-10-01T18:00:00+03:00",
+  "revision_received_at": "2026-10-01T18:00:00+03:00",
+  "test_only": true,
+  "record_status": "eligible",
+  "title": "TEST ONLY planning meeting",
+  "authors": [
+    "TEST-member-A",
+    "TEST-member-B"
+  ],
+  "contributors": [
+    "TEST-member-C"
+  ],
+  "primary_issue": "TEST-issue-planning",
+  "related_issues": [],
+  "entry_type": "meeting",
+  "work_time": {
+    "precision": "instant",
+    "reported_label": "2026-10-01 09:00 UTC",
+    "start": "2026-10-01T09:00:00+00:00",
+    "end": null,
+    "timezone": "+00:00"
+  },
+  "late_status": "on_time",
+  "body": "TEST ONLY fictional meeting: Writer A proposed a gap retest; Writer B recorded the fixture schedule. Writer C contributed to the discussion but did not write this record. We assigned no actual students or real event work.",
+  "assets": [],
+  "credits": [],
+  "relationships": [],
+  "meeting_topics": [
+    "TEST ONLY gap retest fixture",
+    "TEST ONLY submission archive fixture"
+  ]
+}

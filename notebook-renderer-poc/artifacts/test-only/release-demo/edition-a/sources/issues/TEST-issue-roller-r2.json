@@ -1,0 +1,26 @@
+{
+  "issue_id": "TEST-issue-roller",
+  "source_revision": "TEST-issue-roller-r2",
+  "submitted_at": "2026-10-02T12:00:00+03:00",
+  "revision_received_at": "2026-10-07T18:00:00+03:00",
+  "test_only": true,
+  "title": "TEST ONLY roller work",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "purpose": "TEST ONLY investigate a roller gap.",
+  "state": "resolved",
+  "state_history": [
+    {
+      "from": "open",
+      "to": "resolved",
+      "at": "2026-10-07T18:00:00+03:00",
+      "authors": [
+        "TEST-member-A"
+      ],
+      "reason": "TEST ONLY close the initial object-A question."
+    }
+  ],
+  "fixture_notice": "The imported issue lacks capture metadata. This separate fictional record adds it; the imported original stays untouched.",
+  "closure_reason": "TEST ONLY: three clear passes were recorded for object A; other objects remain untested."
+}

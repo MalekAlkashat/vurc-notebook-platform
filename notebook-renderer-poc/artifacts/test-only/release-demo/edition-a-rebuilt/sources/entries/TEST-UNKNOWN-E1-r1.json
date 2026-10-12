@@ -1,0 +1,30 @@
+{
+  "entry_id": "TEST-UNKNOWN-E1",
+  "source_revision": "TEST-UNKNOWN-E1-r1",
+  "submitted_at": "2026-10-09T18:00:00+03:00",
+  "revision_received_at": "2026-10-09T18:00:00+03:00",
+  "test_only": true,
+  "record_status": "eligible",
+  "title": "TEST ONLY undated research note",
+  "authors": [
+    "TEST-member-B"
+  ],
+  "contributors": [],
+  "primary_issue": "TEST-issue-roller",
+  "related_issues": [],
+  "entry_type": "update",
+  "work_time": {
+    "precision": "unknown",
+    "reported_label": "I do not remember when",
+    "start": null,
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "unknown",
+  "body": "TEST ONLY fictional research note. I do not remember when this discussion occurred. This explicit uncertainty must remain undated; the renderer may not assign midnight or invent a work date. The external fixture source has unknown current-use status.",
+  "assets": [],
+  "credits": [
+    "TEST-credit-unknown"
+  ],
+  "relationships": []
+}

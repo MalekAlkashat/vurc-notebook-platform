@@ -1,0 +1,47 @@
+{
+  "entry_id": "TEST-F2-E4",
+  "source_revision": "TEST-F2-E4-r1",
+  "submitted_at": "2026-10-06T15:00:00+03:00",
+  "revision_received_at": "2026-10-06T15:00:00+03:00",
+  "record_status": "eligible",
+  "title": "Gap retest",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "primary_issue": "TEST-issue-roller",
+  "related_issues": [],
+  "entry_type": "test",
+  "work_time": {
+    "precision": "date_only",
+    "reported_label": "2026-10-06",
+    "start": "2026-10-06",
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "unknown",
+  "body": "Three runs: all clear. We have not tried a different object.",
+  "assets": [],
+  "credits": [],
+  "relationships": [
+    {
+      "type": "retests",
+      "target_id": "TEST-F2-E1",
+      "basis": "fixture:TEST-F2-E4",
+      "target_revision": "TEST-F2-E1-r1",
+      "target_kind": "entry"
+    },
+    {
+      "type": "tests",
+      "target_id": "TEST-F2-E3",
+      "basis": "fixture:TEST-F2-E4",
+      "target_revision": "TEST-F2-E3-r1",
+      "target_kind": "entry"
+    }
+  ],
+  "test_question": "Will the current roller pass the object without a jam?",
+  "test_method": "Start the same object at the marked line. Run the roller once. Repeat three times.",
+  "test_configuration": "Roller v1; rail moved 2 mm; object A; same starting mark.",
+  "test_results": "Run 1: clear. Run 2: clear. Run 3: clear.",
+  "test_only": true,
+  "fixture_notice": "Original pack fixture wording preserved exactly. This is fictional, AI-created test evidence; it must never enter a real notebook."
+}

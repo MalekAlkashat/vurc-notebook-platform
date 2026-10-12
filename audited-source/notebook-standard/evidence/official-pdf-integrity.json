@@ -1,0 +1,20 @@
+[
+  {
+    "id": "O3",
+    "file": "official/O3-engineering-notebook-rubric-v2.pdf",
+    "pages": 2,
+    "bytes": 244674,
+    "sha256": "70324f1f568a47df5ef372428b0200b9c57e7e370cdfb8a068b9627ebbc332c0",
+    "url": "https://content.vexrobotics.com/kb/global-robotics/engineering-notebook-rubric-letter-v2.0.pdf",
+    "access_date": "2026-10-12"
+  },
+  {
+    "id": "O5",
+    "file": "official/O5-override-manual-v2.1.pdf",
+    "pages": 148,
+    "bytes": 14080599,
+    "sha256": "fdce5533b329b57b958f81d09080491973b7fd5e928b41ad55ae57bdf2344592",
+    "url": "https://content.vexrobotics.com/docs/2026-2027/override/files/Override-2.1.pdf",
+    "access_date": "2026-10-12"
+  }
+]

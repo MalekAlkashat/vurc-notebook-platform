@@ -1,0 +1,38 @@
+{
+  "entry_id": "TEST-DESIGN-E2",
+  "source_revision": "TEST-DESIGN-E2-r1",
+  "submitted_at": "2026-10-07T18:00:00+03:00",
+  "revision_received_at": "2026-10-07T18:00:00+03:00",
+  "test_only": true,
+  "record_status": "eligible",
+  "title": "TEST ONLY superseded bracket",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "contributors": [],
+  "primary_issue": "TEST-issue-roller",
+  "related_issues": [],
+  "entry_type": "update",
+  "work_time": {
+    "precision": "range",
+    "reported_label": "2026-10-06 through 2026-10-07",
+    "start": "2026-10-06",
+    "end": "2026-10-07",
+    "timezone": null
+  },
+  "late_status": "on_time",
+  "body": "TEST ONLY fictional design v2 supersedes TEST-DESIGN-E1-r1. The multiview drawing records a hypothetical 60 mm part. We chose the second fixture version to exercise a supersession link; no physical part was made and no performance improvement is claimed.",
+  "assets": [
+    "TEST-part-drawing"
+  ],
+  "credits": [],
+  "relationships": [
+    {
+      "type": "supersedes",
+      "target_id": "TEST-DESIGN-E1",
+      "target_kind": "entry",
+      "basis": "TEST ONLY literal fixture relationship",
+      "target_revision": "TEST-DESIGN-E1-r1"
+    }
+  ]
+}

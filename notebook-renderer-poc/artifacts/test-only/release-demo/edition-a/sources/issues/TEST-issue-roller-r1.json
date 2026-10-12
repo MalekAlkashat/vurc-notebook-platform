@@ -1,0 +1,15 @@
+{
+  "issue_id": "TEST-issue-roller",
+  "source_revision": "TEST-issue-roller-r1",
+  "submitted_at": "2026-10-02T12:00:00+03:00",
+  "revision_received_at": "2026-10-02T12:00:00+03:00",
+  "test_only": true,
+  "title": "TEST ONLY roller work",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "purpose": "TEST ONLY investigate a roller gap.",
+  "state": "open",
+  "state_history": [],
+  "fixture_notice": "The imported issue lacks capture metadata. This separate fictional record adds it; the imported original stays untouched."
+}

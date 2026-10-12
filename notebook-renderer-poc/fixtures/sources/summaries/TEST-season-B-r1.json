@@ -1,0 +1,38 @@
+{
+  "summary_id": "TEST-season-B",
+  "source_revision": "TEST-season-B-r1",
+  "submitted_at": "2026-10-12T15:00:00+03:00",
+  "revision_received_at": "2026-10-12T15:00:00+03:00",
+  "test_only": true,
+  "summary_type": "season",
+  "authors": [
+    "TEST-member-A",
+    "TEST-member-B"
+  ],
+  "body": "TEST ONLY fictional season summary for event B. The earlier gap sequence is preserved. The issue is reopened for a different fictional object. A dated correction changes the recorded battery indicator color and a late observation retains its uncertainty. No cause of the fictional stall has been established.",
+  "source_entry_ids": [
+    "TEST-F2-E4",
+    "TEST-F3-E0",
+    "TEST-F3-E1",
+    "TEST-STRESS-E1"
+  ],
+  "highlights": [
+    {
+      "entry_id": "TEST-F2-E4",
+      "source_revision": "TEST-F2-E4-r1"
+    },
+    {
+      "entry_id": "TEST-F3-E0",
+      "source_revision": "TEST-F3-E0-r2"
+    },
+    {
+      "entry_id": "TEST-F3-E1",
+      "source_revision": "TEST-F3-E1-r2"
+    },
+    {
+      "entry_id": "TEST-STRESS-E1",
+      "source_revision": "TEST-STRESS-E1-r1"
+    }
+  ],
+  "code_references": []
+}

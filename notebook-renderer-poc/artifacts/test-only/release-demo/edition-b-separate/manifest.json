@@ -1,0 +1,371 @@
+{
+  "artifacts": {
+    "notebook.pdf": "1f69d13ea57d36ef2c86d1c11dd5a368b51337e8ee1231f5d4007f5028965bc5",
+    "notebook.tex": "08e2ce2e2ee2e4c7f69cb77b2cb6be0d05e5a57e2415b56800e647821f3b60c9",
+    "source-bundle.json": "2018a017dd6df846038e7eee477c31acbb47d982614810269d79f15b352d9bed",
+    "source-map.json": "a25de2e135b90e74008b74d7614d34f35d7293438aad8c586c179bbd6a9c073f",
+    "summary-code.pdf": "032d743f4a18729fc4d5466cb1ecc877cd4077e7ef6186ad5c8e89d8803333ec",
+    "summary-code.tex": "a54810c05c5534d15b385599a4a8c96e441fe526aa22e34e019dd3ffdcc834d7",
+    "summary-credit.pdf": "5b5e977765a954077bff2d231d3c5deff386d58b823a94ec58101fae5c4f29e8",
+    "summary-credit.tex": "1d5a411e7c68dc33c9986dda228a431cc9377802dd7a884fc9ba0c05a3711dc3",
+    "summary-season.pdf": "f79aef3d73cef3965c3cddadb7f3a7d00121665b5b81d73c5bcc8c5986077bd1",
+    "summary-season.tex": "cc26486b6f3f28fc9a84c9a93c773d75d641675e980696812b34b897c0f6b3dd",
+    "validation.json": "1c6c0f15a9691de0a87e2568bd4fc80f7e6b2e6c83973fd70baad51821ff3908"
+  },
+  "edition": {
+    "assets": [
+      "TEST-wide-image",
+      "TEST-portrait-image",
+      "TEST-part-drawing",
+      "TEST-captionless-image",
+      "TEST-F1-photo",
+      "TEST-code-file",
+      "TEST-event-A-snapshot",
+      "TEST-event-B-snapshot"
+    ],
+    "created_at": "2026-10-12T20:00:00+03:00",
+    "edition_id": "TEST-EDITION-B-SEPARATE",
+    "events": [
+      "TEST-EVENT-A",
+      "TEST-EVENT-B"
+    ],
+    "omissions": [
+      {
+        "id": "TEST-F3-E0",
+        "reason": "Historical original remains reachable through correction link; canonical stream selects r2.",
+        "revision": "TEST-F3-E0-r1"
+      },
+      {
+        "id": "TEST-F3-E1",
+        "reason": "Pending photograph blocks original inclusion; r2 explicitly withdraws the reference.",
+        "revision": "TEST-F3-E1-r1"
+      }
+    ],
+    "profile": "separate",
+    "selected": {
+      "credits": [
+        {
+          "id": "TEST-credit-current",
+          "revision": "TEST-credit-current-r2"
+        },
+        {
+          "id": "TEST-credit-historical",
+          "revision": "TEST-credit-historical-r1"
+        },
+        {
+          "id": "TEST-credit-unknown",
+          "revision": "TEST-credit-unknown-r1"
+        }
+      ],
+      "entries": [
+        {
+          "id": "TEST-F1-E1",
+          "revision": "TEST-F1-E1-r1"
+        },
+        {
+          "id": "TEST-F2-E1",
+          "revision": "TEST-F2-E1-r1"
+        },
+        {
+          "id": "TEST-F2-E2",
+          "revision": "TEST-F2-E2-r1"
+        },
+        {
+          "id": "TEST-F2-E3",
+          "revision": "TEST-F2-E3-r1"
+        },
+        {
+          "id": "TEST-F2-E4",
+          "revision": "TEST-F2-E4-r1"
+        },
+        {
+          "id": "TEST-F3-E0",
+          "revision": "TEST-F3-E0-r2"
+        },
+        {
+          "id": "TEST-F3-E1",
+          "revision": "TEST-F3-E1-r2"
+        },
+        {
+          "id": "TEST-MEETING-E1",
+          "revision": "TEST-MEETING-E1-r1"
+        },
+        {
+          "id": "TEST-CODE-E1",
+          "revision": "TEST-CODE-E1-r1"
+        },
+        {
+          "id": "TEST-DESIGN-E1",
+          "revision": "TEST-DESIGN-E1-r1"
+        },
+        {
+          "id": "TEST-DESIGN-E2",
+          "revision": "TEST-DESIGN-E2-r1"
+        },
+        {
+          "id": "TEST-COMP-E1",
+          "revision": "TEST-COMP-E1-r1"
+        },
+        {
+          "id": "TEST-STRESS-E1",
+          "revision": "TEST-STRESS-E1-r1"
+        },
+        {
+          "id": "TEST-UNKNOWN-E1",
+          "revision": "TEST-UNKNOWN-E1-r1"
+        },
+        {
+          "id": "TEST-COMP-E2",
+          "revision": "TEST-COMP-E2-r1"
+        }
+      ],
+      "issues": [
+        {
+          "id": "TEST-issue-roller",
+          "revision": "TEST-issue-roller-r3"
+        },
+        {
+          "id": "TEST-issue-planning",
+          "revision": "TEST-issue-planning-r1"
+        },
+        {
+          "id": "TEST-issue-code",
+          "revision": "TEST-issue-code-r1"
+        }
+      ],
+      "members": [
+        {
+          "id": "TEST-member-A",
+          "revision": "TEST-member-A-r1"
+        },
+        {
+          "id": "TEST-member-B",
+          "revision": "TEST-member-B-r1"
+        },
+        {
+          "id": "TEST-member-C",
+          "revision": "TEST-member-C-r1"
+        }
+      ],
+      "parts": [
+        {
+          "id": "TEST-part-bracket",
+          "revision": "TEST-part-bracket-r1"
+        }
+      ],
+      "summaries": [
+        {
+          "id": "TEST-season-B",
+          "revision": "TEST-season-B-r1"
+        },
+        {
+          "id": "TEST-code-summary-B",
+          "revision": "TEST-code-summary-B-r1"
+        }
+      ]
+    },
+    "test_only": true
+  },
+  "fonts": {
+    "DejaVuSansMono-Bold.ttf": "bce60f1b4421acd9ea51ba6623d7024ecbe6817a953e3654df62a5e6bdf8f769",
+    "DejaVuSansMono.ttf": "b4a6c3e4faab8773f4ff761d56451646409f29abedd68f05d38c2df667d3c582",
+    "DejaVuSerif-Bold.ttf": "c47b5527bcdc8dcf9ea8c77054454c5a884beaca2f44851a2a823ee639cbf07f",
+    "DejaVuSerif-Italic.ttf": "2e39b1d50f90b933b00c7bb54a96afd3f86419b3d717c7cf202e36f2d4973e47",
+    "DejaVuSerif.ttf": "42d1edeb7952f31b1f96d767ed7030b08a39e0c372b0071641518864e2bffb51",
+    "LICENSE.txt": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93"
+  },
+  "frozen": true,
+  "input_bundle_sha256": "06e2e45dba15eea264b6036aaa98d97d26aba8665bd774b5de2c915bb19a8468",
+  "media": {
+    "assets/TEST-photo.jpg": "31dc14dc0e0cc625cb61d20e863ff9d0e2ccbd3b83fbcd7beb891d336b15a118",
+    "assets/captionless-layout.png": "deca733f34860e5257fef8309d1732823deb594255ccd6ff19f74c52a5e29f32",
+    "assets/event-A-submission-snapshot.json": "7a373152381b1bac95d0ce88c8f23c2e91493936d52a43907707a529f9f93012",
+    "assets/event-B-submission-snapshot.json": "6df444d5c164869ce5582ad395e71aaa185563009f8695675d4cf174da1b062b",
+    "assets/fictional-controller.cpp": "c4f19b49e9b2a7e4e0db85ef309be6ec3eac9110103bb1bb69856e6e1d490d1f",
+    "assets/part-multiview.png": "3e2d9ae9c060f1b43cc592af355c0991276cb5c35300b0baa7929bf85a87dd17",
+    "assets/portrait-layout.png": "4727676164e324681e93a537b20608b6e43711c48e6fe135c35fa45cd5a06084",
+    "assets/wide-layout.png": "60b465a1c27b1f6c05b6b46a511cf5d3a0eb93fc4c5279bd1714cb8e7557541b",
+    "media/5113b07334e2.png": "deca733f34860e5257fef8309d1732823deb594255ccd6ff19f74c52a5e29f32",
+    "media/613ac94e6e6a.png": "3e2d9ae9c060f1b43cc592af355c0991276cb5c35300b0baa7929bf85a87dd17",
+    "media/959b2144463d.json": "6df444d5c164869ce5582ad395e71aaa185563009f8695675d4cf174da1b062b",
+    "media/a2b7678c1299.json": "7a373152381b1bac95d0ce88c8f23c2e91493936d52a43907707a529f9f93012",
+    "media/b1e963e9a1b2.jpg": "31dc14dc0e0cc625cb61d20e863ff9d0e2ccbd3b83fbcd7beb891d336b15a118",
+    "media/c0551a6bdf5f.png": "60b465a1c27b1f6c05b6b46a511cf5d3a0eb93fc4c5279bd1714cb8e7557541b",
+    "media/c9264bb864f1.png": "4727676164e324681e93a537b20608b6e43711c48e6fe135c35fa45cd5a06084",
+    "media/f6c9f225141a.cpp": "c4f19b49e9b2a7e4e0db85ef309be6ec3eac9110103bb1bb69856e6e1d490d1f"
+  },
+  "renderer": {
+    "binary_sha256": "b52b5a730e2b0b33087304f7720f649603953f270a6b1c88bb031e1ae01f7f9c",
+    "name": "Tectonic 0.17.0",
+    "offline": true,
+    "profile": {
+      "body_pt": 11,
+      "margin_mm": 22,
+      "paper": "A4"
+    },
+    "source_date_epoch": "1791792000",
+    "source_files": {
+      "render-source/notebook_poc/__init__.py": "47900920814be5f6a34f57a7160ae3fe2369f707ccdce523eb052d588296d5d9",
+      "render-source/notebook_poc/__main__.py": "8e9a88ddaa249577f701e733b47ce40382d3da25723b30c8bb9bf74143f5f323",
+      "render-source/notebook_poc/build.py": "bdb5f0c1bec80cc06187518e0247ae605f0c7e6df3eb32d2d57009ed6af42802",
+      "render-source/notebook_poc/contracts.py": "4e7532eb2724277a470a7e5c82a53461391e277d18ac101161fd3eda62506382",
+      "render-source/notebook_poc/latex.py": "d6ef1f12245419d1a4e2c91c3ffb74d4288bcb78f092c7d856ef717e6732f85a",
+      "render-source/notebook_poc/verify.py": "912a28fcabbfe8b102f2d20d8f0d072e54448ee1ba1fec1ea868c670077b8bd0",
+      "render-source/schemas/bundle.schema.json": "5c93a735aeec86b5affb699ac966c3e66c2dea9fddec2112b795db6addef39a2"
+    }
+  },
+  "schema_version": "0.1.0",
+  "sources": {
+    "TEST-CODE-E1/TEST-CODE-E1-r1": {
+      "path": "sources/entries/TEST-CODE-E1-r1.json",
+      "sha256": "b30ef6c0a363f8f603d73cb3d241e51c878e0eeb566dfe029dc0e2e52577f700"
+    },
+    "TEST-COMP-E1/TEST-COMP-E1-r1": {
+      "path": "sources/entries/TEST-COMP-E1-r1.json",
+      "sha256": "9904d4328eb9f2c6be7bfb0a5ffd07e53f0352b4997992bf41d7c15950206df6"
+    },
+    "TEST-COMP-E2/TEST-COMP-E2-r1": {
+      "path": "sources/entries/TEST-COMP-E2-r1.json",
+      "sha256": "7467e1dcb28eeda75cff5c2b9706fc5b4417733f1f62a893a30a9278db32fbcd"
+    },
+    "TEST-DESIGN-E1/TEST-DESIGN-E1-r1": {
+      "path": "sources/entries/TEST-DESIGN-E1-r1.json",
+      "sha256": "731153b83a364884cc172e13a52a78622b1afbc20a16c0c1ec2cb09297746d95"
+    },
+    "TEST-DESIGN-E2/TEST-DESIGN-E2-r1": {
+      "path": "sources/entries/TEST-DESIGN-E2-r1.json",
+      "sha256": "687a2525e2f4e9c72292dd5d3a5a3e6bf49d40f2aaeb2a7f7d69d81d281fa96d"
+    },
+    "TEST-F1-E1/TEST-F1-E1-r1": {
+      "path": "sources/entries/TEST-F1-E1-r1.json",
+      "sha256": "62d576f28a19592db785cc22a333b40e5fe9d75ae8cd944947afe5a440bede7f"
+    },
+    "TEST-F2-E1/TEST-F2-E1-r1": {
+      "path": "sources/entries/TEST-F2-E1-r1.json",
+      "sha256": "d4d9a5d767cf2e73a8fd32ea25b6761dd0b8d12b44ec26c10fffbb2adfe6b915"
+    },
+    "TEST-F2-E2/TEST-F2-E2-r1": {
+      "path": "sources/entries/TEST-F2-E2-r1.json",
+      "sha256": "981f155e389ab108f620d52831716fcfe24f44108a2658a1b3a1fb372d6fe804"
+    },
+    "TEST-F2-E3/TEST-F2-E3-r1": {
+      "path": "sources/entries/TEST-F2-E3-r1.json",
+      "sha256": "84f1070df46cab385c6ed3356e5626c8c6911d882d96dd7073f2c9f340d78e25"
+    },
+    "TEST-F2-E4/TEST-F2-E4-r1": {
+      "path": "sources/entries/TEST-F2-E4-r1.json",
+      "sha256": "a31dfded123f3a21a2a3b8b7de8956231a797e294df614bef6be11422cea5e61"
+    },
+    "TEST-F3-E0/TEST-F3-E0-r1": {
+      "path": "sources/entries/TEST-F3-E0-r1.json",
+      "sha256": "af9af772081492ac6fafed74d460978f86cf8d7cf3e56793ffd7914220193f9d"
+    },
+    "TEST-F3-E0/TEST-F3-E0-r2": {
+      "path": "sources/entries/TEST-F3-E0-r2.json",
+      "sha256": "a5325abe4e05224a2c3393f56789fc0075daf64a8d5cb675683c272e85a13409"
+    },
+    "TEST-F3-E1/TEST-F3-E1-r1": {
+      "path": "sources/entries/TEST-F3-E1-r1.json",
+      "sha256": "104df4df55e90eb8f9f6c3d30d11565501c6ac96a7924bf0e2b6148b4180fe5b"
+    },
+    "TEST-F3-E1/TEST-F3-E1-r2": {
+      "path": "sources/entries/TEST-F3-E1-r2.json",
+      "sha256": "6c1a64b2deceffdef4201ea05577c1f81471cb8fcc4fc12fa8d3a48169f75850"
+    },
+    "TEST-MEETING-E1/TEST-MEETING-E1-r1": {
+      "path": "sources/entries/TEST-MEETING-E1-r1.json",
+      "sha256": "50751d3e76f5d0fcf1afd89bfd278beaa7dd0c1d295d9b76b185401dede6e64a"
+    },
+    "TEST-STRESS-E1/TEST-STRESS-E1-r1": {
+      "path": "sources/entries/TEST-STRESS-E1-r1.json",
+      "sha256": "53a2af8bcc4b10fb07e91bf38c79d1586e318dcda61e643f737c24946a5363f6"
+    },
+    "TEST-UNKNOWN-E1/TEST-UNKNOWN-E1-r1": {
+      "path": "sources/entries/TEST-UNKNOWN-E1-r1.json",
+      "sha256": "a18d86dc69a07f0a9111c3fbd478df88e4e718f034a2d0dd30ffd6e44a077f3d"
+    },
+    "TEST-code-summary-A/TEST-code-summary-A-r1": {
+      "path": "sources/summaries/TEST-code-summary-A-r1.json",
+      "sha256": "eb620ee124b4ea2251638d03d12632059c1b1d56dc32697a1f677de25e693580"
+    },
+    "TEST-code-summary-B/TEST-code-summary-B-r1": {
+      "path": "sources/summaries/TEST-code-summary-B-r1.json",
+      "sha256": "8c4d725a9ff43a02454c0ff78720670a7821143df3413f20211f5635ae5d3ff7"
+    },
+    "TEST-credit-current/TEST-credit-current-r1": {
+      "path": "sources/credits/TEST-credit-current-r1.json",
+      "sha256": "d293d29ab598c4c162e3616f126b72d0221243d2836fbb14868b28149aae66ea"
+    },
+    "TEST-credit-current/TEST-credit-current-r2": {
+      "path": "sources/credits/TEST-credit-current-r2.json",
+      "sha256": "2b0d9bbc09b61ef3efa7025caad1d7780ecd1126c25f949da2ccb510ae4a4d1a"
+    },
+    "TEST-credit-historical/TEST-credit-historical-r1": {
+      "path": "sources/credits/TEST-credit-historical-r1.json",
+      "sha256": "cb83cb23254bf5419b52fa8d7989bacc92a11cc39a3fc06e04bab62d1dc94392"
+    },
+    "TEST-credit-unknown/TEST-credit-unknown-r1": {
+      "path": "sources/credits/TEST-credit-unknown-r1.json",
+      "sha256": "d34be6115cdc8089f951f230773945648a90d9c412443dda0bbe1cd5380f5990"
+    },
+    "TEST-issue-code/TEST-issue-code-r1": {
+      "path": "sources/issues/TEST-issue-code-r1.json",
+      "sha256": "c16bbfed42e28625d1d2403db3cb4e42c55c3a4e09935f25142269f3fa3a843e"
+    },
+    "TEST-issue-planning/TEST-issue-planning-r1": {
+      "path": "sources/issues/TEST-issue-planning-r1.json",
+      "sha256": "d721427e18ddaaa19f14904115004e7217802ea679855d466f5a7e0f2fd3fdf6"
+    },
+    "TEST-issue-roller/TEST-issue-roller-r1": {
+      "path": "sources/issues/TEST-issue-roller-r1.json",
+      "sha256": "742c398e127fba8b200c344695c39018d60cab0147a5e805d5a9c373a9381238"
+    },
+    "TEST-issue-roller/TEST-issue-roller-r2": {
+      "path": "sources/issues/TEST-issue-roller-r2.json",
+      "sha256": "5e70529b086cb572cddec3f8ef0851645db039490ba9bc511ef60937b8e06ad0"
+    },
+    "TEST-issue-roller/TEST-issue-roller-r3": {
+      "path": "sources/issues/TEST-issue-roller-r3.json",
+      "sha256": "a9ae8055268339d11207f8cdb61388dc2915e84298a15c63d1184a57ea9fd273"
+    },
+    "TEST-member-A/TEST-member-A-r1": {
+      "path": "sources/members/TEST-member-A-r1.json",
+      "sha256": "4e26e303b55b3d99c9fef53861e52142868a7aa100374e109357e989dc7f8c4b"
+    },
+    "TEST-member-B/TEST-member-B-r1": {
+      "path": "sources/members/TEST-member-B-r1.json",
+      "sha256": "525ed144f42cc0001cddb831efa5d7926e00986029e970230534aa41c47b4c33"
+    },
+    "TEST-member-C/TEST-member-C-r1": {
+      "path": "sources/members/TEST-member-C-r1.json",
+      "sha256": "bd45610dbf86dff9179953197284b81ca6cc6f9601a39e2a2c5acc3cf41d3b69"
+    },
+    "TEST-part-bracket/TEST-part-bracket-r1": {
+      "path": "sources/parts/TEST-part-bracket-r1.json",
+      "sha256": "38a72f6f51a162d20750799af5591c5f7c98f7e08b91c84e3875ff601e23bb98"
+    },
+    "TEST-season-A/TEST-season-A-r1": {
+      "path": "sources/summaries/TEST-season-A-r1.json",
+      "sha256": "37be416a6873133ac9a8ed6b0bad9e1feae10e3519fe42b785d2a088991e9ebb"
+    },
+    "TEST-season-B/TEST-season-B-r1": {
+      "path": "sources/summaries/TEST-season-B-r1.json",
+      "sha256": "d1ca7e5eccba07961121490e8024a02fec9cd9b174b58932b7213dc0b64def1c"
+    }
+  },
+  "summaries": [
+    {
+      "file": "summary-season.pdf",
+      "id": "TEST-season-B",
+      "revision": "TEST-season-B-r1",
+      "type": "season"
+    },
+    {
+      "file": "summary-code.pdf",
+      "id": "TEST-code-summary-B",
+      "revision": "TEST-code-summary-B-r1",
+      "type": "code"
+    }
+  ],
+  "test_only": true
+}

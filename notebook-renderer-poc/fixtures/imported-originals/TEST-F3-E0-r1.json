@@ -1,0 +1,27 @@
+{
+  "entry_id": "TEST-F3-E0",
+  "source_revision": "TEST-F3-E0-r1",
+  "submitted_at": "2026-10-02T12:03:00+03:00",
+  "revision_received_at": "2026-10-02T12:03:00+03:00",
+  "original_payload": "fixture:TEST-F3-E0",
+  "record_status": "captured",
+  "title": "Earlier battery observation",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "primary_issue": "TEST-issue-roller",
+  "related_issues": [],
+  "entry_type": "update",
+  "work_time": {
+    "precision": "date_only",
+    "reported_label": "2026-10-02",
+    "start": "2026-10-02",
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "unknown",
+  "body": "The battery indicator was green during the run.",
+  "assets": [],
+  "credits": [],
+  "relationships": []
+}

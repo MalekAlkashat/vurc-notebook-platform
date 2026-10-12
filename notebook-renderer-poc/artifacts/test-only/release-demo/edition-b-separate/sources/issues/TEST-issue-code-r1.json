@@ -1,0 +1,14 @@
+{
+  "issue_id": "TEST-issue-code",
+  "source_revision": "TEST-issue-code-r1",
+  "submitted_at": "2026-10-01T12:00:00+03:00",
+  "revision_received_at": "2026-10-01T12:00:00+03:00",
+  "test_only": true,
+  "title": "TEST ONLY controller timing",
+  "authors": [
+    "TEST-member-C"
+  ],
+  "purpose": "TEST ONLY compare fictional controller versions and exact code attachments.",
+  "state": "open",
+  "state_history": []
+}

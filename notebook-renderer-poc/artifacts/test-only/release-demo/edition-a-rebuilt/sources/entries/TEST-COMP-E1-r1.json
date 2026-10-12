@@ -1,0 +1,45 @@
+{
+  "entry_id": "TEST-COMP-E1",
+  "source_revision": "TEST-COMP-E1-r1",
+  "submitted_at": "2026-10-08T18:00:00+03:00",
+  "revision_received_at": "2026-10-08T18:00:00+03:00",
+  "test_only": true,
+  "record_status": "eligible",
+  "title": "TEST ONLY first event recap",
+  "authors": [
+    "TEST-member-A",
+    "TEST-member-B"
+  ],
+  "contributors": [],
+  "primary_issue": "TEST-issue-planning",
+  "related_issues": [],
+  "entry_type": "competition",
+  "work_time": {
+    "precision": "date_only",
+    "reported_label": "2026-10-08",
+    "start": "2026-10-08",
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "on_time",
+  "body": "TEST ONLY fictional event A recap. We saved the exact season summary, code summary and current-use credits listed in TEST-EVENT-A. The summaries are retained as the event snapshot; later revisions must not replace these submitted versions.",
+  "assets": [],
+  "credits": [],
+  "relationships": [
+    {
+      "type": "supports",
+      "target_id": "TEST-season-A",
+      "target_kind": "summary",
+      "basis": "TEST ONLY literal fixture relationship",
+      "target_revision": "TEST-season-A-r1"
+    },
+    {
+      "type": "supports",
+      "target_id": "TEST-code-summary-A",
+      "target_kind": "summary",
+      "basis": "TEST ONLY literal fixture relationship",
+      "target_revision": "TEST-code-summary-A-r1"
+    }
+  ],
+  "competition_context": "TEST-EVENT-A, fictional event on 2026-10-08"
+}

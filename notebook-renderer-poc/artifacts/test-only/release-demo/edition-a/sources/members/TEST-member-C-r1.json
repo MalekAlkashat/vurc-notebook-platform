@@ -1,0 +1,9 @@
+{
+  "member_id": "TEST-member-C",
+  "source_revision": "TEST-member-C-r1",
+  "submitted_at": "2026-10-01T12:00:00+03:00",
+  "revision_received_at": "2026-10-01T12:00:00+03:00",
+  "test_only": true,
+  "display_name": "Fictional Writer C",
+  "student": true
+}

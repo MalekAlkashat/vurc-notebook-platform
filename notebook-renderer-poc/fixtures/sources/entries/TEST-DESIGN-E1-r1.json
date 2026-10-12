@@ -1,0 +1,32 @@
+{
+  "entry_id": "TEST-DESIGN-E1",
+  "source_revision": "TEST-DESIGN-E1-r1",
+  "submitted_at": "2026-10-03T18:00:00+03:00",
+  "revision_received_at": "2026-10-03T18:00:00+03:00",
+  "test_only": true,
+  "record_status": "eligible",
+  "title": "TEST ONLY initial bracket design",
+  "authors": [
+    "TEST-member-A"
+  ],
+  "contributors": [],
+  "primary_issue": "TEST-issue-roller",
+  "related_issues": [],
+  "entry_type": "update",
+  "work_time": {
+    "precision": "date_only",
+    "reported_label": "2026-10-03",
+    "start": "2026-10-03",
+    "end": null,
+    "timezone": null
+  },
+  "late_status": "on_time",
+  "body": "TEST ONLY fictional design v1: the diagram shows a rectangular bracket with two mounting holes. We have not evaluated strength. The portrait image is a layout stress fixture, not an engineering photograph.",
+  "assets": [
+    "TEST-portrait-image"
+  ],
+  "credits": [
+    "TEST-credit-historical"
+  ],
+  "relationships": []
+}

@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "destinations": 97,
+      "id": "POC-PDF-STRUCTURE",
+      "pages": 25,
+      "result": "CHECK FAILED; see failures"
+    },
+    {
+      "fields": 114,
+      "id": "POC-SOURCE-TEXT",
+      "limit": "Checks mapped source blocks for presence; does not establish student authorship.",
+      "result": "CHECK FAILED; see failures",
+      "text_blocks": 327
+    },
+    {
+      "id": "POC-SUMMARY-LENGTH",
+      "page_counts": {
+        "code": 1,
+        "season": 5
+      },
+      "result": "CHECK FAILED; see failures"
+    },
+    {
+      "id": "POC-FROZEN-BYTES",
+      "result": "CHECK FAILED; see failures",
+      "sources": 34
+    },
+    {
+      "id": "POC-VISUAL-REVIEW",
+      "note": "Requires rasterization and all-page inspection.",
+      "result": "NOT RUN"
+    }
+  ],
+  "failures": [
+    "season summary has 5 pages; source author must shorten it"
+  ],
+  "ok": false,
+  "page_count": 25,
+  "summary_page_counts": {
+    "code": 1,
+    "season": 5
+  }
+}

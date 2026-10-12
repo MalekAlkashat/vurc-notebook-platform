@@ -1,0 +1,184 @@
+{
+  "reviewed_on": "2026-10-12",
+  "timezone": "Asia/Kuwait",
+  "result": "PASS",
+  "notebook_pages": 55,
+  "summary_pages": 9,
+  "outputs": [
+    {
+      "profile": "edition-a",
+      "notebook_sha256": "311044acb620a6d1a8ba619a63c4a18b7df0aa8b9970b3241751907ef125d65c",
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "result": "PASS",
+      "method": "Every page inspected; final changed pages reread and remaining pages proved pixel-identical to prior inspection.",
+      "summaries": {
+        "season": 1,
+        "code": 1,
+        "credit": 1
+      },
+      "observed_defects": []
+    },
+    {
+      "profile": "edition-b",
+      "notebook_sha256": "f92748f2719e72d9e35875ecb1c46548ae438c959de06ae5ea9acc63f44c7861",
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "result": "PASS",
+      "method": "Every page inspected; final changed pages reread and remaining pages proved pixel-identical to prior inspection.",
+      "summaries": {
+        "season": 1,
+        "code": 1,
+        "credit": 1
+      },
+      "observed_defects": []
+    },
+    {
+      "profile": "edition-b-separate",
+      "notebook_sha256": "1f69d13ea57d36ef2c86d1c11dd5a368b51337e8ee1231f5d4007f5028965bc5",
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "result": "PASS",
+      "method": "Every page inspected; final changed pages reread and remaining pages proved pixel-identical to prior inspection.",
+      "summaries": {
+        "season": 1,
+        "code": 1,
+        "credit": 1
+      },
+      "observed_defects": []
+    }
+  ],
+  "pixel_comparison": {
+    "a": {
+      "identical_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "changed_pages": [
+        7,
+        8
+      ],
+      "total": 14
+    },
+    "b": {
+      "identical_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21
+      ],
+      "changed_pages": [
+        9,
+        10,
+        16,
+        17
+      ],
+      "total": 21
+    },
+    "separate": {
+      "identical_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "changed_pages": [
+        7,
+        8,
+        14,
+        15
+      ],
+      "total": 20
+    }
+  }
+}
