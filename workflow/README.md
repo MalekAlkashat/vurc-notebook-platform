@@ -4,6 +4,8 @@ This milestone connects student capture to the existing notebook renderer. It ru
 
 Use practice records here. The interface and generated PDFs are marked TEST ONLY; this is a workflow experiment before a real student pilot and event packaging decisions.
 
+The active [documentation guideline](../DOCUMENTATION_GUIDELINE.md) sets the next workflow: a capture inbox, an issue bank, several dated student-written episodes per issue, review and on-demand notebook assembly. This prototype still requires an issue for each entry, keeps one current synthesis per issue and exports all current records. Selectable episodes and review readiness remain to be built.
+
 ## Run locally
 
 From this directory:
@@ -43,28 +45,21 @@ Local records and uploads are excluded from Git. The default data directory is `
 
 Each entry save keeps supplied writing as entered. Students edit source records in the interface; generated LaTeX is an artifact. Corrections retain the original submission receipt, add a new system receipt and link to the preceding revision.
 
-## Read and synthesize related entries
+## Read related entries in the current demonstration
 
 Selecting an issue opens its synthesis as the primary reading view. A synthesis connects the students' observations, decisions and reasons into one account, with short captions and inline original pictures. Source entries remain in the index. Import notes, technical identifiers, file fingerprints and history are expandable details.
 
-Use **Write synthesis** or **Edit synthesis** to save a combined account based on all current entries in that issue, including entries from different students. Every version pins its source entry revisions and records writing assistance. AI-assisted writing is labelled **For student review** and keeps that attribution after later edits. Each synthesis save creates a new version. New or corrected source entries mark the synthesis as needing an update; they do not silently rewrite it.
+Use **Write synthesis** or **Edit synthesis** to save a combined account based on all current entries in that issue, including entries from different students. Every version pins its source entry revisions and records writing assistance. AI-assisted writing is labelled **For student review** and keeps that attribution after later edits. The label describes this simulation; review does not make AI-written substance eligible as student notebook writing. Each synthesis save creates a new version, always with draft status. New or corrected source entries mark the synthesis as needing an update; they do not silently rewrite it.
 
-This local app stores supplied synthesis writing and does not call an AI model. The historical ACM example was synthesized by Codex at the owner's request and entered through the editor. Automatic model generation is a future integration, not a shipped button.
+This local app stores supplied synthesis writing and does not call an AI model. The historical ACM example was synthesized by Codex at the owner's request and entered through the editor as a private simulation. It is not student-authored competition documentation. Operational notebook episodes and summaries must be written by students under the current [Student-Centered Policy](https://library.globalrobotics.org/hc/en-us/articles/51372675292820-Student-Centered-Policy). Future assistance should provide questions and feedback while software arranges and renders the students' writing.
 
-### Writing voice and sustainable length
+### Writing direction for the next workflow
 
-The owner clarified on 2026-10-13 that combined writing should use the team's first-person voice: **we**, **our**, and **us**. Write as a shared account of the engineering work. Keep individual contributor names, source attribution and the AI-assisted draft label outside the substantive narrative. Using a team voice does not establish student approval or remove the writing-assistance attribution.
+The owner clarified on 2026-10-13 that shared writing should use the team's first-person voice: **we**, **our**, and **us**. Students combine the source ideas into coherent accounts of meaningful design steps, with actual writers and contributors identified separately. A typical step can start around 150–250 words plus useful figures; this is an editorial preference, not a hard limit or judging standard.
 
-Organize the account around a design problem or meaningful design step rather than creating a full page for every daily entry. A typical step can usually be explained in roughly 150–250 words plus useful figures; this is an editorial starting point, not a hard limit. A complex comparison or test can need more space.
+Keep multiple dated episodes under a continuing issue rather than endlessly rewriting one account. Later work adds another episode; source corrections flag affected writing for revision. Selected episodes appear once in a new edition, with failed attempts and uncertainty preserved. Earlier versions and fixed editions remain available. LaTeX is generated from those writing records.
 
-- Combine repeated observations and routine updates into the current account. Explain the goal, choice, reasoning and available evidence in connected prose.
-- Add a short dated section when a new decision, failed attempt, test result or change of direction materially changes the story. Preserve the order of those changes where it affects the reasoning.
-- Keep useful alternatives, contradictions, limitations and unsuccessful attempts. Concision must not turn a scattered record into a falsely smooth success story.
-- Select pictures that explain a choice or provide distinct evidence. Original uploads remain with the source entries; every upload need not be repeated in the reading account.
-- Distinguish intended behaviour from observed results. Never invent a measurement, success, failure, contribution or reason absent from the source records.
-- Revise the working synthesis as new evidence arrives. A new edition contains the updated account once; it does not repeat every intermediate draft. Retain earlier drafts and fixed editions in history.
-
-This keeps the reading notebook proportional to substantive engineering changes while the complete source record remains available.
+The [documentation guideline](../DOCUMENTATION_GUIDELINE.md) defines capture timing, writing, review and edition selection. The current synthesis editor does not yet implement that episode model.
 
 When a synthesis exists, PDF builds also produce a readable `synthesis.pdf`, available through **Read PDF**. It contains the combined account, supporting-entry references and selected pictures, with a draft label and no internal record IDs. The original-entry PDF and source/manifest files remain under **Files and sources**. Each edition pins both the synthesis and the original entries at request time. Old editions retain their bytes. Unsynthesized issues and outdated syntheses are explicitly identified in the reading PDF.
 
@@ -74,7 +69,7 @@ Identity is self-declared, not authenticated. The process binds to loopback and 
 
 Rendering runs in one local background worker. Completed artifacts survive restarts. An interrupted job is reported as failed with a retry message; this milestone does not provide a durable distributed queue. PNG/JPEG and UTF-8 code/text uploads are supported, with a 10 MiB limit. Uploaded text is displayed and rendered as source, never executed.
 
-The prototype does not yet collect coauthor lists within a single entry, issue state changes, external-source credit records, fabricated-part records or student-authored season/code summaries through the interface. Issue syntheses can combine entries from multiple students and name the source contributors. Accounts, team isolation, backup/restore, hosted storage, automatic model generation and deployment are future milestones.
+The prototype does not yet collect coauthor lists within a single entry, issue state changes, external-source credit records, fabricated-part records or student-authored season/code summaries through the interface. Issue syntheses can combine entries from multiple students and name the source contributors. Accounts, team isolation, backup/restore, hosted storage and deployment are future milestones.
 
 See [API.md](API.md) for the request contract, [DESIGN.md](DESIGN.md) for the owner's interface brief, and the [test report](../WORKFLOW_PROTOTYPE_TEST_REPORT.md) for executed evidence.
 

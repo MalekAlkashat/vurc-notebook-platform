@@ -2,6 +2,8 @@
 
 All inputs and outputs are JSON unless an artifact or asset URL is opened. Errors return `{ "error": "human-readable message" }` with 400/404/409/413 as appropriate. This is a loopback-only TEST ONLY workflow, with self-declared student identity rather than authentication. The workbench does not call a model service; separately attributed AI-assisted syntheses can be supplied and saved without replacing source entries.
 
+This contract describes the current implementation. The active [documentation guideline](../DOCUMENTATION_GUIDELINE.md) proposes a capture inbox, dated episodes, student review and explicit edition selection. Those records and operations are not exposed here yet. Current synthesis labels and draft status do not establish student authorship or event eligibility.
+
 ## Requests
 
 - `GET /api/state`: `{ mode, team, members, issues, entries, assets, editions, jobs, runtime_ready }`. Members, issues and entries contain their current source record fields. Issues include `entry_count`. Editions/jobs have `status` (`queued`, `running`, `complete`, `failed`), `created_at`, `label`, `job_id`, and, on completion, `pdf_url`, `tex_url`, `manifest_url`, `bundle_url`, `entry_count`, `pdf_sha256`. Jobs also carry `kind` (`preview`, `edition`) and `error` on failure. `editions` contains edition jobs; `jobs` contains previews and editions. No raw server filesystem paths are exposed.
