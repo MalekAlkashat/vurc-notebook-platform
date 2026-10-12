@@ -1,0 +1,135 @@
+{
+  "blockers": [],
+  "eligible": [
+    {
+      "id": "TEST-W-member-1eaee812a8284e5a8758e565922d1db2",
+      "revision": "TEST-W-member-1eaee812a8284e5a8758e565922d1db2-r1"
+    },
+    {
+      "id": "TEST-W-issue-4ea100a59c0042339f4dd8549a527178",
+      "revision": "TEST-W-issue-4ea100a59c0042339f4dd8549a527178-r1"
+    },
+    {
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1"
+    },
+    {
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r2"
+    },
+    {
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r3"
+    },
+    {
+      "id": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1",
+      "revision": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1-r1"
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_configuration is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_method is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_question is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_results is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1"
+    },
+    {
+      "code": "VE-late",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Late status is unconfirmed; retain the source label.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1"
+    },
+    {
+      "code": "VE-time",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Work timing is explicitly unknown; retain an undated navigation group.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_configuration is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r2"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_method is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r2"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_question is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r2"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_results is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r2"
+    },
+    {
+      "code": "VE-late",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Late status is unconfirmed; retain the source label.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r2"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_configuration is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r3"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_method is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r3"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_question is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r3"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Source test_results is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r3"
+    },
+    {
+      "code": "VE-late",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "message": "Late status is unconfirmed; retain the source label.",
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r3"
+    },
+    {
+      "code": "VE-late",
+      "id": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1",
+      "message": "Late status is unconfirmed; retain the source label.",
+      "revision": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1-r1"
+    }
+  ],
+  "held": [],
+  "ok": true
+}

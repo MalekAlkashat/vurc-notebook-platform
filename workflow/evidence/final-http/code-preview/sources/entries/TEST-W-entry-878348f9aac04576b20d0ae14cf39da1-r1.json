@@ -1,0 +1,39 @@
+{
+  "assets": [
+    "TEST-W-asset-bfa0ed3d2c0847d191d0f9b00199d599"
+  ],
+  "authors": [
+    "TEST-W-member-1eaee812a8284e5a8758e565922d1db2"
+  ],
+  "body": "TEST ONLY Retain the attached original code without executing it.",
+  "capture_request": {
+    "path": "capture-requests/TEST-W-request-7a839dc21b1e4327bb45aae9dd58f5fe.json",
+    "sha256": "7f1966ac466ead24e6ca28c7d7f5ea61a7f5b23ae7fa0ac37d6596a19878b294"
+  },
+  "code_references": [
+    {
+      "asset_id": "TEST-W-asset-bfa0ed3d2c0847d191d0f9b00199d599",
+      "locator": "assets/TEST-W-asset-bfa0ed3d2c0847d191d0f9b00199d599.html",
+      "sha256": "54e559275e066927df9c5f08944877322983fa6db0352ec8f9c1373ab2370b41"
+    }
+  ],
+  "credits": [],
+  "entry_id": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1",
+  "entry_type": "update",
+  "late_status": "unknown",
+  "primary_issue": "TEST-W-issue-4ea100a59c0042339f4dd8549a527178",
+  "related_issues": [],
+  "relationships": [],
+  "revision_received_at": "2026-10-12T14:34:25.789742+00:00",
+  "source_revision": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1-r1",
+  "submitted_at": "2026-10-12T14:34:25.789742+00:00",
+  "test_only": true,
+  "title": "TEST ONLY Code snapshot",
+  "work_time": {
+    "end": null,
+    "precision": "date_only",
+    "reported_label": "TEST ONLY 12 October, time unknown",
+    "start": "2026-10-12",
+    "timezone": null
+  }
+}

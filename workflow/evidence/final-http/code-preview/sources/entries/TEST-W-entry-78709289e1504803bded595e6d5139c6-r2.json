@@ -1,0 +1,41 @@
+{
+  "assets": [],
+  "authors": [
+    "TEST-W-member-1eaee812a8284e5a8758e565922d1db2"
+  ],
+  "body": "\n  TEST ONLY We recorded 4 trials after checking the original notes.\n  ",
+  "capture_request": {
+    "path": "capture-requests/TEST-W-request-0fb21de3be864f87a612334c388766a3.json",
+    "sha256": "cce75da287c24ec7af5a4744c344d6162e3af0c5d94e9fa7263e4389acfe49f2"
+  },
+  "code_references": [],
+  "correction_reason": "  TEST ONLY Corrected the recorded count from 3 to 4; preserve the earlier version.  ",
+  "credits": [],
+  "entry_id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+  "entry_type": "test",
+  "late_status": "unknown",
+  "primary_issue": "TEST-W-issue-4ea100a59c0042339f4dd8549a527178",
+  "related_issues": [],
+  "relationships": [
+    {
+      "basis": "  TEST ONLY Corrected the recorded count from 3 to 4; preserve the earlier version.  ",
+      "reason": "  TEST ONLY Corrected the recorded count from 3 to 4; preserve the earlier version.  ",
+      "target_id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "target_kind": "entry",
+      "target_revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1",
+      "type": "corrects"
+    }
+  ],
+  "revision_received_at": "2026-10-12T14:34:24.151643+00:00",
+  "source_revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r2",
+  "submitted_at": "2026-10-12T14:34:20.148182+00:00",
+  "test_only": true,
+  "title": "  TEST ONLY Intake trial  ",
+  "work_time": {
+    "end": null,
+    "precision": "date_only",
+    "reported_label": "TEST ONLY 11 October, time unknown",
+    "start": "2026-10-11",
+    "timezone": null
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "destinations": {
+    "record-7c3f214d8e5c823b8629": 4,
+    "record-7c3f214d8e5c823b8629-end": 5,
+    "record-9fac329fa1fe3ba49a27": 3,
+    "record-9fac329fa1fe3ba49a27-end": 3,
+    "record-f3bd75446f138cc43671": 2,
+    "record-f3bd75446f138cc43671-end": 2
+  },
+  "fields": [
+    {
+      "anchor": "record-f3bd75446f138cc43671",
+      "field": "title",
+      "id": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace",
+      "kind": "issues",
+      "page_end": 2,
+      "page_start": 2,
+      "revision": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace-r1",
+      "source_text_sha256": "87b66dd51a5b94b3fc7307ccf3752b71a797beb04a90b43051bb9a023489c106",
+      "text_blocks": [
+        "TEST ONLY Intake repeatability"
+      ]
+    },
+    {
+      "anchor": "record-f3bd75446f138cc43671",
+      "field": "purpose",
+      "id": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace",
+      "kind": "issues",
+      "page_end": 2,
+      "page_start": 2,
+      "revision": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace-r1",
+      "source_text_sha256": "c113ec4e4f578f1e726808efabc443d2a8f9ddee87b861bad4e13b0b79516f10",
+      "text_blocks": [
+        "  TEST ONLY Compare the repeated measurements."
+      ]
+    },
+    {
+      "anchor": "record-9fac329fa1fe3ba49a27",
+      "field": "title",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r2",
+      "source_text_sha256": "e62f4304aabf41e43dd8d7a8e75f8a737b35b9343d6389b6bced2173e655fb7e",
+      "text_blocks": [
+        "  TEST ONLY Intake trial  "
+      ]
+    },
+    {
+      "anchor": "record-9fac329fa1fe3ba49a27",
+      "field": "body",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r2",
+      "source_text_sha256": "7433a185c21758ccb2cb6fe24c7fbc846c86862acbe9a3ceab13bc117ba91a39",
+      "text_blocks": [
+        "  TEST ONLY We recorded 4 trials after checking the original notes."
+      ]
+    },
+    {
+      "anchor": "record-9fac329fa1fe3ba49a27",
+      "field": "relationships[0].basis",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r2",
+      "source_text_sha256": "ba4542de270b521f86462037b87a908d0e3382302649f12127dde83e6d3eaff9",
+      "text_blocks": [
+        "  TEST ONLY Corrected the recorded count from 3 to 4; preserve the earlier version.  "
+      ]
+    },
+    {
+      "anchor": "record-9fac329fa1fe3ba49a27",
+      "field": "correction_reason",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r2",
+      "source_text_sha256": "ba4542de270b521f86462037b87a908d0e3382302649f12127dde83e6d3eaff9",
+      "text_blocks": [
+        "  TEST ONLY Corrected the recorded count from 3 to 4; preserve the earlier version.  "
+      ]
+    },
+    {
+      "anchor": "record-7c3f214d8e5c823b8629",
+      "field": "title",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "kind": "entries",
+      "page_end": 5,
+      "page_start": 4,
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1",
+      "source_text_sha256": "e62f4304aabf41e43dd8d7a8e75f8a737b35b9343d6389b6bced2173e655fb7e",
+      "text_blocks": [
+        "  TEST ONLY Intake trial  "
+      ]
+    },
+    {
+      "anchor": "record-7c3f214d8e5c823b8629",
+      "field": "body",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "kind": "entries",
+      "page_end": 5,
+      "page_start": 4,
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1",
+      "source_text_sha256": "d961adb6738b21225175897e8849478e9995f40052c125df5c18d32f6cefa26e",
+      "text_blocks": [
+        "  TEST ONLY We recorded 3 trials & kept the original observation. \\input{secret} <script>sample</script> $x_1$ # literal."
+      ]
+    },
+    {
+      "anchor": "record-7c3f214d8e5c823b8629",
+      "field": "assets[TEST-W-asset-ec20b21f9d924bd4921bb25efba6dd01].caption",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "kind": "entries",
+      "page_end": 5,
+      "page_start": 4,
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1",
+      "source_text_sha256": "633da0325d085e605c72a2899ac1abf01acfc82f6bf18cb83ec083f4ef9ed984",
+      "text_blocks": [
+        "  TEST ONLY Original photograph caption & note.  "
+      ]
+    }
+  ],
+  "normalization": "Markdown syntax, escaping and layout whitespace only"
+}

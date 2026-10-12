@@ -1,0 +1,33 @@
+{
+  "assets": [
+    "TEST-W-asset-7905c2244e3f4f0e86252ad30777e29e"
+  ],
+  "authors": [
+    "TEST-W-member-1eaee812a8284e5a8758e565922d1db2"
+  ],
+  "body": "\n  TEST ONLY We recorded 3 trials & kept the original observation.\n\\input{secret} <script>sample</script> $x_1$ # literal.\n  ",
+  "capture_request": {
+    "path": "capture-requests/TEST-W-request-0b0729b5411e4893a613fe5974f3c47a.json",
+    "sha256": "f557312f86c2f28ba03b952ccdc0caae8b855a6c4a17d6c0228b0ec5eb218b63"
+  },
+  "code_references": [],
+  "credits": [],
+  "entry_id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+  "entry_type": "test",
+  "late_status": "unknown",
+  "primary_issue": "TEST-W-issue-4ea100a59c0042339f4dd8549a527178",
+  "related_issues": [],
+  "relationships": [],
+  "revision_received_at": "2026-10-12T14:34:20.148182+00:00",
+  "source_revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1",
+  "submitted_at": "2026-10-12T14:34:20.148182+00:00",
+  "test_only": true,
+  "title": "  TEST ONLY Intake trial  ",
+  "work_time": {
+    "end": null,
+    "precision": "unknown",
+    "reported_label": "TEST ONLY Exact work date not recalled",
+    "start": null,
+    "timezone": null
+  }
+}

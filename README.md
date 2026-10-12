@@ -2,10 +2,16 @@
 
 An issue and entry based engineering notebook platform, beginning with a verified LaTeX/PDF renderer. Student records are the source of truth. New knowledge is recorded in later entries; attributed corrections retain earlier source revisions. A generated edition pins its sources and artifacts instead of changing when new entries arrive.
 
-## Current checkpoint
+## Current workflow
 
-The initial repository commit preserves the project **before the student workflow prototype is built**. See [CURRENT_STATE.md](CURRENT_STATE.md) for the verified state and remaining work.
+The first local student workflow is running: create an issue, save original writing and attachments, preview a PDF, create a fixed edition, and record a correction with its earlier source retained. See [workflow/README.md](workflow/README.md) to run it and [WORKFLOW_PROTOTYPE_TEST_REPORT.md](WORKFLOW_PROTOTYPE_TEST_REPORT.md) for executed checks.
 
+The initial commit `89e7571` was pushed before workflow implementation. [CURRENT_STATE.md](CURRENT_STATE.md) preserves that historical checkpoint.
+
+- [Run the student workbench](workflow/README.md)
+- [Workflow test report](WORKFLOW_PROTOTYPE_TEST_REPORT.md)
+- [Browser example: edition A](workflow/evidence/browser-edition-a/notebook.pdf)
+- [Browser example: edition B with correction history](workflow/evidence/browser-edition-b/notebook.pdf)
 - [Renderer and running instructions](notebook-renderer-poc/README.md)
 - [Implemented export contract](notebook-renderer-poc/CONTRACT.md)
 - [Executable schema](notebook-renderer-poc/schemas/bundle.schema.json)
@@ -18,9 +24,9 @@ The initial repository commit preserves the project **before the student workflo
 
 The original research standard, including its archived `AGENTS.md`, is reference material. The renderer's implemented contract and schema describe its actual behavior. The audit identifies corrections and unresolved event-specific packaging questions.
 
-## First workflow milestone
+## First workflow milestone, implemented
 
-Identify a student, create an issue, save an entry and original attachment, preview a current PDF, create a fixed edition, then save a correction and create another edition. Test that the earlier edition remains unchanged and the original writing remains reachable.
+Select a self-declared student, create an issue, save an entry and original attachment, preview a current PDF, create a fixed edition, then save a correction and create another edition. Automated and browser checks confirm that the earlier edition remains unchanged and the original writing remains reachable.
 
 All committed example engineering content is fictional and marked TEST ONLY. Accounts, a real student pilot, production storage and deployment follow this local workflow test. The repository does not establish event eligibility or student authorship.
 

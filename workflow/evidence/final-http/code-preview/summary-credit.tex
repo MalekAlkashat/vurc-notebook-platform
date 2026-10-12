@@ -1,0 +1,22 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage{fontspec,graphicx,longtable,booktabs,array,xcolor,fancyhdr,hyperref,needspace}
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{3.3em}}
+\makeatother
+\setmainfont{DejaVuSerif.ttf}[Path=fonts/,BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Path=fonts/,BoldFont=DejaVuSansMono-Bold.ttf]
+\definecolor{ink}{HTML}{243D48}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\emergencystretch=2em
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize TEST ONLY - LOCAL WORKFLOW PROTOTYPE - DO NOT SUBMIT}
+\fancyfoot[L]{\scriptsize TEST-W-preview-af19780fc7ac4b6cbfd5e64e339ccbb5}\fancyfoot[R]{\thepage}
+\newcommand{\recordstart}[1]{\hypertarget{#1}{}\label{#1}}
+\newcommand{\recordend}[1]{\label{#1-end}}
+\begin{document}
+\section*{Current-use credit summary}
+\end{document}

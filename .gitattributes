@@ -1,0 +1,2 @@
+# Frozen exports retain exact student-source whitespace and compiler output.
+workflow/evidence/** -whitespace

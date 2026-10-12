@@ -1,0 +1,57 @@
+{
+  "blockers": [],
+  "eligible": [
+    {
+      "id": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61",
+      "revision": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61-r1"
+    },
+    {
+      "id": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace",
+      "revision": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace-r1"
+    },
+    {
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1"
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "message": "Source test_configuration is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "message": "Source test_method is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "message": "Source test_question is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1"
+    },
+    {
+      "code": "VE-evidence",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "message": "Source test_results is unreported; engineering completeness remains unassessed.",
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1"
+    },
+    {
+      "code": "VE-late",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "message": "Late status is unconfirmed; retain the source label.",
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1"
+    },
+    {
+      "code": "VE-time",
+      "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "message": "Work timing is explicitly unknown; retain an undated navigation group.",
+      "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1"
+    }
+  ],
+  "held": [],
+  "ok": true
+}

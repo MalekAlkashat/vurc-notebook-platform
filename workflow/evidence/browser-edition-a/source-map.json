@@ -1,0 +1,77 @@
+{
+  "destinations": {
+    "record-1a2414645f43f84f9cc0": 2,
+    "record-1a2414645f43f84f9cc0-end": 2,
+    "record-b759112bbf6a23ca0ee1": 3,
+    "record-b759112bbf6a23ca0ee1-end": 3
+  },
+  "fields": [
+    {
+      "anchor": "record-1a2414645f43f84f9cc0",
+      "field": "title",
+      "id": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc",
+      "kind": "issues",
+      "page_end": 2,
+      "page_start": 2,
+      "revision": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc-r1",
+      "source_text_sha256": "9256979ffe64fbcae6adb2dc788fd2979f40ac55c26ce00542ca316f4fe1d826",
+      "text_blocks": [
+        "TEST bench investigation"
+      ]
+    },
+    {
+      "anchor": "record-1a2414645f43f84f9cc0",
+      "field": "purpose",
+      "id": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc",
+      "kind": "issues",
+      "page_end": 2,
+      "page_start": 2,
+      "revision": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc-r1",
+      "source_text_sha256": "9896ff1a9946f4ed1a735da713d022f1547083be58a6bb81540f82d7a61c169d",
+      "text_blocks": [
+        "TEST ONLY: exercise capture, preview and correction while preserving original wording."
+      ]
+    },
+    {
+      "anchor": "record-b759112bbf6a23ca0ee1",
+      "field": "title",
+      "id": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r1",
+      "source_text_sha256": "36925b7472cf5c07091f5bdb50e653fa99ca447d67ded50e04a76ff77bea25e9",
+      "text_blocks": [
+        "TEST initial observation"
+      ]
+    },
+    {
+      "anchor": "record-b759112bbf6a23ca0ee1",
+      "field": "body",
+      "id": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r1",
+      "source_text_sha256": "a5a7ba0b090d1f69e1e9ea791402b338ac048ad89d7c72e6673853e5e4fb7866",
+      "text_blocks": [
+        "  TEST ONLY: initial observation with 3 simulated passes.",
+        "Retain this wording: 50% load & check_1.  "
+      ]
+    },
+    {
+      "anchor": "record-b759112bbf6a23ca0ee1",
+      "field": "assets[TEST-W-asset-97b6fbe524104f59bd4c162ad0a13035].caption",
+      "id": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r1",
+      "source_text_sha256": "5821a6ba73e5beaf472ce6e3e724ddcaf139075a182944a8b16e8053af211ff8",
+      "text_blocks": [
+        "TEST ONLY original image fixture for the workflow test."
+      ]
+    }
+  ],
+  "normalization": "Markdown syntax, escaping and layout whitespace only"
+}

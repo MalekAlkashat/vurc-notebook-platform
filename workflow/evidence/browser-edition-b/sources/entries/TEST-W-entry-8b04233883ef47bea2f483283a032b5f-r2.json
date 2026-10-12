@@ -1,0 +1,47 @@
+{
+  "assets": [],
+  "authors": [
+    "TEST-W-member-a252b83809e245549b5e13d5db4afc0b"
+  ],
+  "body": "  TEST ONLY: correction, 2 simulated passes; one earlier count was a duplicate.\n\nRetain this wording: 50% load & check_1.  \n",
+  "capture_request": {
+    "path": "capture-requests/TEST-W-request-b6eafaf3585e4b07aa6e469ce192b4d9.json",
+    "sha256": "2aa39f0a978a6e0888186123d2528cd343c71f452aa90587d6bc21ca8eb1076e"
+  },
+  "code_references": [],
+  "correction_reason": "TEST ONLY: corrected the simulated count after reviewing the capture.",
+  "credits": [],
+  "decision_basis": "",
+  "decision_choice": "",
+  "entry_id": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f",
+  "entry_type": "test",
+  "late_status": "unknown",
+  "primary_issue": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc",
+  "related_issues": [],
+  "relationships": [
+    {
+      "basis": "TEST ONLY: corrected the simulated count after reviewing the capture.",
+      "reason": "TEST ONLY: corrected the simulated count after reviewing the capture.",
+      "target_id": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f",
+      "target_kind": "entry",
+      "target_revision": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r1",
+      "type": "corrects"
+    }
+  ],
+  "revision_received_at": "2026-10-12T14:29:11.451986+00:00",
+  "source_revision": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r2",
+  "submitted_at": "2026-10-12T14:20:29.146244+00:00",
+  "test_configuration": "",
+  "test_method": "",
+  "test_only": true,
+  "test_question": "",
+  "test_results": "",
+  "title": "TEST initial observation",
+  "work_time": {
+    "end": null,
+    "precision": "unknown",
+    "reported_label": "TEST ONLY: exact day was not recorded",
+    "start": null,
+    "timezone": null
+  }
+}

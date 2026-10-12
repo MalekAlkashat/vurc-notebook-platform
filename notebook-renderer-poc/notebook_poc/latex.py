@@ -198,6 +198,17 @@ class Writer:
     def add(self, text):
         self.parts.append(text)
 
+    def metadata_text(self, text):
+        if self.bundle.get("capture_mode") == "local_workflow_test":
+            return " ".join(breakable(token) if len(token) > 24 else escape(token) for token in str(text).split(" "))
+        return escape(text)
+
+    def preamble(self, edition):
+        value = PREAMBLE.replace("EDITIONLABEL", escape(edition["edition_id"]))
+        if self.bundle.get("capture_mode") == "local_workflow_test":
+            value = value.replace("TEST ONLY - FICTIONAL FIXTURES - NOT A STUDENT NOTEBOOK", "TEST ONLY - LOCAL WORKFLOW PROTOTYPE - DO NOT SUBMIT")
+        return value
+
     def map_text(self, group, row, field, value, blocks=None):
         self.source_map.append({"kind": group, "id": row[ID_FIELDS[group]], "revision": row["source_revision"],
                                 "field": field, "source_text_sha256": hashlib.sha256(value.encode()).hexdigest(),
@@ -217,7 +228,7 @@ class Writer:
     def ref(self, target_id, revision):
         group, row = self.records[(target_id, revision)]
         target = anchor(group, row)
-        return r"\hyperlink{" + target + "}{" + escape(target_id) + r" (p.\,\pageref{" + target + "})}"
+        return r"\hyperlink{" + target + "}{" + self.metadata_text(target_id) + r" (p.\,\pageref{" + target + "})}"
 
     def start(self, group, row, heading=True):
         target = anchor(group, row)
@@ -231,7 +242,7 @@ class Writer:
             self.map_text(group, row, "title", row["title"], [row["title"]])
         names = ", ".join(self.members.get(member, member) for member in row.get("authors", []))
         meta = f"{row[ID_FIELDS[group]]} / {row['source_revision']} | Writers: {names}"
-        self.add("{\\small " + escape(meta) + "\\par}\n")
+        self.add("{\\small " + self.metadata_text(meta) + "\\par}\n")
         if row.get("contributors"):
             contributors = ", ".join(self.members.get(member, member) for member in row["contributors"])
             self.add("{\\small " + escape("Contributors: " + contributors) + "\\par}\n")
@@ -240,10 +251,10 @@ class Writer:
             self.add("{\\small " + escape("Makers: " + makers) + "\\par}\n")
         if group == "entries":
             timing = row["work_time"]; work = timing["reported_label"]
-            self.add("{\\small " + escape(f"Work: {work} ({timing['precision']}); receipt: {row['submitted_at']}; status: {row['late_status']}") + "\\par}\n")
+            self.add("{\\small " + self.metadata_text(f"Work: {work} ({timing['precision']}); receipt: {row['submitted_at']}; status: {row['late_status']}") + "\\par}\n")
             if row["revision_received_at"] != row["submitted_at"]:
-                self.add("{\\small " + escape("Revision received: " + row["revision_received_at"]) + "\\par}\n")
-            self.add("{\\small " + escape("Primary issue: " + row["primary_issue"]) + "\\par}\n")
+                self.add("{\\small " + self.metadata_text("Revision received: " + row["revision_received_at"]) + "\\par}\n")
+            self.add("{\\small " + self.metadata_text("Primary issue: " + row["primary_issue"]) + "\\par}\n")
         flags = [flag for flag in self.report.get("evidence_gaps", []) if flag.get("id") == row[ID_FIELDS[group]] and flag.get("revision") == row["source_revision"]]
         for flag in flags:
             self.add("{\\small\\color{ink} " + escape("Review question: " + flag["message"]) + "\\par}\n")
@@ -310,9 +321,10 @@ class Writer:
                             ("meeting_topics", "Meeting topics"), ("competition_context", "Event context"),
                             ("uncertainties", "Uncertainty"), ("next_steps", "Next steps")]:
             self.field("entries", row, name, label)
-        if row.get("code_reference"):
-            code = row["code_reference"]
-            self.code_info("entries", row, code, "code_reference")
+        code_refs = [("code_reference", row["code_reference"])] if row.get("code_reference") else []
+        code_refs.extend((f"code_references[{index}]", code) for index, code in enumerate(row.get("code_references", [])))
+        for field, code in code_refs:
+            self.code_info("entries", row, code, field)
             asset = next(r for r in self.bundle["assets"] if r["asset_id"] == code["asset_id"])
             path = self.asset_paths.get(asset["asset_id"])
             if path:
@@ -323,7 +335,7 @@ class Writer:
                     self.add("{\\small " + inline(asset["caption"]) + "\\par}\n")
                     self.map_text("entries", row, f"assets[{asset['asset_id']}].caption", asset["caption"])
                 self.add(code_block(code_text.splitlines()))
-                self.map_text("entries", row, "code_reference.exact_source", code_text, code_text.splitlines())
+                self.map_text("entries", row, field + ".exact_source", code_text, code_text.splitlines())
         for asset_id in row.get("assets", []):
             self.figure(asset_id, "entries", row)
         for index, rel in enumerate(row.get("relationships", [])):
@@ -368,10 +380,13 @@ def render_notebook(bundle, selected, edition, asset_paths, report):
     from .contracts import order_entries
     w = Writer(bundle, selected, edition, asset_paths, report)
     w.output_root = asset_paths.get("__output_root__", ".")
-    w.add(PREAMBLE.replace("EDITIONLABEL", escape(edition["edition_id"])))
+    w.add(w.preamble(edition))
     w.add(r"\section*{" + escape(bundle["team"]["name"]) + "}\n")
-    w.add(escape(bundle["team"]["team_id"] + " | VURC 2026–27 | " + edition["edition_id"]) + "\\par\n")
-    w.add("Fictional records for a software rendering experiment.\\par\n")
+    w.add(w.metadata_text(bundle["team"]["team_id"] + " | VURC 2026–27 | " + edition["edition_id"]) + "\\par\n")
+    if bundle.get("capture_mode") == "local_workflow_test":
+        w.add("TEST ONLY local workflow prototype. Source wording was supplied through the capture interface.\\par\n")
+    else:
+        w.add("Fictional records for a software rendering experiment.\\par\n")
     w.add("\\tableofcontents\\clearpage\n")
     if edition["profile"] == "embedded":
         for summary_type in ("season", "code"):
@@ -454,14 +469,18 @@ def render_notebook(bundle, selected, edition, asset_paths, report):
     w.add(escape("Created: " + edition["created_at"]) + "\\par\n")
     w.add("The companion manifest pins source revisions, original bytes, fonts and renderer.\\par\n")
     for omission in edition.get("omissions", []):
-        w.add(escape("Omitted " + omission["id"] + ": " + omission["reason"]) + "\\par\n")
+        if bundle.get("capture_mode") == "local_workflow_test":
+            w.add("Earlier source revision: " + w.metadata_text(omission["revision"]) + "\\par\n")
+            w.add(w.metadata_text(omission["reason"]) + "\\par\n")
+        else:
+            w.add(escape("Omitted " + omission["id"] + ": " + omission["reason"]) + "\\par\n")
     w.add("\\end{document}\n")
     return "".join(w.parts), w.source_map
 
 
 def render_summary(bundle, selected, edition, row):
     w = Writer(bundle, selected, edition, {}, {})
-    w.add(PREAMBLE.replace("EDITIONLABEL", escape(edition["edition_id"])))
+    w.add(w.preamble(edition))
     w.add(r"\section*{" + escape(row["summary_type"].title() + " summary") + "}\n")
     w.start("summaries", row, heading=False)
     w.field("summaries", row, "body")
@@ -474,7 +493,7 @@ def render_summary(bundle, selected, edition, row):
 
 def render_credits(bundle, selected, edition):
     w = Writer(bundle, selected, edition, {}, {})
-    w.add(PREAMBLE.replace("EDITIONLABEL", escape(edition["edition_id"])))
+    w.add(w.preamble(edition))
     w.add("\\section*{Current-use credit summary}\n")
     for row in selected["credits"]:
         if row.get("current_use"):

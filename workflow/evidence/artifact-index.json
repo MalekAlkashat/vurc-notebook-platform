@@ -1,0 +1,26 @@
+{
+  "preview": {
+    "pdf": "preview/notebook.pdf",
+    "manifest": "preview/manifest.json",
+    "bundle": "preview/source-bundle.json",
+    "sha256": "d1adcad48288791284e44972f15bcfdc3d9ad0c90bb851e21d2eeaf32f4c4186"
+  },
+  "edition-a": {
+    "pdf": "edition-a/notebook.pdf",
+    "manifest": "edition-a/manifest.json",
+    "bundle": "edition-a/source-bundle.json",
+    "sha256": "849bb68e4dd5f15b5e266441931ac41b3e065300dd48eba959fd98cb40da3377"
+  },
+  "edition-b": {
+    "pdf": "edition-b/notebook.pdf",
+    "manifest": "edition-b/manifest.json",
+    "bundle": "edition-b/source-bundle.json",
+    "sha256": "d3cf7099a244772eaa969662d087e55a7f8f62662ba7c53e35b6c9d6574bf8fe"
+  },
+  "code-preview": {
+    "pdf": "code-preview/notebook.pdf",
+    "manifest": "code-preview/manifest.json",
+    "bundle": "code-preview/source-bundle.json",
+    "sha256": "8ec9db4c9a601ee52d8d183a83e949060e255b26871659c24838f3b8a7999647"
+  }
+}

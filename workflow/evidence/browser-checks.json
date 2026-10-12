@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-12",
+  "timezone": "Asia/Kuwait",
+  "test_only": true,
+  "browsers": [
+    "Chrome",
+    "Codex in-app browser"
+  ],
+  "method": "Recorded UI actions using CUA plus real artifact downloads; source/byte assertions in independent HTTP acceptance.",
+  "checks": [
+    {
+      "id": "identity",
+      "result": "PASS",
+      "evidence": "Added TEST browser writer and selected it; persistent self-declared identity notice visible."
+    },
+    {
+      "id": "issue",
+      "result": "PASS",
+      "evidence": "Created TEST bench investigation with supplied purpose; selected issue; opened and cancelled additional issue form."
+    },
+    {
+      "id": "entry",
+      "result": "PASS",
+      "evidence": "Saved exact TEST ONLY source with unknown date and an explicit date description; test fields shown; source questions reported."
+    },
+    {
+      "id": "attachment",
+      "result": "PASS",
+      "evidence": "Chrome native file selection, upload and attachment of TEST-workflow-photo.jpg succeeded; original SHA-256 retained. Detach removed the current selection while the original remained in revision history."
+    },
+    {
+      "id": "preview",
+      "result": "PASS",
+      "evidence": "Requested and completed current preview, with PDF/LaTeX/manifest/source snapshot links; no edition record was created by preview."
+    },
+    {
+      "id": "fixed-edition",
+      "result": "PASS",
+      "evidence": "Created edition A, then corrected source and created edition B. Initial B layout failure retained sources. B retry completed after renderer fix."
+    },
+    {
+      "id": "correction-validation",
+      "result": "PASS",
+      "evidence": "Empty correction reason prevented saving and focused the required field; supplied body remained visible. Saved reasoned r2 retains original receipt and links r1."
+    },
+    {
+      "id": "history",
+      "result": "PASS",
+      "evidence": "Expanded history and read both original and corrected source, original image link/hash and reason; collapse also exercised."
+    },
+    {
+      "id": "entry-types",
+      "result": "PASS",
+      "evidence": "Switched Update, Test, Decision, Meeting and Competition; appropriate test/decision evidence fields shown/hidden. Date field accepted 2026-10-12 and unknown-date state was tested."
+    },
+    {
+      "id": "upload-error",
+      "result": "PASS",
+      "evidence": "Upload without a selected file showed a useful error and retained writing and decision fields."
+    },
+    {
+      "id": "filter",
+      "result": "PASS",
+      "evidence": "Nonmatching filter showed no matches; clearing it restored the saved entry."
+    },
+    {
+      "id": "dialogs-and-cancel",
+      "result": "PASS",
+      "evidence": "Student and edition modal cancel buttons closed their dialogs. Empty student submission focused required name. Escape closed the modal and returned focus to Add student. Entry cancel displayed an unsaved-discard confirmation. Issue cancel returned to the saved source."
+    },
+    {
+      "id": "keyboard",
+      "result": "PASS",
+      "evidence": "Tab moved focus to preview with a visible outline; Enter submitted the student form and activated skip-to-workspace; Escape dismissed modal."
+    },
+    {
+      "id": "jobs",
+      "result": "PASS",
+      "evidence": "Queued/running/completed/failed states observed. Dismiss closed job panel. View progress opened the running job panel for TEST progress control check."
+    },
+    {
+      "id": "refresh",
+      "result": "PASS",
+      "evidence": "Refresh loaded saved records without changing revision identity."
+    },
+    {
+      "id": "downloads",
+      "result": "PASS",
+      "evidence": "Browser download API retrieved Open PDF, LaTeX, Manifest and Source snapshot from the completed B links."
+    },
+    {
+      "id": "responsive",
+      "result": "PASS",
+      "evidence": "Requested 375x812 and 1280x900 viewports. DOM clientWidth equalled scrollWidth and visible controls were at least 44px high on mobile; checkbox label provides the target. Viewport override reset afterward."
+    },
+    {
+      "id": "console",
+      "result": "PASS",
+      "evidence": "No captured warnings or errors in the final in-app-browser verification."
+    },
+    {
+      "id": "empty-state",
+      "result": "PASS",
+      "evidence": "Fresh default workbench at port 8765 shows 0 issues/entries, explanatory empty text and disabled preview/edition/write-entry actions."
+    }
+  ],
+  "screenshots": [
+    "workbench-desktop.png",
+    "workbench-mobile.png"
+  ],
+  "limitations": [
+    "Browser automation file-picker/download operations were slow; actual successful selections/downloads were verified.",
+    "No full screen-reader or cross-browser certification.",
+    "Fresh default user practice storage was left empty."
+  ]
+}

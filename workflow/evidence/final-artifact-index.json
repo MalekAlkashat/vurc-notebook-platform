@@ -1,0 +1,38 @@
+{
+  "http": {
+    "preview": {
+      "directory": "final-http/preview",
+      "sha256": "9b6994811563f7e2d786b791029bb961c65c24b7f83b99300418761778deab20"
+    },
+    "edition-a": {
+      "directory": "final-http/edition-a",
+      "sha256": "8649df3918020a91f9e906678a794f3021e3a8910260479974d57d5bdb493515"
+    },
+    "edition-b": {
+      "directory": "final-http/edition-b",
+      "sha256": "6f4fa5bc87a8f096c5f61195721086b58514339c9461a8f04f6d7cd9654790ef"
+    },
+    "code-preview": {
+      "directory": "final-http/code-preview",
+      "sha256": "0edc2d4e7156409148deb655daa5658b11ccc6da192a294b95aa34632bc69521"
+    }
+  },
+  "browser": [
+    {
+      "label": "TEST browser edition A",
+      "job_id": "TEST-W-job-b0731d64ee444bbfa41d227403270cdc",
+      "directory": "browser-edition-a",
+      "pdf_sha256": "ad73832d459f79852eb990a6689f82745360cf58aed54bea5bad75f9e0cf9d46",
+      "page_count": 5,
+      "matches_original_completion_hash": true
+    },
+    {
+      "label": "TEST browser edition B retry",
+      "job_id": "TEST-W-job-023f532d4af54fe6836ff554e140df6a",
+      "directory": "browser-edition-b",
+      "pdf_sha256": "52a9d07b4108b154ec7fa5745669acf880e4825c52d3c8744425dea810f3f276",
+      "page_count": 5,
+      "matches_original_completion_hash": true
+    }
+  ]
+}

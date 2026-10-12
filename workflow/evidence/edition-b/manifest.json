@@ -1,0 +1,126 @@
+{
+  "artifacts": {
+    "notebook.pdf": "d3cf7099a244772eaa969662d087e55a7f8f62662ba7c53e35b6c9d6574bf8fe",
+    "notebook.tex": "ac31499415479a1c5e1df0852d0fff4931ca536e09ed9c4b5cea671e1ee6b682",
+    "source-bundle.json": "7f1f257b599d4609a2e9c4b22933886fb572d5c5c4d7331106b4615ce42f3f06",
+    "source-map.json": "cc87d26aaf8f39231d994777486ec5e35cb782bfc902ff27066cddc1e8025f75",
+    "summary-credit.pdf": "a95d61ffc7cba7c34cc865d75c8e3ce64b67f441dd76779c9a8a99858ca5e4f2",
+    "summary-credit.tex": "5676556798344587f99231051a47e4c253f4f425574c4122309cabde7d7c94dd",
+    "validation.json": "959cfc9e4d507a369933cd87f1928c33fac19d0b18a2b93524c1e94d7ecc523f",
+    "verification.json": "f934febdf293da41c6a70962c36ed67262abbd6a6424beade9e85075de6cd3c0"
+  },
+  "edition": {
+    "assets": [
+      "TEST-W-asset-ec20b21f9d924bd4921bb25efba6dd01"
+    ],
+    "created_at": "2026-10-12T13:23:27.970117+00:00",
+    "edition_id": "TEST-W-edition-e91792262782453199e5312a897360c1",
+    "events": [],
+    "label": "TEST ONLY Edition B",
+    "omissions": [
+      {
+        "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+        "reason": "Earlier source revision retained as original capture and reachable correction history.",
+        "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1"
+      }
+    ],
+    "profile": "embedded",
+    "requested_by": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61",
+    "selected": {
+      "credits": [],
+      "entries": [
+        {
+          "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+          "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r2"
+        }
+      ],
+      "issues": [
+        {
+          "id": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace",
+          "revision": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace-r1"
+        }
+      ],
+      "members": [
+        {
+          "id": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61",
+          "revision": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61-r1"
+        }
+      ],
+      "parts": [],
+      "summaries": []
+    },
+    "test_only": true,
+    "workflow_kind": "edition"
+  },
+  "fonts": {
+    "DejaVuSansMono-Bold.ttf": "bce60f1b4421acd9ea51ba6623d7024ecbe6817a953e3654df62a5e6bdf8f769",
+    "DejaVuSansMono.ttf": "b4a6c3e4faab8773f4ff761d56451646409f29abedd68f05d38c2df667d3c582",
+    "DejaVuSerif-Bold.ttf": "c47b5527bcdc8dcf9ea8c77054454c5a884beaca2f44851a2a823ee639cbf07f",
+    "DejaVuSerif-Italic.ttf": "2e39b1d50f90b933b00c7bb54a96afd3f86419b3d717c7cf202e36f2d4973e47",
+    "DejaVuSerif.ttf": "42d1edeb7952f31b1f96d767ed7030b08a39e0c372b0071641518864e2bffb51",
+    "LICENSE.txt": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93"
+  },
+  "frozen": true,
+  "input_bundle_sha256": "259f60e1ecf7e45bc4f982e234fe997df743634176cdfd1e491d772f69615a4a",
+  "media": {
+    "assets/TEST-W-asset-ec20b21f9d924bd4921bb25efba6dd01.png": "834fcf10ac0c5b1dd3b7200456b6f97539bb0afcfbf3d595829bcc45d2aa930c",
+    "media/1103e01f549c.png": "834fcf10ac0c5b1dd3b7200456b6f97539bb0afcfbf3d595829bcc45d2aa930c"
+  },
+  "renderer": {
+    "binary_sha256": "b52b5a730e2b0b33087304f7720f649603953f270a6b1c88bb031e1ae01f7f9c",
+    "name": "Tectonic 0.17.0",
+    "offline": true,
+    "profile": {
+      "body_pt": 11,
+      "margin_mm": 22,
+      "paper": "A4"
+    },
+    "source_date_epoch": "1791792000",
+    "source_files": {
+      "render-source/notebook_poc/__init__.py": "47900920814be5f6a34f57a7160ae3fe2369f707ccdce523eb052d588296d5d9",
+      "render-source/notebook_poc/__main__.py": "8e9a88ddaa249577f701e733b47ce40382d3da25723b30c8bb9bf74143f5f323",
+      "render-source/notebook_poc/build.py": "bdb5f0c1bec80cc06187518e0247ae605f0c7e6df3eb32d2d57009ed6af42802",
+      "render-source/notebook_poc/contracts.py": "4e7532eb2724277a470a7e5c82a53461391e277d18ac101161fd3eda62506382",
+      "render-source/notebook_poc/latex.py": "ed3dc81ad151e82cf5a33cfeb6e746feca28be0c26f25839a77b90f950743066",
+      "render-source/notebook_poc/verify.py": "912a28fcabbfe8b102f2d20d8f0d072e54448ee1ba1fec1ea868c670077b8bd0",
+      "render-source/schemas/bundle.schema.json": "5c93a735aeec86b5affb699ac966c3e66c2dea9fddec2112b795db6addef39a2"
+    }
+  },
+  "schema_version": "0.1.0",
+  "sources": {
+    "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e/TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1": {
+      "path": "sources/entries/TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1.json",
+      "sha256": "efeb1197fee176b6f8f97a1ace129fb35b9ed293f94a5056722c031594b88e6e"
+    },
+    "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e/TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r2": {
+      "path": "sources/entries/TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r2.json",
+      "sha256": "d2aa5fd583940434cfd59265117296073f26ef8bc05360be289e240da6a1c01f"
+    },
+    "TEST-W-issue-954575f0d3724a92861a6e1972f35ace/TEST-W-issue-954575f0d3724a92861a6e1972f35ace-r1": {
+      "path": "sources/issues/TEST-W-issue-954575f0d3724a92861a6e1972f35ace-r1.json",
+      "sha256": "dbc7f07f031880a52d8ec2878e8d6fae6d1d1219d369ce083919b63ed6907de8"
+    },
+    "TEST-W-member-064c505f802040ebb15a1ebfa514fd61/TEST-W-member-064c505f802040ebb15a1ebfa514fd61-r1": {
+      "path": "sources/members/TEST-W-member-064c505f802040ebb15a1ebfa514fd61-r1.json",
+      "sha256": "99087d9aaf4e6a3d5345d333a29738b2ee42dcfad700fee213659b96f2781434"
+    }
+  },
+  "summaries": [],
+  "test_only": true,
+  "workflow": {
+    "capture_mode": "local_workflow_test",
+    "capture_request_files": {
+      "capture-requests/TEST-W-request-69be1a245c944798ae54452866f32752.json": "17c8d7290576e33b3205308f30cdea03fbc5e9ed9b86b021957908e542e39df4",
+      "capture-requests/TEST-W-request-76e67348c3b0411caad4686de765718b.json": "d2a5634f62daf6401449a4b797efa4b05db37b572a14ead61e33bedaee1c7fec",
+      "capture-requests/TEST-W-request-908a85e5ce2c4730b9fdac973ad6dc5b.json": "942f9bbd98792acd18cee207a95e76468c5851d876b18bdd80dc3b66e79f1527",
+      "capture-requests/TEST-W-request-930e76486ba9463899691b6f9a044b9a.json": "dc6d7497ec1051cdc19df2fc6c5c874dcf340d4abcf619c93165ab8abaa28764",
+      "capture-requests/TEST-W-request-b3f78a6667c74233b08eb00ccd81b315.json": "247d94ec20fb299edb2a1b43dd3e51235f656cf6e9b57b7a61a56413eab9ed00",
+      "capture-requests/TEST-W-request-f893a4ddf84e4fd0a9660e34dabb441c.json": "a21b0859cc4f5c9f6e15e368baeff1adde479114ea1be693bba4c9b5cf5537d1"
+    },
+    "completed_at": "2026-10-12T13:23:29.499425+00:00",
+    "identity": "Self-declared student identity, not authenticated",
+    "job_id": "TEST-W-job-1cec1c23c6004e9c9d078b1a8cdee203",
+    "kind": "edition",
+    "label": "TEST ONLY Edition B"
+  }
+}

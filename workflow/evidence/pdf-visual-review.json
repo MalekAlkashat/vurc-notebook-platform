@@ -1,0 +1,377 @@
+{
+  "reviewed_at_utc": "2026-10-12T14:26:20.019295+00:00",
+  "review_status": "pass_with_nonblocking_presentation_notes",
+  "test_only": true,
+  "scope": "Visual layout of four HTTP workflow test PDFs; this does not assess engineering completeness, judging eligibility, security isolation or student authorship compliance.",
+  "method": {
+    "render_tool": "Poppler pdftoppm",
+    "render_options": "-scale-to 1600 -png",
+    "inspection": "Every rendered page was opened using view_image at readable resolution; text extraction and link checks supplemented visual inspection.",
+    "total_pdfs": 4,
+    "total_pages_visually_inspected": 21
+  },
+  "blocking_findings": [],
+  "presentation_notes": [
+    {
+      "severity": "nonblocking",
+      "artifacts": [
+        "preview",
+        "edition-a"
+      ],
+      "pages": [
+        4
+      ],
+      "finding": "An empty archive section consumes a mostly blank page before any revision history exists.",
+      "recommendation": "For a later presentation pass, omit empty optional archive sections or supply a concise empty-state sentence while preserving edition policy."
+    },
+    {
+      "severity": "nonblocking",
+      "artifacts": [
+        "preview",
+        "edition-a",
+        "edition-b",
+        "code-preview"
+      ],
+      "finding": "Long UUID and fractional-second receipt metadata wrap in the middle of tokens. All characters remain within margins and legible.",
+      "recommendation": "For a later presentation pass, place ID/version and receipt labels on separate lines; preserve the exact values in the manifest and source records."
+    },
+    {
+      "severity": "nonblocking",
+      "artifacts": [
+        "code-preview"
+      ],
+      "pages": [
+        6
+      ],
+      "finding": "Two omission rows name the same entry ID without listing their differing revisions; both prior revisions are identifiable in the history pages.",
+      "recommendation": "Show revision IDs alongside entry IDs in omission explanations for easier scanning."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "preview",
+      "pdf_path": "outputs/workflow/evidence/preview/notebook.pdf",
+      "sha256": "d1adcad48288791284e44972f15bcfdc3d9ad0c90bb851e21d2eeaf32f4c4186",
+      "page_count": 5,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "visual_status": "pass",
+      "internal_link_count": 7,
+      "invalid_internal_links": [],
+      "page_reviews": [
+        {
+          "page": 1,
+          "render_path": "work/workflow-pdf-qa/preview/page-1.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Cover and contents are legible. Long preview ID wraps within margins; footer ID fits."
+        },
+        {
+          "page": 2,
+          "render_path": "work/workflow-pdf-qa/preview/page-2.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Issue title, UUID metadata and page link remain legible without clipping."
+        },
+        {
+          "page": 3,
+          "render_path": "work/workflow-pdf-qa/preview/page-3.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Undated heading, unknown work timing, review questions, literal source punctuation, uploaded image and complete caption are legible and remain within page bounds."
+        },
+        {
+          "page": 4,
+          "render_path": "work/workflow-pdf-qa/preview/page-4.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Archive section heading is legible; there is no history content in this initial preview, producing a mostly blank page."
+        },
+        {
+          "page": 5,
+          "render_path": "work/workflow-pdf-qa/preview/page-5.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Edition creation metadata and manifest explanation fit; numbering and footer are legible."
+        }
+      ]
+    },
+    {
+      "name": "edition-a",
+      "pdf_path": "outputs/workflow/evidence/edition-a/notebook.pdf",
+      "sha256": "849bb68e4dd5f15b5e266441931ac41b3e065300dd48eba959fd98cb40da3377",
+      "page_count": 5,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "visual_status": "pass",
+      "internal_link_count": 7,
+      "invalid_internal_links": [],
+      "page_reviews": [
+        {
+          "page": 1,
+          "render_path": "work/workflow-pdf-qa/edition-a/page-1.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Cover and contents are legible. Long edition ID wraps within margins; footer ID fits."
+        },
+        {
+          "page": 2,
+          "render_path": "work/workflow-pdf-qa/edition-a/page-2.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Issue title, UUID metadata and page link remain legible without clipping."
+        },
+        {
+          "page": 3,
+          "render_path": "work/workflow-pdf-qa/edition-a/page-3.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Original undated entry, unknown work timing, literal source punctuation, uploaded image and complete caption are legible; no heading or caption is orphaned."
+        },
+        {
+          "page": 4,
+          "render_path": "work/workflow-pdf-qa/edition-a/page-4.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Archive section heading is legible; the first frozen edition has no earlier source revision, producing a mostly blank page."
+        },
+        {
+          "page": 5,
+          "render_path": "work/workflow-pdf-qa/edition-a/page-5.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Edition creation metadata and manifest explanation fit; numbering and footer are legible."
+        }
+      ]
+    },
+    {
+      "name": "edition-b",
+      "pdf_path": "outputs/workflow/evidence/edition-b/notebook.pdf",
+      "sha256": "d3cf7099a244772eaa969662d087e55a7f8f62662ba7c53e35b6c9d6574bf8fe",
+      "page_count": 5,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "visual_status": "pass",
+      "internal_link_count": 9,
+      "invalid_internal_links": [],
+      "page_reviews": [
+        {
+          "page": 1,
+          "render_path": "work/workflow-pdf-qa/edition-b/page-1.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Cover and contents include the historical source section; title and long edition ID fit."
+        },
+        {
+          "page": 2,
+          "render_path": "work/workflow-pdf-qa/edition-b/page-2.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Issue metadata and current-entry reference fit and remain legible."
+        },
+        {
+          "page": 3,
+          "render_path": "work/workflow-pdf-qa/edition-b/page-3.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Revised entry, preserved original receipt time, revision receipt time, corrected count, correction relationship and complete correction reason are legible and stay together."
+        },
+        {
+          "page": 4,
+          "render_path": "work/workflow-pdf-qa/edition-b/page-4.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Earlier source revision, unknown original work date, preserved original wording, uploaded image and original caption are legible. Caption remains with its image."
+        },
+        {
+          "page": 5,
+          "render_path": "work/workflow-pdf-qa/edition-b/page-5.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Integrity metadata and omission explanation remain legible. Omission paragraph is widely justified but does not clip or overlap."
+        }
+      ]
+    },
+    {
+      "name": "code-preview",
+      "pdf_path": "outputs/workflow/evidence/code-preview/notebook.pdf",
+      "sha256": "8ec9db4c9a601ee52d8d183a83e949060e255b26871659c24838f3b8a7999647",
+      "page_count": 6,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "visual_status": "pass",
+      "internal_link_count": 13,
+      "invalid_internal_links": [],
+      "page_reviews": [
+        {
+          "page": 1,
+          "render_path": "work/workflow-pdf-qa/code-preview/page-1.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Cover and contents list current code and both prior entry revisions; long preview ID fits."
+        },
+        {
+          "page": 2,
+          "render_path": "work/workflow-pdf-qa/code-preview/page-2.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Issue UUID metadata and both current-entry page links are legible without clipping."
+        },
+        {
+          "page": 3,
+          "render_path": "work/workflow-pdf-qa/code-preview/page-3.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Latest entry revision, complete correction reason, code-entry heading, work timing, asset metadata, SHA256, caption and all three source-code lines are legible. Literal TeX and HTML source print as text; code has no clipping or orphaned heading."
+        },
+        {
+          "page": 4,
+          "render_path": "work/workflow-pdf-qa/code-preview/page-4.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Original revision, literal source punctuation, uploaded image and original caption are legible; caption stays with image."
+        },
+        {
+          "page": 5,
+          "render_path": "work/workflow-pdf-qa/code-preview/page-5.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Intermediate revision, correction relationship and full correction reason are legible without clipping or orphaning."
+        },
+        {
+          "page": 6,
+          "render_path": "work/workflow-pdf-qa/code-preview/page-6.png",
+          "render_dimensions_px": [
+            1132,
+            1600
+          ],
+          "view_image_inspected": true,
+          "visual_status": "pass",
+          "header_presence_pixel_check": true,
+          "observation": "Integrity metadata and two omission explanations are legible. Both omission rows share the entry ID; revision distinction is available in the source history metadata rather than these rows."
+        }
+      ]
+    }
+  ]
+}

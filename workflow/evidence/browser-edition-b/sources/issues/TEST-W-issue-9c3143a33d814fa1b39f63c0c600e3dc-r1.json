@@ -1,0 +1,18 @@
+{
+  "authors": [
+    "TEST-W-member-a252b83809e245549b5e13d5db4afc0b"
+  ],
+  "capture_request": {
+    "path": "capture-requests/TEST-W-request-c9eeccab9f034c3496c1fc5fb406a0a2.json",
+    "sha256": "86d926df4dc88b3deaccdd727b1706fd64a474bcb0ce54d8efe78a812fd95ddd"
+  },
+  "issue_id": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc",
+  "purpose": "TEST ONLY: exercise capture, preview and correction while preserving original wording.",
+  "revision_received_at": "2026-10-12T13:22:40.030940+00:00",
+  "source_revision": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc-r1",
+  "state": "open",
+  "state_history": [],
+  "submitted_at": "2026-10-12T13:22:40.030940+00:00",
+  "test_only": true,
+  "title": "TEST bench investigation"
+}

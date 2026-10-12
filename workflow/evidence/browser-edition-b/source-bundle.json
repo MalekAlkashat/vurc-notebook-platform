@@ -1,0 +1,220 @@
+{
+  "assets": [
+    {
+      "asset_id": "TEST-W-asset-97b6fbe524104f59bd4c162ad0a13035",
+      "authors": [
+        "TEST-W-member-a252b83809e245549b5e13d5db4afc0b"
+      ],
+      "caption": "TEST ONLY original image fixture for the workflow test.",
+      "capture_request": {
+        "path": "capture-requests/TEST-W-request-2210fd88db53423ca57e0f679bb49ff3.json",
+        "sha256": "28a6ab17ecd1dfe2294599d7edb0c2fc3abe3d2ccc7be641e3757c01acb9477c"
+      },
+      "filename": "TEST-workflow-photo.jpg",
+      "mime_type": "image/jpeg",
+      "original_locator": "assets/TEST-W-asset-97b6fbe524104f59bd4c162ad0a13035.jpg",
+      "path": "assets/TEST-W-asset-97b6fbe524104f59bd4c162ad0a13035.jpg",
+      "sha256": "31dc14dc0e0cc625cb61d20e863ff9d0e2ccbd3b83fbcd7beb891d336b15a118",
+      "status": "verified",
+      "test_only": true,
+      "uploaded_at": "2026-10-12T14:20:15.968555+00:00"
+    }
+  ],
+  "capture_mode": "local_workflow_test",
+  "credits": [],
+  "editions": [
+    {
+      "assets": [
+        "TEST-W-asset-97b6fbe524104f59bd4c162ad0a13035"
+      ],
+      "created_at": "2026-10-12T14:45:08.270793+00:00",
+      "edition_id": "TEST-W-edition-1d556b9a243d4107b4a4fdb080460409",
+      "events": [],
+      "label": "TEST browser edition B retry",
+      "omissions": [
+        {
+          "id": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f",
+          "reason": "Earlier source revision retained as original capture and reachable correction history.",
+          "revision": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r1"
+        }
+      ],
+      "profile": "embedded",
+      "requested_by": "TEST-W-member-a252b83809e245549b5e13d5db4afc0b",
+      "selected": {
+        "credits": [],
+        "entries": [
+          {
+            "id": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f",
+            "revision": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r2"
+          }
+        ],
+        "issues": [
+          {
+            "id": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc",
+            "revision": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc-r1"
+          }
+        ],
+        "members": [
+          {
+            "id": "TEST-W-member-a252b83809e245549b5e13d5db4afc0b",
+            "revision": "TEST-W-member-a252b83809e245549b5e13d5db4afc0b-r1"
+          }
+        ],
+        "parts": [],
+        "summaries": []
+      },
+      "test_only": true,
+      "workflow_kind": "edition"
+    }
+  ],
+  "entries": [
+    {
+      "assets": [],
+      "authors": [
+        "TEST-W-member-a252b83809e245549b5e13d5db4afc0b"
+      ],
+      "body": "  TEST ONLY: correction, 2 simulated passes; one earlier count was a duplicate.\n\nRetain this wording: 50% load & check_1.  \n",
+      "capture_request": {
+        "path": "capture-requests/TEST-W-request-b6eafaf3585e4b07aa6e469ce192b4d9.json",
+        "sha256": "2aa39f0a978a6e0888186123d2528cd343c71f452aa90587d6bc21ca8eb1076e"
+      },
+      "code_references": [],
+      "correction_reason": "TEST ONLY: corrected the simulated count after reviewing the capture.",
+      "credits": [],
+      "decision_basis": "",
+      "decision_choice": "",
+      "entry_id": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f",
+      "entry_type": "test",
+      "late_status": "unknown",
+      "original_payload": {
+        "path": "sources/entries/TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r2.json",
+        "sha256": "53e0c9f1423e15820c6df4e75e33b2167899014ca490ef9c13df96dd5964f3a3"
+      },
+      "primary_issue": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc",
+      "related_issues": [],
+      "relationships": [
+        {
+          "basis": "TEST ONLY: corrected the simulated count after reviewing the capture.",
+          "reason": "TEST ONLY: corrected the simulated count after reviewing the capture.",
+          "target_id": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f",
+          "target_kind": "entry",
+          "target_revision": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r1",
+          "type": "corrects"
+        }
+      ],
+      "revision_received_at": "2026-10-12T14:29:11.451986+00:00",
+      "source_revision": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r2",
+      "submitted_at": "2026-10-12T14:20:29.146244+00:00",
+      "test_configuration": "",
+      "test_method": "",
+      "test_only": true,
+      "test_question": "",
+      "test_results": "",
+      "title": "TEST initial observation",
+      "work_time": {
+        "end": null,
+        "precision": "unknown",
+        "reported_label": "TEST ONLY: exact day was not recorded",
+        "start": null,
+        "timezone": null
+      }
+    },
+    {
+      "assets": [
+        "TEST-W-asset-97b6fbe524104f59bd4c162ad0a13035"
+      ],
+      "authors": [
+        "TEST-W-member-a252b83809e245549b5e13d5db4afc0b"
+      ],
+      "body": "  TEST ONLY: initial observation with 3 simulated passes.\n\nRetain this wording: 50% load & check_1.  \n",
+      "capture_request": {
+        "path": "capture-requests/TEST-W-request-e4f5698a784047768da74e5865c23636.json",
+        "sha256": "791b72145185d1e4d4ace2651323b0b4c430b56098083f690bd7d777f1f11b7b"
+      },
+      "code_references": [],
+      "credits": [],
+      "decision_basis": "",
+      "decision_choice": "",
+      "entry_id": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f",
+      "entry_type": "test",
+      "late_status": "unknown",
+      "original_payload": {
+        "path": "sources/entries/TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r1.json",
+        "sha256": "efb140722327aed8e953a2b1ddf8c4bbc427ec77981c9edcec2fcf318314b046"
+      },
+      "primary_issue": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc",
+      "related_issues": [],
+      "relationships": [],
+      "revision_received_at": "2026-10-12T14:20:29.146244+00:00",
+      "source_revision": "TEST-W-entry-8b04233883ef47bea2f483283a032b5f-r1",
+      "submitted_at": "2026-10-12T14:20:29.146244+00:00",
+      "test_configuration": "",
+      "test_method": "",
+      "test_only": true,
+      "test_question": "",
+      "test_results": "",
+      "title": "TEST initial observation",
+      "work_time": {
+        "end": null,
+        "precision": "unknown",
+        "reported_label": "TEST ONLY: exact day was not recorded",
+        "start": null,
+        "timezone": null
+      }
+    }
+  ],
+  "events": [],
+  "issues": [
+    {
+      "authors": [
+        "TEST-W-member-a252b83809e245549b5e13d5db4afc0b"
+      ],
+      "capture_request": {
+        "path": "capture-requests/TEST-W-request-c9eeccab9f034c3496c1fc5fb406a0a2.json",
+        "sha256": "86d926df4dc88b3deaccdd727b1706fd64a474bcb0ce54d8efe78a812fd95ddd"
+      },
+      "issue_id": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc",
+      "original_payload": {
+        "path": "sources/issues/TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc-r1.json",
+        "sha256": "932c3fe933932bede9a8b5ba2693ee24d7ee1feae14f7744b2a3196cc1c62fa4"
+      },
+      "purpose": "TEST ONLY: exercise capture, preview and correction while preserving original wording.",
+      "revision_received_at": "2026-10-12T13:22:40.030940+00:00",
+      "source_revision": "TEST-W-issue-9c3143a33d814fa1b39f63c0c600e3dc-r1",
+      "state": "open",
+      "state_history": [],
+      "submitted_at": "2026-10-12T13:22:40.030940+00:00",
+      "test_only": true,
+      "title": "TEST bench investigation"
+    }
+  ],
+  "members": [
+    {
+      "capture_request": {
+        "path": "capture-requests/TEST-W-request-23dc97c1a8fe45fe9a8f85aa6028dc04.json",
+        "sha256": "8f582503958ecbe3901d2df6a8c366e54a67113909bfdd0b231050c5f3ece7c9"
+      },
+      "display_name": "TEST browser writer",
+      "identity_basis": "Self-declared student name in local TEST ONLY prototype; not authenticated.",
+      "member_id": "TEST-W-member-a252b83809e245549b5e13d5db4afc0b",
+      "original_payload": {
+        "path": "sources/members/TEST-W-member-a252b83809e245549b5e13d5db4afc0b-r1.json",
+        "sha256": "1fa3a9c884f65b92b8e9f5e14826f5a17ef1f8a84989bc99d7da27a00f840ba0"
+      },
+      "revision_received_at": "2026-10-12T13:21:32.803312+00:00",
+      "source_revision": "TEST-W-member-a252b83809e245549b5e13d5db4afc0b-r1",
+      "student": true,
+      "submitted_at": "2026-10-12T13:21:32.803312+00:00",
+      "test_only": true
+    }
+  ],
+  "notice": "TEST ONLY local workflow prototype; do not submit these artifacts for judging.",
+  "parts": [],
+  "schema_version": "0.1.0",
+  "summaries": [],
+  "team": {
+    "name": "TEST ONLY Local notebook workbench",
+    "team_id": "TEST-W-TEAM"
+  },
+  "test_only": true
+}

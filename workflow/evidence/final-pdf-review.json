@@ -1,0 +1,106 @@
+{
+  "date": "2026-10-12",
+  "timezone": "Asia/Kuwait",
+  "method": "Poppler rasterization of every page, visual inspection of all six contact sheets, pypdf internal-destination checks.",
+  "page_total": 31,
+  "artifacts": [
+    {
+      "name": "browser-edition-a",
+      "pdf": "browser-edition-a/notebook.pdf",
+      "sha256": "ad73832d459f79852eb990a6689f82745360cf58aed54bea5bad75f9e0cf9d46",
+      "pages": 5,
+      "named_links_checked": 7,
+      "visual_review": "PASS",
+      "observations": [
+        "Cover and contents readable; page destinations correspond to section positions.",
+        "Issue directory and chronological writing fit the page.",
+        "Original attachments/code and correction history fit without observed clipping or overlap.",
+        "Edition integrity metadata wraps within margins."
+      ],
+      "nonblocking_notes": [
+        "First-edition/preview history page is sparse."
+      ]
+    },
+    {
+      "name": "browser-edition-b",
+      "pdf": "browser-edition-b/notebook.pdf",
+      "sha256": "52a9d07b4108b154ec7fa5745669acf880e4825c52d3c8744425dea810f3f276",
+      "pages": 5,
+      "named_links_checked": 9,
+      "visual_review": "PASS",
+      "observations": [
+        "Cover and contents readable; page destinations correspond to section positions.",
+        "Issue directory and chronological writing fit the page.",
+        "Original attachments/code and correction history fit without observed clipping or overlap.",
+        "Edition integrity metadata wraps within margins."
+      ],
+      "nonblocking_notes": []
+    },
+    {
+      "name": "preview",
+      "pdf": "final-http/preview/notebook.pdf",
+      "sha256": "9b6994811563f7e2d786b791029bb961c65c24b7f83b99300418761778deab20",
+      "pages": 5,
+      "named_links_checked": 7,
+      "visual_review": "PASS",
+      "observations": [
+        "Cover and contents readable; page destinations correspond to section positions.",
+        "Issue directory and chronological writing fit the page.",
+        "Original attachments/code and correction history fit without observed clipping or overlap.",
+        "Edition integrity metadata wraps within margins."
+      ],
+      "nonblocking_notes": [
+        "First-edition/preview history page is sparse."
+      ]
+    },
+    {
+      "name": "edition-a",
+      "pdf": "final-http/edition-a/notebook.pdf",
+      "sha256": "8649df3918020a91f9e906678a794f3021e3a8910260479974d57d5bdb493515",
+      "pages": 5,
+      "named_links_checked": 7,
+      "visual_review": "PASS",
+      "observations": [
+        "Cover and contents readable; page destinations correspond to section positions.",
+        "Issue directory and chronological writing fit the page.",
+        "Original attachments/code and correction history fit without observed clipping or overlap.",
+        "Edition integrity metadata wraps within margins."
+      ],
+      "nonblocking_notes": [
+        "First-edition/preview history page is sparse."
+      ]
+    },
+    {
+      "name": "edition-b",
+      "pdf": "final-http/edition-b/notebook.pdf",
+      "sha256": "6f4fa5bc87a8f096c5f61195721086b58514339c9461a8f04f6d7cd9654790ef",
+      "pages": 5,
+      "named_links_checked": 9,
+      "visual_review": "PASS",
+      "observations": [
+        "Cover and contents readable; page destinations correspond to section positions.",
+        "Issue directory and chronological writing fit the page.",
+        "Original attachments/code and correction history fit without observed clipping or overlap.",
+        "Edition integrity metadata wraps within margins."
+      ],
+      "nonblocking_notes": []
+    },
+    {
+      "name": "code-preview",
+      "pdf": "final-http/code-preview/notebook.pdf",
+      "sha256": "0edc2d4e7156409148deb655daa5658b11ccc6da192a294b95aa34632bc69521",
+      "pages": 6,
+      "named_links_checked": 13,
+      "visual_review": "PASS",
+      "observations": [
+        "Cover and contents readable; page destinations correspond to section positions.",
+        "Issue directory and chronological writing fit the page.",
+        "Original attachments/code and correction history fit without observed clipping or overlap.",
+        "Edition integrity metadata wraps within margins."
+      ],
+      "nonblocking_notes": []
+    }
+  ],
+  "result": "PASS",
+  "scope": "These exact PDFs; earlier frozen evidence has its own review record."
+}

@@ -1,0 +1,279 @@
+{
+  "destinations": {
+    "record-5ab1b7b8d53ce9408d3e": 4,
+    "record-5ab1b7b8d53ce9408d3e-end": 5,
+    "record-8084151017c49b94f914": 2,
+    "record-8084151017c49b94f914-end": 2,
+    "record-8b9d57b0e6f253dd18a6": 3,
+    "record-8b9d57b0e6f253dd18a6-end": 3,
+    "record-a3b951e8b8614c7b84ba": 5,
+    "record-a3b951e8b8614c7b84ba-end": 5,
+    "record-a705391438f480ba08fb": 3,
+    "record-a705391438f480ba08fb-end": 3
+  },
+  "fields": [
+    {
+      "anchor": "record-8084151017c49b94f914",
+      "field": "title",
+      "id": "TEST-W-issue-4ea100a59c0042339f4dd8549a527178",
+      "kind": "issues",
+      "page_end": 2,
+      "page_start": 2,
+      "revision": "TEST-W-issue-4ea100a59c0042339f4dd8549a527178-r1",
+      "source_text_sha256": "87b66dd51a5b94b3fc7307ccf3752b71a797beb04a90b43051bb9a023489c106",
+      "text_blocks": [
+        "TEST ONLY Intake repeatability"
+      ]
+    },
+    {
+      "anchor": "record-8084151017c49b94f914",
+      "field": "purpose",
+      "id": "TEST-W-issue-4ea100a59c0042339f4dd8549a527178",
+      "kind": "issues",
+      "page_end": 2,
+      "page_start": 2,
+      "revision": "TEST-W-issue-4ea100a59c0042339f4dd8549a527178-r1",
+      "source_text_sha256": "c113ec4e4f578f1e726808efabc443d2a8f9ddee87b861bad4e13b0b79516f10",
+      "text_blocks": [
+        "  TEST ONLY Compare the repeated measurements."
+      ]
+    },
+    {
+      "anchor": "record-a705391438f480ba08fb",
+      "field": "title",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r3",
+      "source_text_sha256": "e62f4304aabf41e43dd8d7a8e75f8a737b35b9343d6389b6bced2173e655fb7e",
+      "text_blocks": [
+        "  TEST ONLY Intake trial  "
+      ]
+    },
+    {
+      "anchor": "record-a705391438f480ba08fb",
+      "field": "body",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r3",
+      "source_text_sha256": "ae1893fdd43e089892bd38b878f3e7bbf37963fba62c55322e6f3fb620280ffc",
+      "text_blocks": [
+        "TEST ONLY A later fifth trial was added after requesting edition B."
+      ]
+    },
+    {
+      "anchor": "record-a705391438f480ba08fb",
+      "field": "relationships[0].basis",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r3",
+      "source_text_sha256": "161fb7552d73f2e570733982970698dca931549736ab1f04dfa2c32c3d64fca4",
+      "text_blocks": [
+        "TEST ONLY Record a later observation after the B snapshot."
+      ]
+    },
+    {
+      "anchor": "record-a705391438f480ba08fb",
+      "field": "correction_reason",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r3",
+      "source_text_sha256": "161fb7552d73f2e570733982970698dca931549736ab1f04dfa2c32c3d64fca4",
+      "text_blocks": [
+        "TEST ONLY Record a later observation after the B snapshot."
+      ]
+    },
+    {
+      "anchor": "record-8b9d57b0e6f253dd18a6",
+      "field": "title",
+      "id": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1-r1",
+      "source_text_sha256": "e1260a61c30a057dc54c449515a66eaaf5e4f6612cb95de1748f19f8a23c7f73",
+      "text_blocks": [
+        "TEST ONLY Code snapshot"
+      ]
+    },
+    {
+      "anchor": "record-8b9d57b0e6f253dd18a6",
+      "field": "body",
+      "id": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1-r1",
+      "source_text_sha256": "b8ddcb78726bb24dbb0a59ce3737e95bcc24021a8b307be78fc7683b65979f58",
+      "text_blocks": [
+        "TEST ONLY Retain the attached original code without executing it."
+      ]
+    },
+    {
+      "anchor": "record-8b9d57b0e6f253dd18a6",
+      "field": "code_references[0].asset_id",
+      "id": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1-r1",
+      "source_text_sha256": "889c5e40d2bc4144bed21bad5228c2dc8b0cd836b7d0849ef7d3ac0cf30ed583",
+      "text_blocks": [
+        "TEST-W-asset-bfa0ed3d2c0847d191d0f9b00199d599"
+      ]
+    },
+    {
+      "anchor": "record-8b9d57b0e6f253dd18a6",
+      "field": "code_references[0].locator",
+      "id": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1-r1",
+      "source_text_sha256": "8cefacd6b96300ef02bc9e62fafe6d52de915c4c142485b12e85aef758ead563",
+      "text_blocks": [
+        "assets/TEST-W-asset-bfa0ed3d2c0847d191d0f9b00199d599.html"
+      ]
+    },
+    {
+      "anchor": "record-8b9d57b0e6f253dd18a6",
+      "field": "code_references[0].sha256",
+      "id": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1-r1",
+      "source_text_sha256": "5b6b5d0e743baf47481cf9aa637fb9de02fe561233823bb5e884c78447c5e8d1",
+      "text_blocks": [
+        "54e559275e066927df9c5f08944877322983fa6db0352ec8f9c1373ab2370b41"
+      ]
+    },
+    {
+      "anchor": "record-8b9d57b0e6f253dd18a6",
+      "field": "assets[TEST-W-asset-bfa0ed3d2c0847d191d0f9b00199d599].caption",
+      "id": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1-r1",
+      "source_text_sha256": "99b6445d842749f47b5ee3f708c4f27a8291044da00d8bba457fbf4ee209e286",
+      "text_blocks": [
+        "TEST ONLY retained code bytes"
+      ]
+    },
+    {
+      "anchor": "record-8b9d57b0e6f253dd18a6",
+      "field": "code_references[0].exact_source",
+      "id": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1",
+      "kind": "entries",
+      "page_end": 3,
+      "page_start": 3,
+      "revision": "TEST-W-entry-878348f9aac04576b20d0ae14cf39da1-r1",
+      "source_text_sha256": "54e559275e066927df9c5f08944877322983fa6db0352ec8f9c1373ab2370b41",
+      "text_blocks": [
+        "# TEST ONLY original code snapshot",
+        "\\input{outside-file}",
+        "<script>alert('TEST ONLY upload')</script>"
+      ]
+    },
+    {
+      "anchor": "record-5ab1b7b8d53ce9408d3e",
+      "field": "title",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "kind": "entries",
+      "page_end": 5,
+      "page_start": 4,
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1",
+      "source_text_sha256": "e62f4304aabf41e43dd8d7a8e75f8a737b35b9343d6389b6bced2173e655fb7e",
+      "text_blocks": [
+        "  TEST ONLY Intake trial  "
+      ]
+    },
+    {
+      "anchor": "record-5ab1b7b8d53ce9408d3e",
+      "field": "body",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "kind": "entries",
+      "page_end": 5,
+      "page_start": 4,
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1",
+      "source_text_sha256": "d961adb6738b21225175897e8849478e9995f40052c125df5c18d32f6cefa26e",
+      "text_blocks": [
+        "  TEST ONLY We recorded 3 trials & kept the original observation. \\input{secret} <script>sample</script> $x_1$ # literal."
+      ]
+    },
+    {
+      "anchor": "record-5ab1b7b8d53ce9408d3e",
+      "field": "assets[TEST-W-asset-7905c2244e3f4f0e86252ad30777e29e].caption",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "kind": "entries",
+      "page_end": 5,
+      "page_start": 4,
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r1",
+      "source_text_sha256": "633da0325d085e605c72a2899ac1abf01acfc82f6bf18cb83ec083f4ef9ed984",
+      "text_blocks": [
+        "  TEST ONLY Original photograph caption & note.  "
+      ]
+    },
+    {
+      "anchor": "record-a3b951e8b8614c7b84ba",
+      "field": "title",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "kind": "entries",
+      "page_end": 5,
+      "page_start": 5,
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r2",
+      "source_text_sha256": "e62f4304aabf41e43dd8d7a8e75f8a737b35b9343d6389b6bced2173e655fb7e",
+      "text_blocks": [
+        "  TEST ONLY Intake trial  "
+      ]
+    },
+    {
+      "anchor": "record-a3b951e8b8614c7b84ba",
+      "field": "body",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "kind": "entries",
+      "page_end": 5,
+      "page_start": 5,
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r2",
+      "source_text_sha256": "7433a185c21758ccb2cb6fe24c7fbc846c86862acbe9a3ceab13bc117ba91a39",
+      "text_blocks": [
+        "  TEST ONLY We recorded 4 trials after checking the original notes."
+      ]
+    },
+    {
+      "anchor": "record-a3b951e8b8614c7b84ba",
+      "field": "relationships[0].basis",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "kind": "entries",
+      "page_end": 5,
+      "page_start": 5,
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r2",
+      "source_text_sha256": "ba4542de270b521f86462037b87a908d0e3382302649f12127dde83e6d3eaff9",
+      "text_blocks": [
+        "  TEST ONLY Corrected the recorded count from 3 to 4; preserve the earlier version.  "
+      ]
+    },
+    {
+      "anchor": "record-a3b951e8b8614c7b84ba",
+      "field": "correction_reason",
+      "id": "TEST-W-entry-78709289e1504803bded595e6d5139c6",
+      "kind": "entries",
+      "page_end": 5,
+      "page_start": 5,
+      "revision": "TEST-W-entry-78709289e1504803bded595e6d5139c6-r2",
+      "source_text_sha256": "ba4542de270b521f86462037b87a908d0e3382302649f12127dde83e6d3eaff9",
+      "text_blocks": [
+        "  TEST ONLY Corrected the recorded count from 3 to 4; preserve the earlier version.  "
+      ]
+    }
+  ],
+  "normalization": "Markdown syntax, escaping and layout whitespace only"
+}

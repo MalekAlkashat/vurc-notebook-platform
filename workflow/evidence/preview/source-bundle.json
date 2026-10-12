@@ -1,0 +1,157 @@
+{
+  "assets": [
+    {
+      "asset_id": "TEST-W-asset-ec20b21f9d924bd4921bb25efba6dd01",
+      "authors": [
+        "TEST-W-member-064c505f802040ebb15a1ebfa514fd61"
+      ],
+      "caption": "  TEST ONLY Original photograph caption & note.  ",
+      "capture_request": {
+        "path": "capture-requests/TEST-W-request-930e76486ba9463899691b6f9a044b9a.json",
+        "sha256": "dc6d7497ec1051cdc19df2fc6c5c874dcf340d4abcf619c93165ab8abaa28764"
+      },
+      "filename": "original-photo.png",
+      "mime_type": "image/png",
+      "original_locator": "assets/TEST-W-asset-ec20b21f9d924bd4921bb25efba6dd01.png",
+      "path": "assets/TEST-W-asset-ec20b21f9d924bd4921bb25efba6dd01.png",
+      "sha256": "834fcf10ac0c5b1dd3b7200456b6f97539bb0afcfbf3d595829bcc45d2aa930c",
+      "status": "verified",
+      "test_only": true,
+      "uploaded_at": "2026-10-12T13:23:24.428614+00:00"
+    }
+  ],
+  "capture_mode": "local_workflow_test",
+  "credits": [],
+  "editions": [
+    {
+      "assets": [
+        "TEST-W-asset-ec20b21f9d924bd4921bb25efba6dd01"
+      ],
+      "created_at": "2026-10-12T13:23:24.436011+00:00",
+      "edition_id": "TEST-W-preview-a8fb879c57564cbf8fc91e632cd38087",
+      "events": [],
+      "label": "Notebook preview",
+      "omissions": [],
+      "profile": "embedded",
+      "requested_by": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61",
+      "selected": {
+        "credits": [],
+        "entries": [
+          {
+            "id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+            "revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1"
+          }
+        ],
+        "issues": [
+          {
+            "id": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace",
+            "revision": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace-r1"
+          }
+        ],
+        "members": [
+          {
+            "id": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61",
+            "revision": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61-r1"
+          }
+        ],
+        "parts": [],
+        "summaries": []
+      },
+      "test_only": true,
+      "workflow_kind": "preview"
+    }
+  ],
+  "entries": [
+    {
+      "assets": [
+        "TEST-W-asset-ec20b21f9d924bd4921bb25efba6dd01"
+      ],
+      "authors": [
+        "TEST-W-member-064c505f802040ebb15a1ebfa514fd61"
+      ],
+      "body": "\n  TEST ONLY We recorded 3 trials & kept the original observation.\n\\input{secret} <script>sample</script> $x_1$ # literal.\n  ",
+      "capture_request": {
+        "path": "capture-requests/TEST-W-request-908a85e5ce2c4730b9fdac973ad6dc5b.json",
+        "sha256": "942f9bbd98792acd18cee207a95e76468c5851d876b18bdd80dc3b66e79f1527"
+      },
+      "code_references": [],
+      "credits": [],
+      "entry_id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "entry_type": "test",
+      "late_status": "unknown",
+      "original_payload": {
+        "path": "sources/entries/TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1.json",
+        "sha256": "efeb1197fee176b6f8f97a1ace129fb35b9ed293f94a5056722c031594b88e6e"
+      },
+      "primary_issue": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace",
+      "related_issues": [],
+      "relationships": [],
+      "revision_received_at": "2026-10-12T13:23:24.432323+00:00",
+      "source_revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r1",
+      "submitted_at": "2026-10-12T13:23:24.432323+00:00",
+      "test_only": true,
+      "title": "  TEST ONLY Intake trial  ",
+      "work_time": {
+        "end": null,
+        "precision": "unknown",
+        "reported_label": "TEST ONLY Exact work date not recalled",
+        "start": null,
+        "timezone": null
+      }
+    }
+  ],
+  "events": [],
+  "issues": [
+    {
+      "authors": [
+        "TEST-W-member-064c505f802040ebb15a1ebfa514fd61"
+      ],
+      "capture_request": {
+        "path": "capture-requests/TEST-W-request-b3f78a6667c74233b08eb00ccd81b315.json",
+        "sha256": "247d94ec20fb299edb2a1b43dd3e51235f656cf6e9b57b7a61a56413eab9ed00"
+      },
+      "issue_id": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace",
+      "original_payload": {
+        "path": "sources/issues/TEST-W-issue-954575f0d3724a92861a6e1972f35ace-r1.json",
+        "sha256": "dbc7f07f031880a52d8ec2878e8d6fae6d1d1219d369ce083919b63ed6907de8"
+      },
+      "purpose": "  TEST ONLY Compare the repeated measurements.\n",
+      "revision_received_at": "2026-10-12T13:23:24.425285+00:00",
+      "source_revision": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace-r1",
+      "state": "open",
+      "state_history": [],
+      "submitted_at": "2026-10-12T13:23:24.425285+00:00",
+      "test_only": true,
+      "title": "TEST ONLY Intake repeatability"
+    }
+  ],
+  "members": [
+    {
+      "capture_request": {
+        "path": "capture-requests/TEST-W-request-f893a4ddf84e4fd0a9660e34dabb441c.json",
+        "sha256": "a21b0859cc4f5c9f6e15e368baeff1adde479114ea1be693bba4c9b5cf5537d1"
+      },
+      "display_name": "  TEST ONLY Student A  ",
+      "identity_basis": "Self-declared student name in local TEST ONLY prototype; not authenticated.",
+      "member_id": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61",
+      "original_payload": {
+        "path": "sources/members/TEST-W-member-064c505f802040ebb15a1ebfa514fd61-r1.json",
+        "sha256": "99087d9aaf4e6a3d5345d333a29738b2ee42dcfad700fee213659b96f2781434"
+      },
+      "revision_received_at": "2026-10-12T13:23:24.420613+00:00",
+      "source_revision": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61-r1",
+      "student": true,
+      "submitted_at": "2026-10-12T13:23:24.420613+00:00",
+      "test_only": true
+    }
+  ],
+  "notice": "TEST ONLY local workflow prototype; do not submit these artifacts for judging.",
+  "parts": [],
+  "schema_version": "0.1.0",
+  "summaries": [],
+  "team": {
+    "name": "TEST ONLY Local notebook workbench",
+    "team_id": "TEST-W-TEAM"
+  },
+  "test_only": true
+}

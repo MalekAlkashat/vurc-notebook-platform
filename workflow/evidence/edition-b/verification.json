@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "destinations": 18,
+      "id": "POC-PDF-STRUCTURE",
+      "pages": 5,
+      "result": "PASS"
+    },
+    {
+      "fields": 9,
+      "id": "POC-SOURCE-TEXT",
+      "limit": "Checks mapped source blocks for presence; does not establish student authorship.",
+      "result": "PASS",
+      "text_blocks": 9
+    },
+    {
+      "id": "POC-SUMMARY-LENGTH",
+      "page_counts": {},
+      "result": "PASS"
+    },
+    {
+      "id": "POC-FROZEN-BYTES",
+      "result": "PASS",
+      "sources": 4
+    },
+    {
+      "id": "POC-VISUAL-REVIEW",
+      "note": "Requires rasterization and all-page inspection.",
+      "result": "NOT RUN"
+    },
+    {
+      "files": 6,
+      "id": "WORKFLOW-RAW-CAPTURE",
+      "result": "PASS"
+    }
+  ],
+  "failures": [],
+  "ok": true,
+  "page_count": 5,
+  "summary_page_counts": {}
+}

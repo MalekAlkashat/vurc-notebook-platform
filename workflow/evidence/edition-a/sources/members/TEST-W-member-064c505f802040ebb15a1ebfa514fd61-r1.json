@@ -1,0 +1,14 @@
+{
+  "capture_request": {
+    "path": "capture-requests/TEST-W-request-f893a4ddf84e4fd0a9660e34dabb441c.json",
+    "sha256": "a21b0859cc4f5c9f6e15e368baeff1adde479114ea1be693bba4c9b5cf5537d1"
+  },
+  "display_name": "  TEST ONLY Student A  ",
+  "identity_basis": "Self-declared student name in local TEST ONLY prototype; not authenticated.",
+  "member_id": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61",
+  "revision_received_at": "2026-10-12T13:23:24.420613+00:00",
+  "source_revision": "TEST-W-member-064c505f802040ebb15a1ebfa514fd61-r1",
+  "student": true,
+  "submitted_at": "2026-10-12T13:23:24.420613+00:00",
+  "test_only": true
+}

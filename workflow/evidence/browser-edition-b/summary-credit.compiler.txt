@@ -1,0 +1,9 @@
+note: "version 2" Tectonic command-line interface activated
+note: using only cached resource files
+note: Running TeX ...
+note: Rerunning TeX because "summary-credit.aux" changed ...
+note: Running xdvipdfmx ...
+note: Not writing `summary-credit.out`: it would be empty.
+note: Writing `/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/work/workflow-browser-qa/jobs/TEST-W-job-023f532d4af54fe6836ff554e140df6a/.edition-820yxyhx/summary-credit.pdf` (21.26953125 KiB)
+note: Writing `/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/work/workflow-browser-qa/jobs/TEST-W-job-023f532d4af54fe6836ff554e140df6a/.edition-820yxyhx/summary-credit.log` (18.501953125 KiB)
+note: Writing `/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/work/workflow-browser-qa/jobs/TEST-W-job-023f532d4af54fe6836ff554e140df6a/.edition-820yxyhx/summary-credit.aux` (652 B)

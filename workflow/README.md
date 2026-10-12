@@ -1,0 +1,67 @@
+# Student workflow prototype
+
+This milestone connects student capture to the existing notebook renderer. It runs on your computer and keeps issue records, entry revisions, original uploads, previews and fixed editions in local storage. The compact workbench follows the owner's requested direction.
+
+Use practice records here. The interface and generated PDFs are marked TEST ONLY; this is a workflow experiment before a real student pilot and event packaging decisions.
+
+## Run locally
+
+From this directory:
+
+```sh
+./run_workflow.sh
+```
+
+Open the Local URL printed by the application. The default is `http://127.0.0.1:8765`. The current workspace already has the renderer dependencies and compiler cache.
+
+In a fresh clone on Apple Silicon macOS, initialize the pinned runtime once:
+
+```sh
+./run_workflow.sh --setup
+```
+
+Setup downloads the renderer's locked Python dependencies and verified Tectonic compiler, then warms the TeX cache using the existing fictional fixture. Later runs use the local cache. Other systems need Tectonic 0.17.0 through `NOTEBOOK_TECTONIC`; `NOTEBOOK_PYTHON` can select a Python 3.11+ interpreter. No new web framework or JavaScript package installation is required.
+
+An alternate port/data directory can be supplied:
+
+```sh
+./run_workflow.sh --port 8766 --data-dir /absolute/path/to/local-practice-records
+```
+
+Local records and uploads are excluded from Git. The default data directory is `workflow/.data/`. Keep that directory if you want to retain your practice work between runs.
+
+## Try the complete sequence
+
+1. Add/select your self-declared student identity.
+2. Create an issue with the question or purpose being investigated.
+3. Write an entry, report its work date or explicitly unknown timing, attach original image/code bytes and save.
+4. Read any evidence questions. A missing test detail or caption does not invent a value or silently rewrite the source.
+5. Request Preview PDF and open the resulting draft. A preview does not add a fixed edition to the edition history.
+6. Create a named edition. Its source revision selections are pinned when you request it.
+7. Open the saved entry, begin a correction, give the reason and save a new revision.
+8. Create another edition. Open both PDFs and the source history to compare them.
+
+Each save keeps supplied writing as entered. Students edit source records in the interface; generated LaTeX is an artifact. Corrections retain the original submission receipt, add a new system receipt and link to the preceding revision. The platform does not generate engineering explanations or retrospective summaries.
+
+## Implementation boundaries
+
+Identity is self-declared, not authenticated. The process binds to loopback and is intended for one local workflow experiment. Its small HTTP server is a prototype implementation; [Python's documentation](https://docs.python.org/3/library/http.server.html) identifies `http.server` as unsuitable for production. Persistent records use [SQLite](https://docs.python.org/3/library/sqlite3.html), with source and asset records appended rather than updated.
+
+Rendering runs in one local background worker. Completed artifacts survive restarts. An interrupted job is reported as failed with a retry message; this milestone does not provide a durable distributed queue. PNG/JPEG and UTF-8 code/text uploads are supported, with a 10 MiB limit. Uploaded text is displayed and rendered as source, never executed.
+
+The prototype does not yet collect coauthor/contributor lists, issue state changes, external-source credits, fabricated-part records or student-authored season/code summaries through the interface. The renderer already has contracts for those records; the next workflows must expose them explicitly rather than synthesize them. Accounts, team isolation, backup/restore, hosted storage and deployment are future milestones.
+
+See [API.md](API.md) for the request contract, [DESIGN.md](DESIGN.md) for the owner's interface brief, and the [test report](../WORKFLOW_PROTOTYPE_TEST_REPORT.md) for executed evidence.
+
+## Verify the workflow
+
+From this directory, with the renderer dependencies installed:
+
+```sh
+PYTHONPATH=../notebook-renderer-poc/.deps:../notebook-renderer-poc:. python3 -m unittest discover -s tests -v
+PYTHONPATH=../notebook-renderer-poc/.deps:../notebook-renderer-poc:. python3 scripts/test_acceptance.py --output .test-output/acceptance
+```
+
+The acceptance runner starts its own loopback server and uses the real compiler. Use a new output directory for each run. Set `NOTEBOOK_TECTONIC` if the compiler is not at the renderer's standard local path. The executed run passed all 13 checks with zero skips; the storage suite passed 14 tests and the renderer suite passed 44 tests.
+
+Saved examples are in [evidence/final-artifact-index.json](evidence/final-artifact-index.json). Each example contains its PDF, LaTeX, selected source bundle, raw capture requests, original assets, renderer snapshot and manifest. Earlier evidence is retained separately without changing its bytes. The reports may contain the original execution paths; the artifact indexes supply portable paths relative to `evidence/`.

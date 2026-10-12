@@ -1,0 +1,41 @@
+{
+  "assets": [],
+  "authors": [
+    "TEST-W-member-064c505f802040ebb15a1ebfa514fd61"
+  ],
+  "body": "TEST ONLY A later fifth trial was added after requesting edition B.",
+  "capture_request": {
+    "path": "capture-requests/TEST-W-request-9b6e39afb09a4fa4bc0cd9821937e6b0.json",
+    "sha256": "05dab81e097db903b8c71ffecda723fd51682a98b3eee9ef180cb135673281f4"
+  },
+  "code_references": [],
+  "correction_reason": "TEST ONLY Record a later observation after the B snapshot.",
+  "credits": [],
+  "entry_id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+  "entry_type": "test",
+  "late_status": "unknown",
+  "primary_issue": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace",
+  "related_issues": [],
+  "relationships": [
+    {
+      "basis": "TEST ONLY Record a later observation after the B snapshot.",
+      "reason": "TEST ONLY Record a later observation after the B snapshot.",
+      "target_id": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e",
+      "target_kind": "entry",
+      "target_revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r2",
+      "type": "corrects"
+    }
+  ],
+  "revision_received_at": "2026-10-12T13:23:27.979768+00:00",
+  "source_revision": "TEST-W-entry-8d4eee45597b4757b7063b2728aba81e-r3",
+  "submitted_at": "2026-10-12T13:23:24.432323+00:00",
+  "test_only": true,
+  "title": "  TEST ONLY Intake trial  ",
+  "work_time": {
+    "end": null,
+    "precision": "date_only",
+    "reported_label": "TEST ONLY 11 October, time unknown",
+    "start": "2026-10-11",
+    "timezone": null
+  }
+}

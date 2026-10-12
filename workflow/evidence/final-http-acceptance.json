@@ -1,0 +1,120 @@
+{
+  "test_only": true,
+  "interface": "real HTTP server",
+  "checks": [
+    {
+      "id": "HTTP-EMPTY-STATE-AND-PREVIEW",
+      "result": "PASS",
+      "details": {}
+    },
+    {
+      "id": "HTTP-ORIGINAL-UPLOAD-BYTES",
+      "result": "PASS",
+      "details": {
+        "sha256": "834fcf10ac0c5b1dd3b7200456b6f97539bb0afcfbf3d595829bcc45d2aa930c"
+      }
+    },
+    {
+      "id": "HTTP-VERBATIM-CAPTURE-AND-EVIDENCE-GAPS",
+      "result": "PASS",
+      "details": {
+        "original_receipt": "2026-10-12T14:34:20.148182+00:00"
+      }
+    },
+    {
+      "id": "HTTP-PREVIEW-DISTINCT-FROM-EDITION",
+      "result": "PASS",
+      "details": {
+        "sha256": "9b6994811563f7e2d786b791029bb961c65c24b7f83b99300418761778deab20"
+      }
+    },
+    {
+      "id": "HTTP-FREEZE-A-PINS-ORIGINAL",
+      "result": "PASS",
+      "details": {
+        "sha256": "8649df3918020a91f9e906678a794f3021e3a8910260479974d57d5bdb493515"
+      }
+    },
+    {
+      "id": "HTTP-CORRECTION-RECEIPTS-AND-STALE-CONFLICT",
+      "result": "PASS",
+      "details": {}
+    },
+    {
+      "id": "HTTP-REQUEST-TIME-PINS-HISTORY-AND-UNCHANGED-A",
+      "result": "PASS",
+      "details": {
+        "A": "8649df3918020a91f9e906678a794f3021e3a8910260479974d57d5bdb493515",
+        "B": "6f4fa5bc87a8f096c5f61195721086b58514339c9461a8f04f6d7cd9654790ef"
+      }
+    },
+    {
+      "id": "HTTP-INVALID-UPLOADS-AND-SAFE-FILENAMES",
+      "result": "PASS",
+      "details": {}
+    },
+    {
+      "id": "HTTP-TEXT-UPLOAD-IS-INERT-AND-EXACT",
+      "result": "PASS",
+      "details": {}
+    },
+    {
+      "id": "HTTP-CODE-UPLOAD-RENDERED-FAITHFULLY",
+      "result": "PASS",
+      "details": {}
+    },
+    {
+      "id": "HTTP-LOCAL-ORIGIN-AND-PATH-CONFINEMENT",
+      "result": "PASS",
+      "details": {}
+    },
+    {
+      "id": "HTTP-COMPLETED-ARTIFACTS-AND-SOURCE-PERSISTENCE",
+      "result": "PASS",
+      "details": {}
+    },
+    {
+      "id": "HTTP-INTERRUPTED-RENDER-RECOVERY",
+      "result": "PASS",
+      "details": {
+        "job_id": "TEST-W-job-936cd7f7a50746f9b23572344193de4e",
+        "error": "Rendering was interrupted by a server restart. Request a new preview or edition to retry."
+      }
+    }
+  ],
+  "skips": 0,
+  "visual_review": "NOT RUN: requires browser and PDF page inspection separately.",
+  "started_at": "2026-10-12T17:34:19.940237+03:00",
+  "artifacts": {
+    "preview": {
+      "pdf": "/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/work/workflow-http-acceptance-final/preview.pdf",
+      "sha256": "9b6994811563f7e2d786b791029bb961c65c24b7f83b99300418761778deab20",
+      "bundle": "/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/work/workflow-http-acceptance-final/preview-source-bundle.json",
+      "job_id": "TEST-W-job-cc64d1ad82fc4f59b8e295b1c81df52b",
+      "json_schema": "PASS, including receipt formats"
+    },
+    "edition-a": {
+      "pdf": "/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/work/workflow-http-acceptance-final/edition-a.pdf",
+      "sha256": "8649df3918020a91f9e906678a794f3021e3a8910260479974d57d5bdb493515",
+      "bundle": "/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/work/workflow-http-acceptance-final/edition-a-source-bundle.json",
+      "job_id": "TEST-W-job-6de8126c34e84a0f83f8a1561889764f",
+      "json_schema": "PASS, including receipt formats"
+    },
+    "edition-b": {
+      "pdf": "/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/work/workflow-http-acceptance-final/edition-b.pdf",
+      "sha256": "6f4fa5bc87a8f096c5f61195721086b58514339c9461a8f04f6d7cd9654790ef",
+      "bundle": "/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/work/workflow-http-acceptance-final/edition-b-source-bundle.json",
+      "job_id": "TEST-W-job-c7605b42af404411a67b7a42f94ab6db",
+      "json_schema": "PASS, including receipt formats"
+    },
+    "code-preview": {
+      "pdf": "/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/work/workflow-http-acceptance-final/code-preview.pdf",
+      "sha256": "0edc2d4e7156409148deb655daa5658b11ccc6da192a294b95aa34632bc69521",
+      "bundle": "/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/work/workflow-http-acceptance-final/code-preview-source-bundle.json",
+      "job_id": "TEST-W-job-61d2e89bd8804b7eb32b12e18eec4845",
+      "json_schema": "PASS, including receipt formats"
+    }
+  },
+  "ok": true,
+  "completed_at": "2026-10-12T17:34:27.597965+03:00"
+}

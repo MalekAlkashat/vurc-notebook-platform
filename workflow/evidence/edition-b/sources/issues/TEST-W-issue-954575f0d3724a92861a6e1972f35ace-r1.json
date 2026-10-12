@@ -1,0 +1,18 @@
+{
+  "authors": [
+    "TEST-W-member-064c505f802040ebb15a1ebfa514fd61"
+  ],
+  "capture_request": {
+    "path": "capture-requests/TEST-W-request-b3f78a6667c74233b08eb00ccd81b315.json",
+    "sha256": "247d94ec20fb299edb2a1b43dd3e51235f656cf6e9b57b7a61a56413eab9ed00"
+  },
+  "issue_id": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace",
+  "purpose": "  TEST ONLY Compare the repeated measurements.\n",
+  "revision_received_at": "2026-10-12T13:23:24.425285+00:00",
+  "source_revision": "TEST-W-issue-954575f0d3724a92861a6e1972f35ace-r1",
+  "state": "open",
+  "state_history": [],
+  "submitted_at": "2026-10-12T13:23:24.425285+00:00",
+  "test_only": true,
+  "title": "TEST ONLY Intake repeatability"
+}
