@@ -51,6 +51,21 @@ Use **Write synthesis** or **Edit synthesis** to save a combined account based o
 
 This local app stores supplied synthesis writing and does not call an AI model. The historical ACM example was synthesized by Codex at the owner's request and entered through the editor. Automatic model generation is a future integration, not a shipped button.
 
+### Writing voice and sustainable length
+
+The owner clarified on 2026-10-13 that combined writing should use the team's first-person voice: **we**, **our**, and **us**. Write as a shared account of the engineering work. Keep individual contributor names, source attribution and the AI-assisted draft label outside the substantive narrative. Using a team voice does not establish student approval or remove the writing-assistance attribution.
+
+Organize the account around a design problem or meaningful design step rather than creating a full page for every daily entry. A typical step can usually be explained in roughly 150–250 words plus useful figures; this is an editorial starting point, not a hard limit. A complex comparison or test can need more space.
+
+- Combine repeated observations and routine updates into the current account. Explain the goal, choice, reasoning and available evidence in connected prose.
+- Add a short dated section when a new decision, failed attempt, test result or change of direction materially changes the story. Preserve the order of those changes where it affects the reasoning.
+- Keep useful alternatives, contradictions, limitations and unsuccessful attempts. Concision must not turn a scattered record into a falsely smooth success story.
+- Select pictures that explain a choice or provide distinct evidence. Original uploads remain with the source entries; every upload need not be repeated in the reading account.
+- Distinguish intended behaviour from observed results. Never invent a measurement, success, failure, contribution or reason absent from the source records.
+- Revise the working synthesis as new evidence arrives. A new edition contains the updated account once; it does not repeat every intermediate draft. Retain earlier drafts and fixed editions in history.
+
+This keeps the reading notebook proportional to substantive engineering changes while the complete source record remains available.
+
 When a synthesis exists, PDF builds also produce a readable `synthesis.pdf`, available through **Read PDF**. It contains the combined account, supporting-entry references and selected pictures, with a draft label and no internal record IDs. The original-entry PDF and source/manifest files remain under **Files and sources**. Each edition pins both the synthesis and the original entries at request time. Old editions retain their bytes. Unsynthesized issues and outdated syntheses are explicitly identified in the reading PDF.
 
 ## Implementation boundaries
