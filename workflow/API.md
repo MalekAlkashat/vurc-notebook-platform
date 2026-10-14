@@ -2,7 +2,7 @@
 
 All inputs and outputs are JSON unless an artifact or asset URL is opened. Errors return `{ "error": "human-readable message" }` with 400/404/409/413 as appropriate. This is a loopback-only TEST ONLY workflow, with self-declared student identity rather than authentication. The workbench does not call a model service; separately attributed AI-assisted syntheses can be supplied and saved without replacing source entries.
 
-This contract describes the current implementation. The active [documentation guideline](../DOCUMENTATION_GUIDELINE.md) proposes a capture inbox, dated episodes, student review and explicit edition selection. Those records and operations are not exposed here yet. Current synthesis labels and draft status do not establish student authorship or event eligibility.
+This contract describes the current implementation. The active [documentation guideline](../DOCUMENTATION_GUIDELINE.md) and [assembly design](../NOTEBOOK_ASSEMBLY.md) propose a capture inbox, stored writing sections, a versioned book outline, student review, explicit edition selection and reusable LaTeX fragments. Those records and operations are not exposed here yet. Current synthesis labels and draft status do not establish student authorship or event eligibility.
 
 ## Requests
 

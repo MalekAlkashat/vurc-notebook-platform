@@ -10,4 +10,6 @@ Narrative direction, clarified by the owner on 2026-10-13: combine the students'
 
 Process direction, clarified on 2026-10-13: an issue bank collects ongoing investigations and evidence. An unassigned inbox keeps capture quick. Students document meaningful dated steps within an issue, then assemble reviewed writing into a notebook on demand. Separate engineering progress, writing readiness and edition inclusion. A new result normally adds a later step; corrections retain earlier versions and fixed editions. See the active [documentation guideline](../DOCUMENTATION_GUIDELINE.md) for the target workflow and the distinction from implemented features.
 
+Assembly direction, clarified on 2026-10-14: store independent writing sections and their generated LaTeX fragments. Update and validate changed sections, create missing fragments and reuse existing ones. Maintain a separate book outline for front matter, chapters/topics, section placement and appendices. Adding a topic updates that outline and global navigation; unchanged writing remains reusable. Build cover metadata, dividers, contents and page references centrally. See [modular notebook assembly](../NOTEBOOK_ASSEMBLY.md).
+
 This records the owner's brief. Implementation choices and their reasons are recorded separately in UI_DECISIONS.md.

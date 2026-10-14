@@ -2,7 +2,7 @@
 
 An engineering notebook platform with a verified LaTeX/PDF renderer and a local issue and entry workflow. Student records are the source of truth. New knowledge is recorded in later entries; attributed corrections retain earlier source revisions. A generated edition pins its sources and artifacts instead of changing when new entries arrive.
 
-The next workflow uses an **issue bank and capture inbox**: collect notes continuously, document meaningful dated steps in student-written episodes, and assemble reviewed writing into a notebook on demand. An issue can contain several episodes before it closes. See the active [documentation guideline](DOCUMENTATION_GUIDELINE.md) for writing, review, selection, corrections and the implementation sequence. The inbox, episodes and selection workflow are not implemented yet.
+The next workflow uses an **issue bank and capture inbox**: collect notes continuously, document meaningful dated steps in student-written sections, and assemble reviewed writing on demand. A stored book outline places those sections under chapters and topics. Builds reuse unchanged LaTeX fragments, refresh changed ones and regenerate book navigation through one master compilation. See the active [documentation guideline](DOCUMENTATION_GUIDELINE.md) and [assembly design](NOTEBOOK_ASSEMBLY.md). The inbox, stored sections, outline and fragment cache are not implemented yet.
 
 ## Current workflow
 
@@ -12,6 +12,7 @@ The initial commit `89e7571` was pushed before workflow implementation. [CURRENT
 
 - [Run the student workbench](workflow/README.md)
 - [Active documentation guideline](DOCUMENTATION_GUIDELINE.md)
+- [Modular notebook assembly](NOTEBOOK_ASSEMBLY.md)
 - [Workflow test report](WORKFLOW_PROTOTYPE_TEST_REPORT.md)
 - [Browser example: edition A](workflow/evidence/browser-edition-a/notebook.pdf)
 - [Browser example: edition B with correction history](workflow/evidence/browser-edition-b/notebook.pdf)

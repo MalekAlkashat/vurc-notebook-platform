@@ -4,7 +4,7 @@ This milestone connects student capture to the existing notebook renderer. It ru
 
 Use practice records here. The interface and generated PDFs are marked TEST ONLY; this is a workflow experiment before a real student pilot and event packaging decisions.
 
-The active [documentation guideline](../DOCUMENTATION_GUIDELINE.md) sets the next workflow: a capture inbox, an issue bank, several dated student-written episodes per issue, review and on-demand notebook assembly. This prototype still requires an issue for each entry, keeps one current synthesis per issue and exports all current records. Selectable episodes and review readiness remain to be built.
+The active [documentation guideline](../DOCUMENTATION_GUIDELINE.md) sets the next workflow: a capture inbox, an issue bank, independently stored student-written sections, review and on-demand notebook assembly. The [assembly design](../NOTEBOOK_ASSEMBLY.md) adds a stored chapter/topic outline and reusable LaTeX fragments, with cover, contents and page references resolved by a master compilation. This prototype still requires an issue for each entry, keeps one current synthesis per issue and exports all current records. Stored sections, review readiness, an editable outline and fragment caching remain to be built.
 
 ## Run locally
 
@@ -51,15 +51,15 @@ Selecting an issue opens its synthesis as the primary reading view. A synthesis 
 
 Use **Write synthesis** or **Edit synthesis** to save a combined account based on all current entries in that issue, including entries from different students. Every version pins its source entry revisions and records writing assistance. AI-assisted writing is labelled **For student review** and keeps that attribution after later edits. The label describes this simulation; review does not make AI-written substance eligible as student notebook writing. Each synthesis save creates a new version, always with draft status. New or corrected source entries mark the synthesis as needing an update; they do not silently rewrite it.
 
-This local app stores supplied synthesis writing and does not call an AI model. The historical ACM example was synthesized by Codex at the owner's request and entered through the editor as a private simulation. It is not student-authored competition documentation. Operational notebook episodes and summaries must be written by students under the current [Student-Centered Policy](https://library.globalrobotics.org/hc/en-us/articles/51372675292820-Student-Centered-Policy). Future assistance should provide questions and feedback while software arranges and renders the students' writing.
+This local app stores supplied synthesis writing and does not call an AI model. The historical ACM example was synthesized by Codex at the owner's request and entered through the editor as a private simulation. It is not student-authored competition documentation. Operational notebook sections and summaries must be written by students under the current [Student-Centered Policy](https://library.globalrobotics.org/hc/en-us/articles/51372675292820-Student-Centered-Policy). Future assistance should provide questions and feedback while software arranges and renders the students' writing.
 
 ### Writing direction for the next workflow
 
 The owner clarified on 2026-10-13 that shared writing should use the team's first-person voice: **we**, **our**, and **us**. Students combine the source ideas into coherent accounts of meaningful design steps, with actual writers and contributors identified separately. A typical step can start around 150–250 words plus useful figures; this is an editorial preference, not a hard limit or judging standard.
 
-Keep multiple dated episodes under a continuing issue rather than endlessly rewriting one account. Later work adds another episode; source corrections flag affected writing for revision. Selected episodes appear once in a new edition, with failed attempts and uncertainty preserved. Earlier versions and fixed editions remain available. LaTeX is generated from those writing records.
+Keep multiple dated sections under a continuing issue rather than endlessly rewriting one account. Later work adds another section; source corrections flag affected writing for revision. Selected sections appear once in a new edition, with failed attempts and uncertainty preserved. Earlier versions and fixed editions remain available. LaTeX is generated from those writing records.
 
-The [documentation guideline](../DOCUMENTATION_GUIDELINE.md) defines capture timing, writing, review and edition selection. The current synthesis editor does not yet implement that episode model.
+The [documentation guideline](../DOCUMENTATION_GUIDELINE.md) defines capture timing, writing, review and edition selection. The current synthesis editor does not yet implement that section model.
 
 When a synthesis exists, PDF builds also produce a readable `synthesis.pdf`, available through **Read PDF**. It contains the combined account, supporting-entry references and selected pictures, with a draft label and no internal record IDs. The original-entry PDF and source/manifest files remain under **Files and sources**. Each edition pins both the synthesis and the original entries at request time. Old editions retain their bytes. Unsynthesized issues and outdated syntheses are explicitly identified in the reading PDF.
 
