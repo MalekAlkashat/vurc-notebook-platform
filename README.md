@@ -1,37 +1,66 @@
 # VURC notebook platform
 
-An engineering notebook platform with a verified LaTeX/PDF renderer and a local issue and entry workflow. Student records are the source of truth. New knowledge is recorded in later entries; attributed corrections retain earlier source revisions. A generated edition pins its sources and artifacts instead of changing when new entries arrive.
+A local engineering notebook workbench and LaTeX/PDF renderer. Original student records and attachments are retained; corrections create new revisions, and fixed notebook editions keep their selected sources and files.
 
-The next workflow uses an **issue bank and capture inbox**: collect notes continuously, document meaningful dated steps in student-written sections, and assemble reviewed writing on demand. A stored book outline places those sections under chapters and topics. Builds reuse unchanged LaTeX fragments, refresh changed ones and regenerate book navigation through one master compilation. See the active [documentation guideline](DOCUMENTATION_GUIDELINE.md) and [assembly design](NOTEBOOK_ASSEMBLY.md). The inbox, stored sections, outline and fragment cache are not implemented yet.
+**Contributing with us? Start with [contribution.md](contribution.md).** It covers setup, task ownership, branches, review, tests and private data. Clone this Git repository rather than copying a developer's local project folder.
 
-## Current workflow
+## Current status
 
-The first local student workflow is running: create an issue, save original writing and attachments, preview a PDF, create a fixed edition, and record a correction with its earlier source retained. See [workflow/README.md](workflow/README.md) to run it and [WORKFLOW_PROTOTYPE_TEST_REPORT.md](WORKFLOW_PROTOTYPE_TEST_REPORT.md) for executed checks.
+| Working now | Planned next |
+| --- | --- |
+| Local issues, original entries/uploads, correction history, previews and fixed editions. | Capture inbox, independently stored writing sections and student review. |
+| Issue-wide synthesis demonstration with saved writing; no model service is called. | Versioned chapter/topic outline, cached LaTeX fragments and one master notebook assembly. |
+| Fictional examples and repeatable source/renderer checks. | Authenticated team access, backup/restore and a small student pilot. |
 
-The initial commit `89e7571` was pushed before workflow implementation. [CURRENT_STATE.md](CURRENT_STATE.md) preserves that historical checkpoint.
+This is a TEST ONLY prototype. Identities are self-declared. Private AI-written demonstrations are not student-authored competition documentation, and the repository does not establish event eligibility.
 
-- [Run the student workbench](workflow/README.md)
-- [Active documentation guideline](DOCUMENTATION_GUIDELINE.md)
-- [Modular notebook assembly](NOTEBOOK_ASSEMBLY.md)
-- [Workflow test report](WORKFLOW_PROTOTYPE_TEST_REPORT.md)
-- [Browser example: edition A](workflow/evidence/browser-edition-a/notebook.pdf)
-- [Browser example: edition B with correction history](workflow/evidence/browser-edition-b/notebook.pdf)
-- [Renderer and running instructions](notebook-renderer-poc/README.md)
-- [Implemented export contract](notebook-renderer-poc/CONTRACT.md)
-- [Executable schema](notebook-renderer-poc/schemas/bundle.schema.json)
-- [Research audit](VURC_notebook_standard_audit.md)
-- [Renderer test report](NOTEBOOK_POC_TEST_REPORT.md)
-- [Rendering implementation prompt](Notebook_rendering_POC_agent_prompt.md)
-- [Untouched research standard](audited-source/notebook-standard/README.md)
-- [Executed renderer acceptance evidence](notebook-renderer-poc/artifacts/test-only/release-demo/acceptance.json)
-- [Recorded page inspection](notebook-renderer-poc/artifacts/test-only/release-demo/visual-review.json)
+## Get started
 
-The original research standard, including its archived `AGENTS.md`, is reference material. The renderer's implemented contract and schema describe its actual behavior. The audit identifies corrections and unresolved event-specific packaging questions.
+Use Python 3.11 or newer and Node.js 24 for the contributor checks:
 
-## First workflow milestone, implemented
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r notebook-renderer-poc/requirements.lock.txt
+export NOTEBOOK_PYTHON="$PWD/.venv/bin/python"
+sh scripts/check.sh
+```
 
-Select a self-declared student, create an issue, save an entry and original attachment, preview a current PDF, create a fixed edition, then save a correction and create another edition. Automated and browser checks confirm that the earlier edition remains unchanged and the original writing remains reachable.
+For the workbench and compiler setup, follow [workflow/README.md](workflow/README.md). Automatic Tectonic bootstrap supports Apple Silicon macOS; other systems need Tectonic 0.17.0 through `NOTEBOOK_TECTONIC`. Quick checks do not need the compiler.
 
-All committed example engineering content is fictional and marked TEST ONLY. Accounts, a real student pilot, production storage and deployment follow this local workflow test. The repository does not establish event eligibility or student authorship.
+## Repository map
 
-Some archived reports retain the absolute paths of the original workspace. Use the relative navigation above when reading this repository elsewhere. Frozen evidence is retained byte for byte.
+```text
+contribution.md        How two contributors work together
+AGENTS.md              Project rules for coding agents
+.github/               CI, pull request and work-item templates
+docs/
+  product/             Active documentation workflow
+  architecture/        Proposed modular notebook assembly
+  planning/            Next tasks and their dependencies
+  reports/             Historical executed test reports
+  research/            Audit and verification records
+  history/             Initial checkpoint and earlier implementation prompt
+workflow/              Local service, browser interface and workflow tests
+notebook-renderer-poc/  Renderer, schema, fictional fixtures and tests
+audited-source/        Preserved research source pack
+scripts/               Contributor checks
+```
+
+See the [documentation index](docs/README.md) for implemented contracts, target designs and historical records. Code directories and frozen evidence keep their existing paths.
+
+## Next shared milestone
+
+Build three stored writing sections under two topics, reuse unchanged LaTeX fragments, add a new topic and assemble one navigable notebook. Preserve edition A after later changes produce edition B. The [collaboration plan](docs/planning/NEXT_MILESTONE.md) splits this into two parallel work areas after the shared contract is agreed.
+
+## Useful references
+
+- [Documentation guideline](docs/product/DOCUMENTATION_GUIDELINE.md)
+- [Modular assembly design](docs/architecture/NOTEBOOK_ASSEMBLY.md)
+- [Implemented HTTP API](workflow/API.md)
+- [Implemented renderer contract](notebook-renderer-poc/CONTRACT.md)
+- [Fictional workflow evidence](workflow/evidence/final-artifact-index.json)
+- [Renderer examples and checks](notebook-renderer-poc/README.md)
+- [Original research pack](audited-source/notebook-standard/README.md)
+
+Local records, personal team PDFs, imported Discord material and machine caches stay outside Git. Historical reports retain their original dates and environment details; navigation links have been made relative to this repository.

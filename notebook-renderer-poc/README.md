@@ -1,6 +1,8 @@
 # Notebook renderer proof of concept
 
-This is a running local prototype of the first development milestone: preserved fictional records become a navigable LaTeX notebook and PDF. It tests the research standard's source, revision, timing, credit and edition rules before the student application is built.
+This is a running local prototype of the first development milestone: preserved fictional records become a navigable LaTeX notebook and PDF. It tests the research standard's source, revision, timing, credit and edition rules.
+
+The [local student workbench](../workflow/README.md) now uses this renderer. Its capture, correction, preview and edition flow is implemented. New contributors should follow the [collaboration plan](../docs/planning/NEXT_MILESTONE.md); the original application milestone below is retained as the renderer checkpoint, not a new task list.
 
 All included engineering records are fictional and clearly labelled TEST ONLY. The original research pack is unchanged. This prototype includes an executable export contract, staged validation, a small Markdown-to-LaTeX renderer, source/page maps, frozen editions, one-page summary checks and repeatable tests.
 
@@ -75,9 +77,9 @@ The Markdown subset supports paragraphs, headings, bold text, inline code, fence
 
 Publication mode currently rejects the test bundle. No real team dataset, student adoption evidence, event acceptance decision, database, account system or student capture interface is included. This is a completed renderer experiment for the tested cases, not a production notebook platform.
 
-## Next application milestone
+## Original application milestone
 
-Build one complete student workflow using this same export contract:
+The original renderer checkpoint proposed one complete student workflow using this export contract:
 
 1. A student identifies themselves and creates one issue.
 2. They save an entry and attach an original image or code snapshot.

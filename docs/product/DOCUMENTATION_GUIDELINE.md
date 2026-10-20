@@ -4,7 +4,7 @@ Updated 14 October 2026. Active direction for the next workflow milestone; the i
 
 **Capture continuously, document meaningful dated steps regularly, and assemble the reviewed notebook on demand.** Keep an issue bank for ongoing investigations and an inbox for notes that have not yet been assigned. An issue can contribute several pieces of notebook writing before it is finished.
 
-The book has a stored outline of front matter, chapters, topics, writing sections and appendices. Each writing section has reusable LaTeX output. A build creates missing fragments, refreshes changed fragments, reuses unchanged ones and compiles them under that outline. New topics update the outline, cover as applicable, contents and navigation. See [modular notebook assembly](NOTEBOOK_ASSEMBLY.md) for the build contract.
+The book has a stored outline of front matter, chapters, topics, writing sections and appendices. Each writing section has reusable LaTeX output. A build creates missing fragments, refreshes changed fragments, reuses unchanged ones and compiles them under that outline. New topics update the outline, cover as applicable, contents and navigation. See [modular notebook assembly](../architecture/NOTEBOOK_ASSEMBLY.md) for the build contract.
 
 ## What the bank holds
 
@@ -64,7 +64,7 @@ For a season edition, start with all ready sections through the work cutoff, car
 
 Review material work in the bank that has no section, pending corrections and deferred writing. Resolve corrections affecting included claims, or describe their uncertainty in reviewed writing, before freezing a season edition. Do not silently carry a superseded claim forward. Record omissions and their reasons in the edition's coverage record. Duplicate or unrelated material may be excluded; failure or an unfinished outcome alone is not a reason to omit relevant engineering. A focused subsystem preview must be clearly named as a partial view.
 
-Use the stored chapter/topic outline as the primary reading order, preserving dated development within each topic. Add issue and chronological navigation into the same sections. A chronological export can use an alternate outline without copying the writing. The current rubric permits organization by sections; global chronology is not the only accepted structure. [Engineering Notebook Rubrics](https://library.globalrobotics.org/hc/en-us/articles/50475256149268-Engineering-Notebook-Rubrics), [archived rubric, page 1](audited-source/engineering-notebook-rubric-v2.0.pdf).
+Use the stored chapter/topic outline as the primary reading order, preserving dated development within each topic. Add issue and chronological navigation into the same sections. A chronological export can use an alternate outline without copying the writing. The current rubric permits organization by sections; global chronology is not the only accepted structure. [Engineering Notebook Rubrics](https://library.globalrobotics.org/hc/en-us/articles/50475256149268-Engineering-Notebook-Rubrics), [archived rubric, page 1](../../audited-source/engineering-notebook-rubric-v2.0.pdf).
 
 Assemble student-written summaries and applicable supporting records with the selected sections. Summaries point into the evidence; they do not replace it. Confirm the event's format and deadline before delivery. The current policy calls for separate summaries, while the dedicated summary instructions call for embedded pages in digital submissions. Retain both draft packaging options pending event instructions or authoritative clarification. Preserve the actual submitted summary versions and delivery record. [Judging Engineering Notebooks](https://library.globalrobotics.org/hc/en-us/articles/50473866288148-Judging-Engineering-Notebooks), [Student-Centered Policy](https://library.globalrobotics.org/hc/en-us/articles/51372675292820-Student-Centered-Policy), [summary instructions](https://library.globalrobotics.org/hc/en-us/articles/52162916563604-Season-Code-and-Credit-Summaries-for-Judging).
 
@@ -81,7 +81,7 @@ Fictional illustration, not ACM season evidence:
 
 Purdue SIGBots describes notebook entry pages with dates, categories and export statuses, organized through database filters and views. This supports separating organization from export. Its older formatting-score advice is not current judging authority. [Purdue Notion workflow](https://wiki.purduesigbots.com/judging/notion).
 
-The supplied reference analysis identifies dated, attributed development, alternatives, failures and retests across its assessed notebooks. Purdue's university example also groups work by topic. These are team examples, not a representative study of professional industry practice. The specific capture inbox, section review and frozen edition process here is our platform design. [Reference analysis](audited-source/notebook-standard/REFERENCE_ANALYSIS.md), [Purdue example release](https://wiki.purduesigbots.com/judging/resources/blrs2).
+The supplied reference analysis identifies dated, attributed development, alternatives, failures and retests across its assessed notebooks. Purdue's university example also groups work by topic. These are team examples, not a representative study of professional industry practice. The specific capture inbox, section review and frozen edition process here is our platform design. [Reference analysis](../../audited-source/notebook-standard/REFERENCE_ANALYSIS.md), [Purdue example release](https://wiki.purduesigbots.com/judging/resources/blrs2).
 
 Current judging guidance values evidence of trying, learning and changing direction, including confusing results. That supports selecting coherent engineering steps without removing their setbacks. [Judging Engineering Notebooks](https://library.globalrobotics.org/hc/en-us/articles/50473866288148-Judging-Engineering-Notebooks).
 
@@ -94,7 +94,7 @@ Current judging guidance values evidence of trying, learning and changing direct
 | Preview and fixed editions snapshot all current records. A separate reading PDF includes supplied syntheses. | A versioned book outline, explicit section selection, coverage review and cached LaTeX fragments, then one master compilation with navigation and event packaging. |
 | Self-declared identities and local TEST ONLY storage. | Authenticated student identities, team access, backup and restore before a real pilot. |
 
-The app stores supplied writing and does not call a model. Its AI-assisted draft label records origin; it does not authorize judged publication. The [API contract](workflow/API.md) describes implemented behavior. This guideline does not introduce new endpoints or change stored records.
+The app stores supplied writing and does not call a model. Its AI-assisted draft label records origin; it does not authorize judged publication. The [API contract](../../workflow/API.md) describes implemented behavior. This guideline does not introduce new endpoints or change stored records.
 
 ## Next implementation sequence
 
@@ -102,7 +102,7 @@ The app stores supplied writing and does not call a model. Its AI-assisted draft
 2. Add dated section records, selected source revisions, writers, related issues and version history. Retain existing syntheses as draft demonstrations; do not automatically turn them into ready sections.
 3. Add student review, readiness and questions about missing evidence. Track source corrections affecting a section separately from later work awaiting a new section.
 4. Add the versioned notebook outline, chapter/topic placement, edition scope, selection, cutoff and coverage review. Pin exact section revisions and dependencies; retain prior editions unchanged.
-5. Add cached section fragments and a master LaTeX assembler following [NOTEBOOK_ASSEMBLY.md](NOTEBOOK_ASSEMBLY.md). Rebuild cover metadata, dividers, contents, page numbers and links when book structure changes. Preserve separate and embedded draft summary packaging options and event history.
+5. Add cached section fragments and a master LaTeX assembler following [NOTEBOOK_ASSEMBLY.md](../architecture/NOTEBOOK_ASSEMBLY.md). Rebuild cover metadata, dividers, contents, page numbers and links when book structure changes. Preserve separate and embedded draft summary packaging options and event history.
 6. Test the complete local sequence with fictional material, then add identity and backup safeguards and run a small student pilot. Measure capture friction, writing time and whether readers can follow the development.
 
 Acceptance must exercise two students contributing to one investigation, an unassigned capture, a failed trial, multiple sections, an open issue with ready writing, a deferred section and a late correction. Build edition A, add later work and build edition B. Verify A remains unchanged, B retains the meaningful earlier development, excluded material is accounted for, and original sources remain reachable. Inspect the actual rendered pages and navigation, not only stored records.

@@ -4,7 +4,7 @@ This milestone connects student capture to the existing notebook renderer. It ru
 
 Use practice records here. The interface and generated PDFs are marked TEST ONLY; this is a workflow experiment before a real student pilot and event packaging decisions.
 
-The active [documentation guideline](../DOCUMENTATION_GUIDELINE.md) sets the next workflow: a capture inbox, an issue bank, independently stored student-written sections, review and on-demand notebook assembly. The [assembly design](../NOTEBOOK_ASSEMBLY.md) adds a stored chapter/topic outline and reusable LaTeX fragments, with cover, contents and page references resolved by a master compilation. This prototype still requires an issue for each entry, keeps one current synthesis per issue and exports all current records. Stored sections, review readiness, an editable outline and fragment caching remain to be built.
+The active [documentation guideline](../docs/product/DOCUMENTATION_GUIDELINE.md) sets the next workflow: a capture inbox, an issue bank, independently stored student-written sections, review and on-demand notebook assembly. The [assembly design](../docs/architecture/NOTEBOOK_ASSEMBLY.md) adds a stored chapter/topic outline and reusable LaTeX fragments, with cover, contents and page references resolved by a master compilation. This prototype still requires an issue for each entry, keeps one current synthesis per issue and exports all current records. Stored sections, review readiness, an editable outline and fragment caching remain to be built.
 
 ## Run locally
 
@@ -59,7 +59,7 @@ The owner clarified on 2026-10-13 that shared writing should use the team's firs
 
 Keep multiple dated sections under a continuing issue rather than endlessly rewriting one account. Later work adds another section; source corrections flag affected writing for revision. Selected sections appear once in a new edition, with failed attempts and uncertainty preserved. Earlier versions and fixed editions remain available. LaTeX is generated from those writing records.
 
-The [documentation guideline](../DOCUMENTATION_GUIDELINE.md) defines capture timing, writing, review and edition selection. The current synthesis editor does not yet implement that section model.
+The [documentation guideline](../docs/product/DOCUMENTATION_GUIDELINE.md) defines capture timing, writing, review and edition selection. The current synthesis editor does not yet implement that section model.
 
 When a synthesis exists, PDF builds also produce a readable `synthesis.pdf`, available through **Read PDF**. It contains the combined account, supporting-entry references and selected pictures, with a draft label and no internal record IDs. The original-entry PDF and source/manifest files remain under **Files and sources**. Each edition pins both the synthesis and the original entries at request time. Old editions retain their bytes. Unsynthesized issues and outdated syntheses are explicitly identified in the reading PDF.
 
@@ -71,7 +71,7 @@ Rendering runs in one local background worker. Completed artifacts survive resta
 
 The prototype does not yet collect coauthor lists within a single entry, issue state changes, external-source credit records, fabricated-part records or student-authored season/code summaries through the interface. Issue syntheses can combine entries from multiple students and name the source contributors. Accounts, team isolation, backup/restore, hosted storage and deployment are future milestones.
 
-See [API.md](API.md) for the request contract, [DESIGN.md](DESIGN.md) for the owner's interface brief, and the [test report](../WORKFLOW_PROTOTYPE_TEST_REPORT.md) for executed evidence.
+See [API.md](API.md) for the request contract, [DESIGN.md](DESIGN.md) for the owner's interface brief, and the [test report](../docs/reports/WORKFLOW_PROTOTYPE_TEST_REPORT.md) for executed evidence.
 
 ## Verify the workflow
 
@@ -83,6 +83,6 @@ PYTHONPATH=../notebook-renderer-poc/.deps:../notebook-renderer-poc:. python3 scr
 PYTHONPATH=../notebook-renderer-poc/.deps:../notebook-renderer-poc:. python3 scripts/test_synthesis_acceptance.py --output .test-output/synthesis-acceptance
 ```
 
-The acceptance runners start their own loopback servers and use the real compiler. Use a new output directory for each run. Set `NOTEBOOK_TECTONIC` if the compiler is not at the renderer's standard local path. The current storage suite passed 20 tests; the existing HTTP/compiler suite passed 13 checks and the synthesis suite passed four. The unchanged renderer's original suite passed 44 tests. See the [synthesis report](../SYNTHESIS_WORKFLOW_TEST_REPORT.md) for the executed reading-view checks.
+The acceptance runners start their own loopback servers and use the real compiler. Use a new output directory for each run. Set `NOTEBOOK_TECTONIC` if the compiler is not at the renderer's standard local path. The current storage suite passed 20 tests; the existing HTTP/compiler suite passed 13 checks and the synthesis suite passed four. The unchanged renderer's original suite passed 44 tests. See the [synthesis report](../docs/reports/SYNTHESIS_WORKFLOW_TEST_REPORT.md) for the executed reading-view checks.
 
 Saved examples are in [evidence/final-artifact-index.json](evidence/final-artifact-index.json). Each example contains its PDF, LaTeX, selected source bundle, raw capture requests, original assets, renderer snapshot and manifest. Earlier evidence is retained separately without changing its bytes. The reports may contain the original execution paths; the artifact indexes supply portable paths relative to `evidence/`.

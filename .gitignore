@@ -14,3 +14,8 @@ workflow/.venv/
 workflow/node_modules/
 .env
 .env.*
+
+# Per-contributor environments and exploratory output
+.venv/
+.local/
+.pytest_cache/

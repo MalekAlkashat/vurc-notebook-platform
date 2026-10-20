@@ -1,10 +1,10 @@
 # Notebook rendering prototype test report
 
-The first implementation milestone now runs locally: structured fictional entries generate LaTeX, navigable PDFs, separate summaries, preserved source bundles and frozen edition manifests. The tested prototype is available in [the project README](/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/README.md).
+The first implementation milestone now runs locally: structured fictional entries generate LaTeX, navigable PDFs, separate summaries, preserved source bundles and frozen edition manifests. The tested prototype is available in [the project README](../../notebook-renderer-poc/README.md).
 
 ## Automated results
 
-All 44 unit tests passed, with no skips, including formal JSON Schema validation. Eight end-to-end cases passed: A unchanged after B, frozen replacement rejection, independent snapshot rebuild, visible correction history, media and font tampering detection, both summary profiles and overlong-summary rejection. The saved A bundle rebuilt into a byte-identical PDF. [Executed acceptance results](/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/acceptance.json).
+All 44 unit tests passed, with no skips, including formal JSON Schema validation. Eight end-to-end cases passed: A unchanged after B, frozen replacement rejection, independent snapshot rebuild, visible correction history, media and font tampering detection, both summary profiles and overlong-summary rejection. The saved A bundle rebuilt into a byte-identical PDF. [Executed acceptance results](../../notebook-renderer-poc/artifacts/test-only/release-demo/acceptance.json).
 
 | Output | Result |
 | --- | --- |
@@ -19,7 +19,7 @@ The generated PDFs and the original fixture sources use explicit TEST ONLY label
 
 ## Page review
 
-The latest page-by-page review is recorded in [visual review evidence](/Users/morshu/Documents/Codex/2026-10-12/referenced-chatgpt-conversation-this-is-an/outputs/notebook-renderer-poc/artifacts/test-only/release-demo/visual-review.json). Earlier review found overly narrow contents-number spacing, a navigation anchor preceding the actual heading, and split heading/relationship metadata. Those issues were repaired before the final exports. Figures and captions are kept together, long tables repeat headers, source code wraps, and digital authors remain visible.
+The latest page-by-page review is recorded in [visual review evidence](../../notebook-renderer-poc/artifacts/test-only/release-demo/visual-review.json). Earlier review found overly narrow contents-number spacing, a navigation anchor preceding the actual heading, and split heading/relationship metadata. Those issues were repaired before the final exports. Figures and captions are kept together, long tables repeat headers, source code wraps, and digital authors remain visible.
 
 ## What to test with students next
 

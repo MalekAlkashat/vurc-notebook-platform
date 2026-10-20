@@ -1,6 +1,6 @@
 # Modular notebook assembly
 
-Target architecture, 14 October 2026. This extends the active [documentation guideline](DOCUMENTATION_GUIDELINE.md); persistent section fragments and an independent book outline remain to be implemented.
+Target architecture, 14 October 2026. This extends the active [documentation guideline](../product/DOCUMENTATION_GUIDELINE.md); persistent section fragments and an independent book outline remain to be implemented.
 
 **Store the writing in independent sections, store their arrangement in a book outline, and reuse validated LaTeX fragments when building the book.** Rebuilding the PDF can change page numbers and navigation while leaving existing writing unchanged.
 
@@ -117,4 +117,4 @@ Build the first assembly test with fictional student text and three small sectio
 7. Missing references, corrupt assets and compile failures leave the previous successful output intact.
 8. Edition A retains its exact source and PDF bytes after edition B is built.
 
-The existing [renderer contract](notebook-renderer-poc/CONTRACT.md) and [workflow API](workflow/API.md) remain descriptions of their current behavior. Implement this outline and cache as an extension, with an adapter for existing source records; do not relabel the current issue-wide synthesis as an implemented modular section system.
+The existing [renderer contract](../../notebook-renderer-poc/CONTRACT.md) and [workflow API](../../workflow/API.md) remain descriptions of their current behavior. Implement this outline and cache as an extension, with an adapter for existing source records; do not relabel the current issue-wide synthesis as an implemented modular section system.
