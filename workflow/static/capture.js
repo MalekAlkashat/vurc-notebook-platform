@@ -120,8 +120,10 @@ export function captureView(api) {
   form.onsubmit = async event => {
     event.preventDefault(); if (busy) return;
     if (!api.member()) {
-      $("quick-feedback").textContent = "Choose your name to sign this entry.";
-      if (api.state().members.length) $("member-select").focus(); else $("add-student").click();
+      $("quick-feedback").textContent = api.state().members.length
+        ? "Choose your name to sign this entry."
+        : "Ask the admin to add your name before saving.";
+      $("member-select").focus();
       return;
     }
     const member = api.member(), issue = api.issue(), date = $("quick-date").value;

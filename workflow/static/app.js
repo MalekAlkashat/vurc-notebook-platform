@@ -181,7 +181,7 @@ function indexRow(title, metadata, selected, action) {
 function renderIndexes() {
   const issues = $("issue-list");
   issues.replaceChildren();
-  if (!notebook.issues.length) issues.append(node("li", "No issues yet. Add a student, then create the question you are working on.", "empty"));
+  if (!notebook.issues.length) issues.append(node("li", "No issues yet. Create one when you have a question to investigate.", "empty"));
   const issueQuery = $("directory-search").value.trim().toLocaleLowerCase();
   const visibleIssues = notebook.issues.filter(issue => (issue.title + " " + issue.purpose).toLocaleLowerCase().includes(issueQuery));
   if (notebook.issues.length && !visibleIssues.length) issues.append(node("li", "No matching issues.", "empty"));
@@ -566,9 +566,8 @@ async function addStudent(event) {
   const form = $("student-form"); const display_name = $("student-name").value;
   formBusy(form, true); feedback(form.querySelector(".form-feedback"), "Saving student name…");
   try {
-    const member = await request("/api/members", { display_name });
-    selectedMember = member.member_id; rememberWriter(selectedMember);
-    $("student-dialog").close(); await refreshState(); status("Student name saved and selected for this local test.");
+    await request("/api/members", { display_name });
+    $("student-dialog").close(); await refreshState(); status("Student name added.");
   } catch (error) { feedback(form.querySelector(".form-feedback"), error.message, true); }
   finally { formBusy(form, false); }
 }
@@ -602,7 +601,7 @@ $("member-select").addEventListener("change", () => {
   if (!$("synthesis-panel").hidden) synthesis.render();
   if (selectedMember) status("Writer selected for this browser.");
 });
-$("add-student").addEventListener("click", () => { if (capture.busy()) return; $("student-form").reset(); feedback($("student-form").querySelector(".form-feedback"), ""); $("student-dialog").showModal(); });
+$("add-student").addEventListener("click", () => { if (!notebook.admin || capture.busy()) return; $("student-form").reset(); feedback($("student-form").querySelector(".form-feedback"), ""); $("student-dialog").showModal(); });
 $("cancel-student").addEventListener("click", () => $("student-dialog").close());
 $("student-form").addEventListener("submit", addStudent);
 function setBrowse(open) {

@@ -85,6 +85,8 @@ class Server:
                 if status == 200:
                     for endpoint in ("/api/previews", "/api/editions"):
                         self.json("POST", endpoint, {"member_id": "not-an-admin", "label": "Rejected"}, expected=403)
+                    self.json("POST", "/api/members", {"display_name": "Unauthorized name"}, expected=403)
+                    self.json("POST", "/api/captures", {"body": "Unsigned entry", "request_id": "unsigned"}, expected=400)
                     self.json("POST", "/api/admin/login", {**credentials, "password": "wrong"}, expected=401)
                     code, _, headers = self.request("POST", "/api/admin/login", credentials)
                     require(code == 200 and "httponly" in headers.get("set-cookie", "").lower(), "Admin session cookie missing")

@@ -34,11 +34,11 @@ Local records and uploads are excluded from Git. The default data directory is `
 
 ## Admin publishing
 
-Set `NOTEBOOK_ADMIN_USERNAME` and `NOTEBOOK_ADMIN_PASSWORD` in the server environment or in `workflow/.env` for `run_workflow.sh`. Keep the file private and outside Git. Publishing stays locked when either setting is missing. **Admin** opens the sign-in form. Signing in unlocks previews and fixed editions for eight hours, until sign-out or until the server restarts. A new admin sign-in replaces the previous admin session.
+Set `NOTEBOOK_ADMIN_USERNAME` and `NOTEBOOK_ADMIN_PASSWORD` in the server environment or in `workflow/.env` for `run_workflow.sh`. Keep the file private and outside Git. Publishing stays locked when either setting is missing. **Admin** opens the sign-in form. Signing in unlocks **Add student name**, previews, and fixed editions for eight hours, until sign-out or until the server restarts. A new admin sign-in replaces the previous admin session.
 
 ## Try the complete sequence
 
-1. Select your name or choose **Add name**. This browser remembers the writer using a first-party cookie for 180 days and local storage when available. Switch names in **Writing as** when sharing a device.
+1. Select your name in **Writing as** before saving. If your name is missing, ask an admin to add it. This browser remembers the writer using a first-party cookie for 180 days and local storage when available. Switch names in **Writing as** when sharing a device.
 2. Create an issue with the question or purpose being investigated.
 3. Under **New entry**, type part of an issue title or description into **File under**. Tap a match, or use the arrow keys and Enter. Escape restores the previous destination. For a new issue, select the create option to use your search as its title. Write your session notes, confirm the work date, and select any teammates and files. Use **Add photos or files** in **Attachments**. On phones, **Take photo** opens the rear camera when the browser supports camera capture. Caption photos and choose **Save entry**. Use **Inbox** for loose updates and file them under an issue later. In **Index**, expand **Search entries**. **Write entry** opens the detailed test or decision form.
 4. Read any evidence questions. A missing test detail or caption does not invent a value or silently rewrite the source.
