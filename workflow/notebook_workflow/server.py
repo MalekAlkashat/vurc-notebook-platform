@@ -222,7 +222,11 @@ class Handler(BaseHTTPRequestHandler):
             match = re.fullmatch(r"/api/captures/(" + ID + r")/file", path)
             if match:
                 return self._json(200, self.server.store.file_capture(match[1], data))
-            routes = {"/api/captures": self.server.store.capture,"/api/members": self.server.store.create_member, "/api/issues": self.server.store.create_issue,
+            if path == "/api/members":
+                if not self._is_admin():
+                    raise WorkflowError("Sign in as admin to add student names.", 403)
+                return self._json(201, self.server.store.create_member(data, raw))
+            routes = {"/api/captures": self.server.store.capture, "/api/issues": self.server.store.create_issue,
                       "/api/assets": self.server.store.create_asset, "/api/entries": self.server.store.create_entry}
             if path in routes:
                 return self._json(201, routes[path](data, raw))
