@@ -36,7 +36,7 @@ Local records and uploads are excluded from Git. The default data directory is `
 
 1. Select your name or choose **Add name**. This browser remembers the writer using a first-party cookie for 180 days and local storage when available. Switch names in **Writing as** when sharing a device.
 2. Create an issue with the question or purpose being investigated.
-3. Under **New entry**, choose **File under** and write what happened, confirm its work date, and select any teammates and files. Caption photos and choose **Save entry**. Use **Inbox** for loose updates and file them under an issue later. Under **Search entries**, **Write entry** opens the detailed test or decision form.
+3. Under **New entry**, type part of an issue title or description into **File under**. Tap a match, or use the arrow keys and Enter. Escape restores the previous destination. For a new issue, select the create option to use your search as its title. Write your session notes, confirm the work date, and select any teammates and files. Caption photos and choose **Save entry**. Use **Inbox** for loose updates and file them under an issue later. In **Browse**, expand **Search entries**. **Write entry** opens the detailed test or decision form.
 4. Read any evidence questions. A missing test detail or caption does not invent a value or silently rewrite the source.
 5. Open **Publish** and request a PDF preview and open the resulting draft. A preview does not add a fixed edition to the edition history.
 6. Create a named edition. Its source revision selections are pinned when you request it.

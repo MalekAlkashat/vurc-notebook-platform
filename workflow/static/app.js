@@ -25,7 +25,7 @@ const synthesis = synthesisView({ notebook: () => notebook, issue: () => selecte
   member: () => selectedMember, request, refresh: refreshState, status, chooseEntry });
 
 const capture = captureView({state: () => notebook, issue: () => selectedIssue, member: () => selectedMember,
-  request, refresh: refreshState, status, open: chooseEntry, base64: fileBase64});
+  request, refresh: refreshState, status, open: chooseEntry, chooseIssue, createIssue: openIssueForm, base64: fileBase64});
 
 function readWriter() {
   try {
@@ -180,7 +180,10 @@ function renderIndexes() {
   const issues = $("issue-list");
   issues.replaceChildren();
   if (!notebook.issues.length) issues.append(node("li", "No issues yet. Add a student, then create the question you are working on.", "empty"));
-  for (const issue of notebook.issues) {
+  const issueQuery = $("directory-search").value.trim().toLocaleLowerCase();
+  const visibleIssues = notebook.issues.filter(issue => (issue.title + " " + issue.purpose).toLocaleLowerCase().includes(issueQuery));
+  if (notebook.issues.length && !visibleIssues.length) issues.append(node("li", "No matching issues.", "empty"));
+  for (const issue of visibleIssues) {
     const count = issue.entry_count ?? notebook.entries.filter((entry) => entry.primary_issue === issue.issue_id).length;
     issues.append(indexRow(issue.title, `${issue.state || "open"} · ${count} ${count === 1 ? "entry" : "entries"}`, issue.issue_id === selectedIssue, () => {
       chooseIssue(issue.issue_id);
@@ -208,6 +211,7 @@ function renderIssueContext() {
 function chooseIssue(id) {
   if (capture.busy()) return;
   if ($("capture-panel").hidden && !discardEditor()) return;
+  publicationView(false);
   selectedIssue = id; selectedEntry = null; correctingEntry = null;
   $("entry-form").hidden = true;
   $("entry-detail").hidden = true;
@@ -230,6 +234,8 @@ function showSynthesis() {
 
 function chooseEntry(id) {
   if (!discardEditor()) return;
+  setBrowse(false);
+  publicationView(false);
   selectedEntry = id;
   const entry = notebook.entries.find((record) => record.entry_id === id);
   if (entry) selectedIssue = entry.primary_issue;
@@ -355,6 +361,8 @@ function dateMode() {
 
 function openEditor(entry = null) {
   if (!memberRequired() || !selectedIssue || !discardEditor()) return;
+  setBrowse(false);
+  publicationView(false);
   const form = $("entry-form"); form.reset();
   correctingEntry = entry;
   attachedAssets = [...(entry?.assets || [])];
@@ -598,22 +606,23 @@ $("add-student").addEventListener("click", () => { if (capture.busy()) return; $
 $("cancel-student").addEventListener("click", () => $("student-dialog").close());
 $("student-form").addEventListener("submit", addStudent);
 function setBrowse(open) {
-  $("browse-toggle").setAttribute("aria-expanded", String(open));
+  const directory = $("issue-directory");
+  if (open && !directory.open) directory.showModal();
+  if (!open && directory.open) directory.close();
 }
-$("browse-toggle").onclick = () => setBrowse($("browse-toggle").getAttribute("aria-expanded") !== "true");
-$("quick-destination").onchange = event => {
-  if (event.target.value === "create-issue") {
-    event.target.value = selectedIssue || "";
-    setBrowse(true);
-    $("new-issue").click();
-    return;
-  }
-  chooseIssue(event.target.value || null);
-};
-$("new-issue").addEventListener("click", () => {
-  if (!memberRequired()) return;
-  $("issue-form").hidden = false; $("issue-form").reset(); feedback($("issue-form").querySelector(".form-feedback"), ""); $("issue-title").focus();
-});
+$("browse-toggle").onclick = () => { setBrowse(true); $("directory-search").focus(); };
+$("close-directory").onclick = () => setBrowse(false);
+$("directory-search").oninput = renderIndexes;
+function openIssueForm(title = "") {
+  if (!selectedMember) { setBrowse(false); memberRequired(); return; }
+  setBrowse(true);
+  const form = $("issue-form");
+  form.reset(); form.hidden = false;
+  $("issue-title").value = title;
+  feedback(form.querySelector(".form-feedback"), "");
+  $("issue-title").focus();
+}
+$("new-issue").onclick = () => openIssueForm();
 $("cancel-issue").addEventListener("click", () => { $("issue-form").hidden = true; $("new-issue").focus(); });
 $("issue-form").addEventListener("submit", addIssue);
 $("new-entry").addEventListener("click", () => openEditor());
@@ -646,7 +655,10 @@ function publicationView(active) {
   $("updates-view").setAttribute("aria-pressed", String(!active));
   $("notebook-view").setAttribute("aria-pressed", String(active));
 }
-$("updates-view").onclick = () => publicationView(false);
+$("updates-view").onclick = () => {
+  publicationView(false);
+  if ($("capture-panel").hidden) chooseIssue(selectedIssue);
+};
 $("notebook-view").onclick = () => publicationView(true);
 $("preview-notebook").addEventListener("click", requestPreview);
 $("create-edition").addEventListener("click", () => { if (!memberRequired()) return; $("edition-form").reset(); feedback($("edition-form").querySelector(".form-feedback"), ""); $("edition-dialog").showModal(); });

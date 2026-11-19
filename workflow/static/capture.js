@@ -1,10 +1,17 @@
 import {element, renderEntryWriting, renderGallery} from "./presentation.js";
 
+import { issuePicker } from "./issue-picker.js";
+
 export function captureView(api) {
   const $ = id => document.getElementById(id);
   const form = $("quick-form");
   let files = [], dirty = false, busy = false, requestId;
+  const placement = issuePicker($("placement"), {
+    id: "quick-destination", label: "File under", issues: () => api.state().issues, allowInbox: true,
+    choose: issue => api.chooseIssue(issue?.issue_id || null), create: api.createIssue
+  });
   function reset() {
+    placement.setCurrent(null);
     files.forEach(item => { if (item.url) URL.revokeObjectURL(item.url); });
     files = []; dirty = false; requestId = crypto.randomUUID(); form.reset();
     $("quick-previews").replaceChildren();
@@ -19,13 +26,10 @@ export function captureView(api) {
   function render() {
     const state = api.state(), issue = state.issues.find(item => item.issue_id === api.issue());
     $("capture-panel").hidden = false;
-    $("capture-heading").textContent = issue?.title || "Inbox";
-    $("capture-purpose").textContent = issue?.purpose || "Entries waiting for an issue.";
-    const destination = $("quick-destination");
-    destination.replaceChildren(new Option("Inbox · file later", ""));
-    for (const item of state.issues) destination.add(new Option(item.title, item.issue_id));
-    destination.add(new Option("+ Create an issue", "create-issue"));
-    destination.value = issue?.issue_id || "";
+    const recent = !issue && !state.inbox.length;
+    $("capture-heading").textContent = issue?.title || (recent ? "Recent entries" : "Inbox");
+    $("capture-purpose").textContent = issue?.purpose || (recent ? "" : "Choose an issue for each of these entries.");
+    placement.sync(issue);
     $("capture-synthesis").hidden = !issue;
     const memberName = id => state.members.find(item => item.member_id === id)?.display_name || "Unknown student";
     $("quick-writer").textContent = api.member() ? "Writing as " + memberName(api.member()) : "Choose your name to sign";
@@ -39,37 +43,44 @@ export function captureView(api) {
     }
     if (!people.childElementCount) people.textContent = "No other students added.";
     const list = $("timeline"); list.replaceChildren();
-    const records = issue ? state.entries.filter(entry => entry.primary_issue === issue.issue_id) : [...state.inbox];
+    const records = issue ? state.entries.filter(entry => entry.primary_issue === issue.issue_id) : [...(recent ? state.entries : state.inbox)];
     records.sort((a,b) => (b.work_time.start || "").localeCompare(a.work_time.start || "") || b.submitted_at.localeCompare(a.submitted_at));
-    for (const record of records) {
+    for (const record of recent ? records.slice(0, 5) : records) {
       const article = element("article"), body = element("div"), gallery = element("div",undefined,"figure-gallery");
       const names = record.authors.map(memberName).join(", ");
       const others = (record.contributors || []).map(memberName).join(", ");
-      article.append(element("h3", [record.work_time.start || record.work_time.reported_label, names, others && "with " + others].filter(Boolean).join(" · ")));
+      const date = record.work_time.start;
+      const dateLabel = date ? new Intl.DateTimeFormat(undefined, {day:"numeric", month:"short", year:"numeric"}).format(new Date(date + "T12:00:00")) : record.work_time.reported_label;
+      article.append(element("p", [dateLabel, names, others && "with " + others].filter(Boolean).join(" · "), "entry-byline"));
+      if (recent) article.append(element("h3", state.issues.find(item => item.issue_id === record.primary_issue)?.title || record.title));
       renderEntryWriting(body, record.body); article.append(body);
       const assets = record.assets.map(id => state.assets.find(asset => asset.asset_id === id)).filter(Boolean);
       renderGallery(gallery,assets,state.assets); article.append(gallery);
       for (const asset of assets.filter(item => !item.mime_type.startsWith("image/"))) {
         const link = element("a", asset.caption || asset.filename); link.href = asset.url; article.append(link,element("br"));
       }
-      if (issue) {
+      if (issue || recent) {
         const button = element("button","Entry details","quiet"); button.onclick = () => api.open(record.entry_id); article.append(button);
       } else if (state.issues.length) {
-        const select = element("select"); select.setAttribute("aria-label","Destination issue");
-        select.add(new Option("Choose issue",""));
-        for (const item of state.issues) select.add(new Option(item.title,item.issue_id));
-        const button = element("button","File under issue"); button.disabled = true;
-        select.onchange = () => { button.disabled = !select.value || !api.member(); };
+        const controls = element("div", undefined, "filing-controls");
+        const host = element("div"), button = element("button", "File entry");
+        button.disabled = true;
+        let selected;
+        const picker = issuePicker(host, {id:"file-" + record.request_id, label:"Destination issue", issues:() => state.issues,
+          choose: item => { selected = item; button.disabled = !api.member(); }});
         button.onclick = async () => {
+          if (!selected || !picker.valid()) return;
           button.disabled = true;
-          try { await api.request("/api/captures/" + record.request_id + "/file",{member_id:api.member(),primary_issue:select.value}); await api.refresh(); }
-          catch(error) { api.status(error.message,true); button.disabled = false; }
+          try {
+            await api.request("/api/captures/" + record.request_id + "/file",{member_id:api.member(),primary_issue:selected.issue_id});
+            await api.refresh();
+          } catch(error) { api.status(error.message,true); button.disabled = false; }
         };
-        article.append(select,button);
+        controls.append(host,button); article.append(controls);
       }
       list.append(article);
     }
-    if (!records.length) list.append(element("p",issue ? "No updates for this issue yet." : "Your unfiled entries will appear here.","empty"));
+    if (!records.length) list.append(element("p",issue ? "No updates for this issue yet." : "Save your first entry to start the log.","empty"));
   }
   function previews() {
     const area = $("quick-previews"); area.replaceChildren();
@@ -85,7 +96,7 @@ export function captureView(api) {
       row.append(label,remove); area.append(row);
     }
   }
-  form.oninput = () => { dirty = true; };
+  form.oninput = event => { if (event.target.id !== "quick-destination") dirty = true; };
   $("quick-files").onchange = event => {
     const chosen = [...event.target.files]; event.target.value = "";
     if (chosen.some(file => file.size > 10*1024*1024) || chosen.length + files.length > 30) {

@@ -17,7 +17,7 @@ ARTIFACTS = {"notebook.pdf": "application/pdf", "notebook.tex": "text/plain; cha
 ARTIFACTS.update({"synthesis.pdf": "application/pdf", "syntheses.json": "application/json; charset=utf-8"})
 ID = r"[A-Za-z0-9_.:-]+"
 STATIC = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "/styles.css": "styles.css", "/style.css": "style.css"}
-STATIC.update({"/presentation.js": "presentation.js", "/synthesis.js": "synthesis.js", "/capture.js": "capture.js"})
+STATIC.update({"/presentation.js": "presentation.js", "/synthesis.js": "synthesis.js", "/capture.js": "capture.js", "/issue-picker.js": "issue-picker.js"})
 
 
 class WorkflowServer(ThreadingHTTPServer):
