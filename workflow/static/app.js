@@ -655,10 +655,16 @@ function publicationView(active) {
   $("updates-view").setAttribute("aria-pressed", String(!active));
   $("notebook-view").setAttribute("aria-pressed", String(active));
 }
-$("updates-view").onclick = () => {
+function returnToWriting() {
   publicationView(false);
-  if ($("capture-panel").hidden) chooseIssue(selectedIssue);
-};
+  if ($("capture-panel").hidden) {
+    chooseIssue(capture.destination());
+    if (!$("capture-panel").hidden) $("quick-note").focus();
+  }
+}
+$("updates-view").onclick = returnToWriting;
+$("back-to-draft").onclick = returnToWriting;
+$("summary-back").onclick = returnToWriting;
 $("notebook-view").onclick = () => {
   if (notebook.admin) { publicationView(true); return; }
   const form = $("admin-form");
