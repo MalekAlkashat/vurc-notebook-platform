@@ -14,7 +14,7 @@ export function captureView(api) {
     placement.setCurrent(null);
     files.forEach(item => { if (item.url) URL.revokeObjectURL(item.url); });
     files = []; dirty = false; requestId = crypto.randomUUID(); form.reset();
-    $("quick-previews").replaceChildren();
+    previews();
     $("quick-feedback").textContent = "";
     const now = new Date();
     $("quick-date").value = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
@@ -92,6 +92,7 @@ export function captureView(api) {
   }
   function previews() {
     const area = $("quick-previews"); area.replaceChildren();
+    $("attachment-count").textContent = files.length ? `${files.length} selected` : "";
     for (const item of files) {
       const row = element("div",undefined,"quick-file");
       if (item.url) { const img = element("img"); img.src = item.url; img.alt = item.file.name; row.append(img); }
