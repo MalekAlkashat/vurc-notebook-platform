@@ -2,16 +2,22 @@
 
 import json
 import mimetypes
+import os
+import secrets
+import threading
+import time
+from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
-from .common import WorkflowError, json_bytes
+from .common import WorkflowError, json_bytes, text
 from .jobs import RenderWorker, runtime_ready
 from .store import Store
 from . import synthesis
 
+ADMIN_SESSION_SECONDS = 8 * 60 * 60
 MAX_REQUEST_BYTES = 15 * 1024 * 1024
 ARTIFACTS = {"notebook.pdf": "application/pdf", "notebook.tex": "text/plain; charset=utf-8", "manifest.json": "application/json; charset=utf-8", "source-bundle.json": "application/json; charset=utf-8", "verification.json": "application/json; charset=utf-8"}
 ARTIFACTS.update({"synthesis.pdf": "application/pdf", "syntheses.json": "application/json; charset=utf-8"})
@@ -27,6 +33,10 @@ class WorkflowServer(ThreadingHTTPServer):
     def __init__(self, address, data_dir, static_dir=None):
         if address[0] != "127.0.0.1":
             raise ValueError("This prototype can bind only to 127.0.0.1.")
+        self.admin_username = os.environ.get("NOTEBOOK_ADMIN_USERNAME", "")
+        self.admin_password = os.environ.get("NOTEBOOK_ADMIN_PASSWORD", "")
+        self.admin_session = ("", 0)
+        self.admin_lock = threading.Lock()
         self.store = Store(data_dir)
         self.static_dir = Path(static_dir or Path(__file__).resolve().parents[1] / "static").resolve()
         self.worker = RenderWorker(self.store)
@@ -61,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
             if media_type != "application/json":
                 raise WorkflowError("Save requests must use JSON.", 415)
 
-    def _send(self, status, content, mime, *, download_name=None):
+    def _send(self, status, content, mime, *, download_name=None, cookie=None):
         self.send_response(status)
         self.send_header("Content-Type", mime)
         self.send_header("Content-Length", str(len(content)))
@@ -71,11 +81,44 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' blob: data:; script-src 'self'; style-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
         if download_name:
             self.send_header("Content-Disposition", 'attachment; filename="' + download_name + '"')
+        if cookie:
+            self.send_header("Set-Cookie", cookie)
         self.end_headers()
         self.wfile.write(content)
 
-    def _json(self, status, value):
-        self._send(status, json_bytes(value), "application/json; charset=utf-8")
+    def _json(self, status, value, *, cookie=None):
+        self._send(status, json_bytes(value), "application/json; charset=utf-8", cookie=cookie)
+
+    def _admin_cookie_name(self):
+        return f"notebook_admin_{self.server.server_address[1]}"
+
+    def _admin_cookie(self, token, max_age):
+        return f"{self._admin_cookie_name()}={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={max_age}"
+
+    def _is_admin(self):
+        try:
+            cookie = SimpleCookie(self.headers.get("Cookie", ""))
+        except CookieError:
+            return False
+        candidate = cookie.get(self._admin_cookie_name())
+        token, expiry = self.server.admin_session
+        return bool(candidate and expiry > time.monotonic()
+                    and secrets.compare_digest(candidate.value.encode(), token.encode()))
+
+    def _admin_login(self, data):
+        username = text(data, "username", required=True, max_length=200)
+        password = text(data, "password", required=True, max_length=1024)
+        if not self.server.admin_username or not self.server.admin_password:
+            raise WorkflowError("Admin publishing credentials have not been configured.", 503)
+        user_matches = secrets.compare_digest(username.encode(), self.server.admin_username.encode())
+        password_matches = secrets.compare_digest(password.encode(), self.server.admin_password.encode())
+        if not (user_matches and password_matches):
+            raise WorkflowError("Incorrect admin username or password.", 401)
+        token = secrets.token_urlsafe(32)
+        with self.server.admin_lock:
+            self.server.admin_session = (token, time.monotonic() + ADMIN_SESSION_SECONDS)
+        return self._json(200, {"admin": True}, cookie=self._admin_cookie(token, ADMIN_SESSION_SECONDS))
+
 
     def _path(self):
         path = unquote(urlsplit(self.path).path)
@@ -90,7 +133,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/agent-index":
                 return self._json(200, self.server.store.agent_index())
             if path == "/api/state":
-                return self._json(200, self.server.store.state(runtime_ready()))
+                return self._json(200, {**self.server.store.state(runtime_ready()), "admin": self._is_admin()})
             match = re.fullmatch(r"/api/issues/(" + ID + r")/synthesis-history", path)
             if match:
                 return self._json(200, synthesis.history(self.server.store, match[1]))
@@ -167,6 +210,13 @@ class Handler(BaseHTTPRequestHandler):
             self._guard(mutation=True)
             path = self._path()
             data, raw = self._read_json()
+            if path == "/api/admin/login":
+                return self._admin_login(data)
+            if path == "/api/admin/logout":
+                with self.server.admin_lock:
+                    if self._is_admin():
+                        self.server.admin_session = ("", 0)
+                return self._json(200, {"admin": False}, cookie=self._admin_cookie("", 0))
             if path == "/api/syntheses":
                 return self._json(201, synthesis.save(self.server.store, data, raw))
             match = re.fullmatch(r"/api/captures/(" + ID + r")/file", path)
@@ -180,8 +230,10 @@ class Handler(BaseHTTPRequestHandler):
             if match:
                 return self._json(201, self.server.store.correct_entry(match[1], data, raw))
             if path in {"/api/previews", "/api/editions"}:
+                if not self._is_admin():
+                    raise WorkflowError("Sign in as admin to publish.", 403)
                 kind = "preview" if path == "/api/previews" else "edition"
-                result = self.server.store.create_job(kind, data, raw)
+                result = self.server.store.create_job(kind, data, raw, administrator=self.server.admin_username)
                 self.server.worker.notify()
                 return self._json(202, result)
             raise WorkflowError("This save action was not found.", 404)

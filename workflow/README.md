@@ -32,13 +32,17 @@ An alternate port/data directory can be supplied:
 
 Local records and uploads are excluded from Git. The default data directory is `workflow/.data/`. Keep that directory if you want to retain your practice work between runs.
 
+## Admin publishing
+
+Set `NOTEBOOK_ADMIN_USERNAME` and `NOTEBOOK_ADMIN_PASSWORD` in the server environment or in `workflow/.env` for `run_workflow.sh`. Keep the file private and outside Git. Publishing stays locked when either setting is missing. **Admin** opens the sign-in form. Signing in unlocks previews and fixed editions for eight hours, until sign-out or until the server restarts. A new admin sign-in replaces the previous admin session.
+
 ## Try the complete sequence
 
 1. Select your name or choose **Add name**. This browser remembers the writer using a first-party cookie for 180 days and local storage when available. Switch names in **Writing as** when sharing a device.
 2. Create an issue with the question or purpose being investigated.
 3. Under **New entry**, type part of an issue title or description into **File under**. Tap a match, or use the arrow keys and Enter. Escape restores the previous destination. For a new issue, select the create option to use your search as its title. Write your session notes, confirm the work date, and select any teammates and files. On phones, **Take photo** opens the rear camera when the browser supports camera capture. Caption photos and choose **Save entry**. Use **Inbox** for loose updates and file them under an issue later. In **Browse**, expand **Search entries**. **Write entry** opens the detailed test or decision form.
 4. Read any evidence questions. A missing test detail or caption does not invent a value or silently rewrite the source.
-5. Open **Publish** and request a PDF preview and open the resulting draft. A preview does not add a fixed edition to the edition history.
+5. Open **Admin**, sign in, and request a PDF preview and open the resulting draft. A preview does not add a fixed edition to the edition history.
 6. Create a named edition. Its source revision selections are pinned when you request it.
 7. Open the saved entry, begin a correction, give the reason and save a new revision.
 8. Create another edition. Open both PDFs and the source history to compare them.

@@ -11,7 +11,7 @@
   <a class="skip-link" href="#workspace">Skip to notebook workspace</a>
   <header class="topbar">
     <div class="product"><h1>Engineering notebook</h1></div>
-    <nav class="view-nav" aria-label="Notebook views"><button id="updates-view" aria-pressed="true">Write</button><button id="browse-toggle" type="button" aria-haspopup="dialog">Browse</button><button id="notebook-view" aria-pressed="false">Publish</button></nav>
+    <nav class="view-nav" aria-label="Notebook views"><button id="updates-view" aria-pressed="true">Write</button><button id="browse-toggle" type="button" aria-haspopup="dialog">Browse</button><button id="notebook-view" aria-pressed="false">Admin</button></nav>
     <div class="identity-controls"><label for="member-select">Writing as</label><select id="member-select"><option value="">Choose your name</option></select><button id="add-student" type="button">Add name</button></div>
   </header>
   <div id="global-status" class="global-status" role="status" aria-live="polite"></div>
@@ -41,7 +41,18 @@
         <form id="quick-form">
           <div class="sheet-heading"><h2 class="compose-title">New entry</h2><label class="date-control">Work date<input type="date" id="quick-date" title="Clear if unknown"></label></div>
           <div class="entry-routing"><label for="quick-destination">File under</label><div id="placement"></div></div>
-          <label for="quick-note" class="note-label">Session notes</label>
+          <div class="note-heading">
+            <label for="quick-note" class="note-label">Session notes</label>
+            <details class="entry-prompts"><summary>Writing prompts</summary>
+              <ul>
+                <li>What were we trying to find out or fix?</li>
+                <li>What did we try or change, and why?</li>
+                <li>What happened? What did we see or measure?</li>
+                <li>What surprised us or still needs an answer?</li>
+                <li>What should we try next?</li>
+              </ul>
+            </details>
+          </div>
           <textarea id="quick-note" rows="5" required placeholder="What happened in the workshop?"></textarea>
           <div class="quick-tools"><label class="file-picker"><span aria-hidden="true">＋</span> Photos &amp; files<input type="file" id="quick-files" multiple accept="image/png,image/jpeg,.heic,.heif,.step,.stp,.stl,.3mf,.iges,.igs,.dxf,.dwg,.txt,.md,.py,.cpp,.h,.csv,.ino,.js,.json,.c,.hpp,.ts,.yaml,.yml,.tex,.rs,.java"></label>
           <label class="file-picker camera-picker">Take photo<input type="file" id="quick-camera" accept="image/*" capture="environment"></label>
@@ -105,10 +116,19 @@
       <section id="evidence-feedback" class="evidence-feedback" hidden aria-live="polite"><h3>Evidence questions</h3><p>Your entry was saved. These questions flag missing supporting details; they do not judge the engineering work.</p><ul id="evidence-list"></ul></section>
     </main>
   </div>
+  <dialog id="admin-dialog" aria-labelledby="admin-title">
+    <form id="admin-form">
+      <h2 id="admin-title">Admin sign-in</h2>
+      <label for="admin-username">Username</label><input id="admin-username" autocomplete="username" required maxlength="200">
+      <label for="admin-password">Password</label><input id="admin-password" type="password" autocomplete="current-password" required maxlength="1024">
+      <div class="form-actions"><button class="primary">Sign in</button><button type="button" id="cancel-admin">Cancel</button></div>
+      <p class="form-feedback" role="status"></p>
+    </form>
+  </dialog>
   <div id="publication" hidden>
   <div class="publish-bar">
     <p id="notebook-count">Loading notebook…</p>
-    <div class="toolbar-actions"><button id="preview-notebook" type="button" disabled>Preview current PDF</button><button id="create-edition" type="button" disabled>Create fixed edition</button></div>
+    <div class="toolbar-actions"><button id="admin-logout" type="button" class="quiet">Sign out</button><button id="preview-notebook" type="button" disabled>Preview current PDF</button><button id="create-edition" type="button" disabled>Create fixed edition</button></div>
   </div>
   <section class="edition-section" aria-labelledby="edition-title"><div class="section-heading"><div><p class="overline">Publication record</p><h2 id="edition-title">Fixed editions</h2></div><p class="field-help">New entries and corrections go into the next edition.</p></div><ul id="edition-list" class="edition-list"><li class="empty">Loading editions…</li></ul></section>
   </div>

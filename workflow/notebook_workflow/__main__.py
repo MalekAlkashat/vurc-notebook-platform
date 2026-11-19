@@ -17,7 +17,7 @@ def main():
     server = WorkflowServer(("127.0.0.1", args.port), args.data_dir)
     port = server.server_address[1]
     print(f"TEST ONLY notebook workbench: http://127.0.0.1:{port}", flush=True)
-    print("Self-declared student names; no authentication. Keep this server on your own computer.", flush=True)
+    print("Students select their own names. Publishing requires admin sign-in.", flush=True)
     try:
         server.serve_forever(poll_interval=0.2)
     except KeyboardInterrupt:

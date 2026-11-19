@@ -112,8 +112,9 @@ function receivedDate(value) {
 
 function updateAvailability() {
   const writerReady = Boolean(selectedMember);
-  const canBuild = writerReady && notebook.entries.length > 0 && notebook.runtime_ready;
+  const canBuild = notebook.admin && notebook.entries.length > 0 && notebook.runtime_ready;
   $("new-entry").disabled = !writerReady || !selectedIssue;
+  $("notebook-view").textContent = notebook.admin ? "Publish" : "Admin";
   $("preview-notebook").disabled = !canBuild;
   $("create-edition").disabled = !canBuild;
   $("save-entry").disabled = uploading;
@@ -132,6 +133,7 @@ async function refreshState(initial = false) {
     if (initial) rememberWriter(selectedMember);
     if (selectedEntry && !notebook.entries.some((entry) => entry.entry_id === selectedEntry)) selectedEntry = null;
     renderMembers(); renderIndexes(); renderEditions(); updateAvailability();
+    if (!notebook.admin && !$("publication").hidden) publicationView(false);
     $("notebook-count").textContent = `${notebook.issues.length} ${notebook.issues.length === 1 ? "issue" : "issues"} · ${notebook.entries.length} ${notebook.entries.length === 1 ? "entry" : "entries"} in the current notebook`;
     if (!notebook.runtime_ready) status("Writing and saving are available. PDF building needs the local renderer runtime to be set up.");
     if (initial) {
@@ -542,20 +544,18 @@ async function pollJob(id) {
 }
 
 async function requestPreview() {
-  if (!memberRequired()) return;
   $("preview-notebook").disabled = true; status("Requesting a preview of the current source revisions…");
-  try { const job = await request("/api/previews", { member_id: selectedMember }); watchJob(job); status(""); }
+  try { const job = await request("/api/previews", {}); watchJob(job); status(""); }
   catch (error) { status(error.message, true); }
   finally { updateAvailability(); }
 }
 
 async function createEdition(event) {
   event.preventDefault();
-  if (!memberRequired()) return;
   const form = $("edition-form"); const label = $("edition-label").value;
   formBusy(form, true); feedback(form.querySelector(".form-feedback"), "Capturing source revisions…");
   try {
-    const job = await request("/api/editions", { member_id: selectedMember, label });
+    const job = await request("/api/editions", { label });
     $("edition-dialog").close(); watchJob(job); await refreshState(); status("");
   } catch (error) { feedback(form.querySelector(".form-feedback"), error.message, true); }
   finally { formBusy(form, false); }
@@ -659,9 +659,34 @@ $("updates-view").onclick = () => {
   publicationView(false);
   if ($("capture-panel").hidden) chooseIssue(selectedIssue);
 };
-$("notebook-view").onclick = () => publicationView(true);
+$("notebook-view").onclick = () => {
+  if (notebook.admin) { publicationView(true); return; }
+  const form = $("admin-form");
+  form.reset(); feedback(form.querySelector(".form-feedback"), "");
+  $("admin-dialog").showModal();
+};
+$("cancel-admin").onclick = () => $("admin-dialog").close();
+$("admin-form").onsubmit = async event => {
+  event.preventDefault();
+  const form = $("admin-form");
+  const username = $("admin-username").value, password = $("admin-password").value;
+  formBusy(form, true);
+  try {
+    await request("/api/admin/login", { username, password });
+    $("admin-dialog").close();
+    if (await refreshState() && notebook.admin) publicationView(true);
+  } catch (error) { feedback(form.querySelector(".form-feedback"), error.message, true); }
+  finally { $("admin-password").value = ""; formBusy(form, false); }
+};
+$("admin-logout").onclick = async () => {
+  try {
+    await request("/api/admin/logout", {});
+    notebook.admin = false;
+    publicationView(false); updateAvailability();
+  } catch (error) { status(error.message, true); }
+};
 $("preview-notebook").addEventListener("click", requestPreview);
-$("create-edition").addEventListener("click", () => { if (!memberRequired()) return; $("edition-form").reset(); feedback($("edition-form").querySelector(".form-feedback"), ""); $("edition-dialog").showModal(); });
+$("create-edition").addEventListener("click", () => { if (!notebook.admin) return; $("edition-form").reset(); feedback($("edition-form").querySelector(".form-feedback"), ""); $("edition-dialog").showModal(); });
 $("cancel-edition").addEventListener("click", () => $("edition-dialog").close());
 $("edition-form").addEventListener("submit", createEdition);
 $("dismiss-job").addEventListener("click", () => { activeJobId = null; clearTimeout(jobTimer); $("job-panel").hidden = true; });

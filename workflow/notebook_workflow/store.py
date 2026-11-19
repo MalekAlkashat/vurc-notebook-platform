@@ -346,12 +346,12 @@ class Store:
             for issue in state["issues"]
         ], "inbox": inbox}
 
-    def create_job(self, kind, data, raw=None):
+    def create_job(self, kind, data, raw=None, *, administrator=None):
         if kind not in {"preview", "edition"}:
             raise WorkflowError("Unknown rendering request.")
         label = text(data, "label", required=True, max_length=200) if kind == "edition" else "Notebook preview"
         with self.connection() as db:
-            member = self._member(db, data)
+            member = f"admin:{administrator}" if administrator else self._member(db, data)
             bundle = self._bundle(db)
             if not bundle["entries"]:
                 raise WorkflowError("Save an entry before generating a notebook.")

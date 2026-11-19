@@ -390,3 +390,14 @@ body { background:var(--surface); }
   .quick-tools .file-picker, .quick-tools summary, #quick-save { min-height:44px; }
   .quick-file input, #quick-date, .identity-controls select { font-size:16px; }
 }
+
+.note-heading { margin:22px 0 6px; }
+.note-heading .note-label { float:left; margin:0; }
+.entry-prompts { text-align:right; font-size:13px; }
+.entry-prompts summary { cursor:pointer; color:var(--accent); font-weight:600; }
+.entry-prompts ul { clear:both; text-align:left; margin:10px 0; padding:8px 12px 8px 28px; background:var(--accent-soft); }
+.entry-prompts li + li { margin-top:4px; }
+#admin-form input { margin-bottom:12px; }
+@media (pointer:coarse) {
+  .entry-prompts summary { min-height:32px; }
+}
