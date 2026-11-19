@@ -2,7 +2,15 @@
 
 All inputs and outputs are JSON unless an artifact or asset URL is opened. Errors return `{ "error": "human-readable message" }` with 400/404/409/413 as appropriate. This is a loopback-only TEST ONLY workflow, with self-declared student identity rather than authentication. The workbench does not call a model service; separately attributed AI-assisted syntheses can be supplied and saved without replacing source entries.
 
-This contract describes the current implementation. The active [documentation guideline](../docs/product/DOCUMENTATION_GUIDELINE.md) and [assembly design](../docs/architecture/NOTEBOOK_ASSEMBLY.md) propose a capture inbox, stored writing sections, a versioned book outline, student review, explicit edition selection and reusable LaTeX fragments. Those records and operations are not exposed here yet. Current synthesis labels and draft status do not establish student authorship or event eligibility.
+This contract describes the current implementation. The active [documentation guideline](../docs/product/DOCUMENTATION_GUIDELINE.md) and [assembly design](../docs/architecture/NOTEBOOK_ASSEMBLY.md) describe a capture inbox and propose stored writing sections, a versioned book outline, student review, explicit edition selection and reusable LaTeX fragments. Quick capture and inbox filing are available below. Stored writing sections and outline selection remain planned. Current synthesis labels and draft status do not establish student authorship or event eligibility.
+
+## Quick capture
+
+The Updates view opens the selected issue timeline or the inbox. The inline composer accepts a note, work date (clear for unknown), contributors and multiple individually captioned attachments. The client uploads original files first and submits their IDs with one Save action. Successfully uploaded files are reused if the final save needs a retry in the same draft.
+
+- `POST /api/captures` accepts a stable client `request_id`, `member_id`, `primary_issue` (null for inbox), `body`, `work_date`, `time_label`, `assets` and optional `contributors`. Repeating an identical request returns the same acknowledgement. A different payload under a used identifier returns 409.
+- `GET /api/state` includes `inbox`. Unassigned captures remain outside the entries used for previews until filed.
+- `POST /api/captures/{request_id}/file` accepts the filing student's `member_id` and a destination `primary_issue`. Filing preserves the writer, work date, receipt, attachments and wording. Filing twice under the same issue returns the same entry.
 
 ## Requests
 

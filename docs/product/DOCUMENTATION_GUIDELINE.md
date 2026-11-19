@@ -89,7 +89,7 @@ Current judging guidance values evidence of trying, learning and changing direct
 
 | Today | Still to build |
 | --- | --- |
-| Issues, original entries requiring a primary issue, immutable uploads and attributed entry corrections. | Unassigned capture inbox, issue status changes, contributor lists and links across issues. |
+| Issue timelines, unassigned capture inbox, contributor selection, filing, immutable uploads and attributed entry corrections. | Issue status changes and links across issues. |
 | One current synthesis per issue, based on every current entry, with version history and an update flag. All syntheses remain drafts. | Several dated sections per issue with selected sources, student review and readiness. |
 | Preview and fixed editions snapshot all current records. A separate reading PDF includes supplied syntheses. | A versioned book outline, explicit section selection, coverage review and cached LaTeX fragments, then one master compilation with navigation and event packaging. |
 | Self-declared identities and local TEST ONLY storage. | Authenticated student identities, team access, backup and restore before a real pilot. |
@@ -98,7 +98,7 @@ The app stores supplied writing and does not call a model. Its AI-assisted draft
 
 ## Next implementation sequence
 
-1. Add the capture inbox and linking workflow while retaining existing source entries and original bytes. Keep quick capture separate from polished writing.
+1. Pilot the capture inbox and filing workflow with fictional records. Keep quick capture separate from polished writing.
 2. Add dated section records, selected source revisions, writers, related issues and version history. Retain existing syntheses as draft demonstrations; do not automatically turn them into ready sections.
 3. Add student review, readiness and questions about missing evidence. Track source corrections affecting a section separately from later work awaiting a new section.
 4. Add the versioned notebook outline, chapter/topic placement, edition scope, selection, cutoff and coverage review. Pin exact section revisions and dependencies; retain prior editions unchanged.

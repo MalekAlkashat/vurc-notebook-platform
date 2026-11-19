@@ -14,15 +14,13 @@
     <div class="product"><p class="overline">Engineering notebook</p><h1>Notebook workbench</h1></div>
     <div class="identity-controls"><label for="member-select">Writing as</label><select id="member-select"><option value="">Choose a student</option></select><button id="add-student" type="button">Add student</button></div>
   </header>
-  <div class="publish-bar">
-    <p id="notebook-count">Loading notebook…</p>
-    <div class="toolbar-actions"><button id="preview-notebook" type="button" disabled>Preview current PDF</button><button id="create-edition" type="button" disabled>Create fixed edition</button><button id="refresh-state" class="quiet" type="button">Refresh</button></div>
-  </div>
+  <nav class="view-nav" aria-label="Workbench views"><button id="updates-view" aria-pressed="true">Updates</button><button id="notebook-view" aria-pressed="false">Notebook</button><button id="refresh-state" class="quiet">Refresh</button></nav>
   <div id="global-status" class="global-status" role="status" aria-live="polite"></div>
   <div class="workbench">
     <aside class="index-column" aria-label="Notebook index">
       <section class="issue-index">
         <div class="section-heading"><h2>Issues</h2><button id="new-issue" class="quiet" type="button">New issue</button></div>
+        <button id="inbox" class="inbox-link">Inbox</button>
         <ul id="issue-list" class="index-list"><li class="empty">Loading issues…</li></ul>
         <form id="issue-form" class="compact-form" hidden>
           <h3>Create issue</h3>
@@ -32,13 +30,28 @@
           <p class="form-feedback" role="status"></p>
         </form>
       </section>
-      <section class="entry-index">
+      <details class="entry-index"><summary>Find a source entry</summary>
         <div class="section-heading"><h2>Source entries</h2><button id="new-entry" class="quiet" type="button" disabled>Write entry</button></div>
         <label class="sr-only" for="entry-search">Filter entries by title or writing</label><input id="entry-search" type="search" placeholder="Filter entries" autocomplete="off">
         <ul id="entry-list" class="index-list"><li class="empty">Loading entries…</li></ul>
-      </section>
+      </details>
     </aside>
     <main id="workspace" class="workspace" tabindex="-1">
+      <section id="capture-panel" hidden>
+        <div class="section-heading"><h2 id="capture-heading"></h2><button id="capture-synthesis" class="quiet">Read synthesis</button></div>
+        <p id="capture-purpose" class="field-help"></p>
+        <form id="quick-form">
+          <label for="quick-note">Add an update</label>
+          <textarea id="quick-note" rows="3" required placeholder="What did you try or notice?"></textarea>
+          <div class="quick-tools"><label class="file-picker">Add files<input type="file" id="quick-files" multiple accept="image/png,image/jpeg,.txt,.md,.py,.cpp,.h,.csv,.ino,.js,.json,.c,.hpp,.ts,.yaml,.yml,.tex,.rs,.java"></label>
+          <label>Work date<input type="date" id="quick-date" aria-describedby="quick-date-help"></label><small id="quick-date-help">Clear if unknown</small></div>
+          <details><summary>Worked with</summary><div id="quick-people"></div></details>
+          <div id="quick-previews"></div>
+          <div class="editor-footer"><button class="primary" id="quick-save">Save update</button><span id="quick-writer"></span></div>
+          <p id="quick-feedback" role="status"></p>
+        </form>
+        <h3>Updates</h3><div id="timeline"></div>
+      </section>
       <section id="issue-context" class="issue-context" hidden><div class="section-heading"><div><p class="overline">Current issue</p><h2 id="context-title"></h2></div><button id="show-synthesis" type="button">Read synthesis</button></div><details class="reading-details"><summary>Issue notes</summary><p id="context-purpose" class="source-text"></p></details></section>
       <section id="synthesis-panel" hidden aria-label="Issue synthesis">
         <div class="record-heading"><div><p id="synthesis-status" class="overline">Issue synthesis</p><h2 id="synthesis-title">Bring the entries together</h2></div><button id="edit-synthesis" type="button">Write synthesis</button></div>
@@ -91,7 +104,13 @@
       <section id="evidence-feedback" class="evidence-feedback" hidden aria-live="polite"><h3>Evidence questions</h3><p>Your entry was saved. These questions flag missing supporting details; they do not judge the engineering work.</p><ul id="evidence-list"></ul></section>
     </main>
   </div>
+  <div id="publication" hidden>
+  <div class="publish-bar">
+    <p id="notebook-count">Loading notebook…</p>
+    <div class="toolbar-actions"><button id="preview-notebook" type="button" disabled>Preview current PDF</button><button id="create-edition" type="button" disabled>Create fixed edition</button></div>
+  </div>
   <section class="edition-section" aria-labelledby="edition-title"><div class="section-heading"><div><p class="overline">Publication record</p><h2 id="edition-title">Fixed editions</h2></div><p class="field-help">New entries and corrections go into the next edition.</p></div><ul id="edition-list" class="edition-list"><li class="empty">Loading editions…</li></ul></section>
+  </div>
   <section id="job-panel" class="job-panel" hidden aria-labelledby="job-title"><div class="section-heading"><h2 id="job-title">PDF build</h2><button id="dismiss-job" type="button" class="quiet">Dismiss</button></div><p id="job-message" role="status" aria-live="polite"></p><div id="job-links" class="artifact-links"></div></section>
   <dialog id="student-dialog"><form id="student-form"><h2>Add a student name</h2><p class="field-help">This identifies the writer in this local test. It does not create an authenticated account.</p><label for="student-name">Student name</label><input id="student-name" name="display_name" autocomplete="name" required maxlength="200"><div class="form-actions"><button type="submit" class="primary">Add student</button><button id="cancel-student" type="button">Cancel</button></div><p class="form-feedback" role="status"></p></form></dialog>
   <dialog id="edition-dialog"><form id="edition-form"><h2>Create a fixed edition</h2><p class="field-help">Pin the current source revisions and generate a new PDF. Future entries and corrections will not replace this edition.</p><label for="edition-label">Edition label</label><input id="edition-label" name="label" required maxlength="200"><div class="form-actions"><button type="submit" class="primary">Create edition</button><button id="cancel-edition" type="button">Cancel</button></div><p class="form-feedback" role="status"></p></form></dialog>

@@ -34,6 +34,9 @@ class Store:
                     UNIQUE(source_group, object_id, revision_number));
                 CREATE TABLE IF NOT EXISTS assets (
                     sequence INTEGER PRIMARY KEY AUTOINCREMENT, asset_id TEXT UNIQUE NOT NULL, payload TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS captures (
+                    request_id TEXT PRIMARY KEY, digest TEXT NOT NULL, payload TEXT NOT NULL,
+                    entry_id TEXT, filed_by TEXT);
                 CREATE TABLE IF NOT EXISTS jobs (
                     sequence INTEGER PRIMARY KEY AUTOINCREMENT, job_id TEXT UNIQUE NOT NULL,
                     status TEXT NOT NULL, payload TEXT NOT NULL);
@@ -213,6 +216,67 @@ class Store:
             entry, validation = self._append(db, "entries", record, 1, raw or json_bytes(data))
             return {"entry": entry, "validation": validation}
 
+    def capture(self, data, raw=None):
+        request_id = text(data, "request_id", required=True, max_length=100)
+        if not request_id.isascii() or not request_id.replace("-", "").isalnum():
+            raise WorkflowError("Invalid update request identifier.")
+        digest = sha_bytes(json_bytes(data))
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            existing = db.execute("SELECT digest FROM captures WHERE request_id=?", (request_id,)).fetchone()
+            if existing:
+                if existing[0] != digest:
+                    raise WorkflowError("This update was already saved with different content.", 409)
+                return {"request_id": request_id}
+            writer = self._member(db, data)
+            body = text(data, "body", required=True)
+            fields = self._entry_fields(db, {**data, "title": body.strip().splitlines()[0][:100], "entry_type": "update"})
+            contributors = data.get("contributors", [])
+            if not isinstance(contributors, list) or any(not isinstance(item, str) for item in contributors):
+                raise WorkflowError("Choose students from the contributor list.")
+            for person in contributors:
+                self._find_current(db, "members", person)
+            record = self._source("entry")
+            record.update(fields, authors=[writer], contributors=list(dict.fromkeys(contributors)),
+                          primary_issue=data.get("primary_issue"), related_issues=[], credits=[], relationships=[])
+            issue = record["primary_issue"]
+            original = raw or json_bytes(data)
+            if issue is not None:
+                self._find_current(db, "issues", text(data, "primary_issue", required=True))
+                self._append(db, "entries", record, 1, original)
+            else:
+                record["capture_request"] = self._capture_request(original)
+            db.execute("INSERT INTO captures VALUES (?,?,?,?,?)",
+                       (request_id, digest, json.dumps(record), record["entry_id"] if issue else None, writer if issue else None))
+            return {"request_id": request_id}
+
+    def file_capture(self, request_id, data):
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            filer = self._member(db, data)
+            issue = text(data, "primary_issue", required=True)
+            self._find_current(db, "issues", issue)
+            row = db.execute("SELECT payload,entry_id FROM captures WHERE request_id=?", (request_id,)).fetchone()
+            if not row:
+                raise WorkflowError("Inbox update unavailable.", 404)
+            if row[1]:
+                _, existing = self._find_current(db, "entries", row[1])
+                if existing["primary_issue"] != issue:
+                    raise WorkflowError("Someone already filed this update under another issue.", 409)
+                return {"entry_id": row[1]}
+            record = json.loads(row[0])
+            record["primary_issue"] = issue
+            source = (self.root / record["capture_request"]["path"]).resolve()
+            if not source.is_relative_to(self.root) or not source.is_file():
+                raise WorkflowError("The original capture is unavailable.", 409)
+            original = source.read_bytes()
+            if sha_bytes(original) != record["capture_request"]["sha256"]:
+                raise WorkflowError("The original capture failed verification.")
+            self._append(db, "entries", record, 1, original)
+            db.execute("UPDATE captures SET entry_id=?, filed_by=? WHERE request_id=?",
+                       (record["entry_id"], filer, request_id))
+            return {"entry_id": record["entry_id"]}
+
     def correct_entry(self, entry_id, data, raw=None):
         with self.connection() as db:
             member = self._member(db, data)
@@ -224,7 +288,7 @@ class Store:
                 raise WorkflowError("A correction retains the entry's primary issue.")
             record = self._source("entry", entry_id, revision_number + 1, previous["submitted_at"])
             record.update(self._entry_fields(db, data, previous), authors=[member], primary_issue=previous["primary_issue"],
-                          related_issues=previous.get("related_issues", []), credits=previous.get("credits", []), correction_reason=reason,
+                          contributors=previous.get("contributors", []), related_issues=previous.get("related_issues", []), credits=previous.get("credits", []), correction_reason=reason,
                           relationships=[{"type": "corrects", "target_kind": "entry", "target_id": entry_id,
                                           "target_revision": previous["source_revision"], "basis": reason, "reason": reason}])
             entry, validation = self._append(db, "entries", record, revision_number + 1, raw or json_bytes(data))
@@ -243,6 +307,8 @@ class Store:
             jobs = [self.public_job(json.loads(row[0])) for row in db.execute("SELECT payload FROM jobs ORDER BY sequence DESC")]
             return {"mode": "TEST ONLY local workflow prototype. Self-declared students; no authentication.", "team": dict(TEAM),
                     "members": self._current(bundle, "members"), "issues": issues, "entries": entries,
+                    "inbox": [{**json.loads(payload), "request_id": key} for key, payload in db.execute(
+                        "SELECT request_id,payload FROM captures WHERE entry_id IS NULL ORDER BY rowid")],
                     "syntheses": synthesis.current(db, entries),
                     "assets": [self.public_asset(record) for record in bundle["assets"]], "editions": [job for job in jobs if job["kind"] == "edition"],
                     "jobs": jobs, "runtime_ready": runtime_ready}

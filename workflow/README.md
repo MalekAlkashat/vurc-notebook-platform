@@ -4,7 +4,7 @@ This milestone connects student capture to the existing notebook renderer. It ru
 
 Use practice records here. The interface and generated PDFs are marked TEST ONLY; this is a workflow experiment before a real student pilot and event packaging decisions.
 
-The active [documentation guideline](../docs/product/DOCUMENTATION_GUIDELINE.md) sets the next workflow: a capture inbox, an issue bank, independently stored student-written sections, review and on-demand notebook assembly. The [assembly design](../docs/architecture/NOTEBOOK_ASSEMBLY.md) adds a stored chapter/topic outline and reusable LaTeX fragments, with cover, contents and page references resolved by a master compilation. This prototype still requires an issue for each entry, keeps one current synthesis per issue and exports all current records. Stored sections, review readiness, an editable outline and fragment caching remain to be built.
+The active [documentation guideline](../docs/product/DOCUMENTATION_GUIDELINE.md) sets the next workflow: a capture inbox, an issue bank, independently stored student-written sections, review and on-demand notebook assembly. The [assembly design](../docs/architecture/NOTEBOOK_ASSEMBLY.md) adds a stored chapter/topic outline and reusable LaTeX fragments, with cover, contents and page references resolved by a master compilation. Quick updates can go directly to an issue or wait in the inbox. The prototype keeps one current synthesis per issue and exports all current records. Stored sections, review readiness, an editable outline and fragment caching remain to be built.
 
 ## Run locally
 
@@ -36,9 +36,9 @@ Local records and uploads are excluded from Git. The default data directory is `
 
 1. Add/select your self-declared student identity.
 2. Create an issue with the question or purpose being investigated.
-3. Write an entry, report its work date or explicitly unknown timing, attach original image/code bytes and save.
+3. Type a note under **Add an update**, confirm its work date, and select any teammates and files. Caption photos and choose **Save update**. Use **Inbox** for loose updates and file them under an issue later. Under **Find a source entry**, **Write entry** opens the detailed test or decision form.
 4. Read any evidence questions. A missing test detail or caption does not invent a value or silently rewrite the source.
-5. Request Preview PDF and open the resulting draft. A preview does not add a fixed edition to the edition history.
+5. Open **Notebook** and request a PDF preview and open the resulting draft. A preview does not add a fixed edition to the edition history.
 6. Create a named edition. Its source revision selections are pinned when you request it.
 7. Open the saved entry, begin a correction, give the reason and save a new revision.
 8. Create another edition. Open both PDFs and the source history to compare them.
@@ -47,7 +47,7 @@ Each entry save keeps supplied writing as entered. Students edit source records 
 
 ## Read related entries in the current demonstration
 
-Selecting an issue opens its synthesis as the primary reading view. A synthesis connects the students' observations, decisions and reasons into one account, with short captions and inline original pictures. Source entries remain in the index. Import notes, technical identifiers, file fingerprints and history are expandable details.
+Selecting an issue opens its dated timeline. Choose **Read synthesis** to open the combined account. A synthesis connects the students' observations, decisions and reasons into one account, with short captions and inline original pictures. Source entries remain in the index. Import notes, technical identifiers, file fingerprints and history are expandable details.
 
 Use **Write synthesis** or **Edit synthesis** to save a combined account based on all current entries in that issue, including entries from different students. Every version pins its source entry revisions and records writing assistance. AI-assisted writing is labelled **For student review** and keeps that attribution after later edits. The label describes this simulation; review does not make AI-written substance eligible as student notebook writing. Each synthesis save creates a new version, always with draft status. New or corrected source entries mark the synthesis as needing an update; they do not silently rewrite it.
 

@@ -17,7 +17,7 @@ ARTIFACTS = {"notebook.pdf": "application/pdf", "notebook.tex": "text/plain; cha
 ARTIFACTS.update({"synthesis.pdf": "application/pdf", "syntheses.json": "application/json; charset=utf-8"})
 ID = r"[A-Za-z0-9_.:-]+"
 STATIC = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "/styles.css": "styles.css", "/style.css": "style.css"}
-STATIC.update({"/presentation.js": "presentation.js", "/synthesis.js": "synthesis.js"})
+STATIC.update({"/presentation.js": "presentation.js", "/synthesis.js": "synthesis.js", "/capture.js": "capture.js"})
 
 
 class WorkflowServer(ThreadingHTTPServer):
@@ -166,7 +166,10 @@ class Handler(BaseHTTPRequestHandler):
             data, raw = self._read_json()
             if path == "/api/syntheses":
                 return self._json(201, synthesis.save(self.server.store, data, raw))
-            routes = {"/api/members": self.server.store.create_member, "/api/issues": self.server.store.create_issue,
+            match = re.fullmatch(r"/api/captures/(" + ID + r")/file", path)
+            if match:
+                return self._json(200, self.server.store.file_capture(match[1], data))
+            routes = {"/api/captures": self.server.store.capture,"/api/members": self.server.store.create_member, "/api/issues": self.server.store.create_issue,
                       "/api/assets": self.server.store.create_asset, "/api/entries": self.server.store.create_entry}
             if path in routes:
                 return self._json(201, routes[path](data, raw))
