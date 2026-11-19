@@ -34,6 +34,8 @@ Local records and uploads are excluded from Git. The default data directory is `
 
 ## Admin publishing
 
+Notebook access requires sign-in. Set `NOTEBOOK_ADMIN_USERNAME`, `NOTEBOOK_ADMIN_PASSWORD`, `NOTEBOOK_TEAM_USERNAME`, and `NOTEBOOK_TEAM_PASSWORD` in the server environment. The team account has student access; only the administrator can add names and create previews or editions. Individual writer names remain self-declared. When using a trusted HTTPS reverse proxy, set `NOTEBOOK_PUBLIC_ORIGIN` to its exact HTTPS origin; the server still binds to loopback. Protect this prototype with an authenticated access layer and keep credentials private.
+
 Set `NOTEBOOK_ADMIN_USERNAME` and `NOTEBOOK_ADMIN_PASSWORD` in the server environment or in `workflow/.env` for `run_workflow.sh`. Keep the file private and outside Git. Publishing stays locked when either setting is missing. **Admin** opens the sign-in form. Signing in unlocks **Add student name**, previews, and fixed editions for eight hours, until sign-out or until the server restarts. A new admin sign-in replaces the previous admin session.
 
 ## Try the complete sequence

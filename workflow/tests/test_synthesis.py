@@ -1,6 +1,7 @@
 """A synthesis can evolve without impersonating or replacing its sources."""
 
 import json
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -46,7 +47,7 @@ class SynthesisTests(unittest.TestCase):
         self.assertEqual(second["authorship"], "ai_assisted")
         self.assertEqual(second["version"], 2)
         self.assertEqual(synthesis.history(self.store, self.issue)["revisions"][1], {key: value for key, value in first.items() if key != "stale"})
-        with sqlite3.connect(self.store.database) as db:
+        with closing(sqlite3.connect(self.store.database)) as db:
             with self.assertRaises(sqlite3.IntegrityError):
                 db.execute("UPDATE syntheses SET payload='{}'")
 

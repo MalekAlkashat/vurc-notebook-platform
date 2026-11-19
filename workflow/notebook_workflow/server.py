@@ -35,8 +35,21 @@ class WorkflowServer(ThreadingHTTPServer):
             raise ValueError("This prototype can bind only to 127.0.0.1.")
         self.admin_username = os.environ.get("NOTEBOOK_ADMIN_USERNAME", "")
         self.admin_password = os.environ.get("NOTEBOOK_ADMIN_PASSWORD", "")
+        self.team_username = os.environ.get("NOTEBOOK_TEAM_USERNAME", "")
+        self.team_password = os.environ.get("NOTEBOOK_TEAM_PASSWORD", "")
+        self.public_origin = os.environ.get("NOTEBOOK_PUBLIC_ORIGIN", "").strip()
+        if self.public_origin:
+            public = urlsplit(self.public_origin)
+            if (public.scheme != "https" or not public.hostname or public.username or public.password
+                    or public.path or public.query or public.fragment or public.netloc != public.hostname):
+                raise ValueError("NOTEBOOK_PUBLIC_ORIGIN must be an HTTPS origin with a hostname and no path or port.")
+            self.public_host = public.hostname
+        else:
+            self.public_host = None
         self.admin_session = ("", 0)
         self.admin_lock = threading.Lock()
+        self.sessions = {}
+        self.login_failures = []
         self.store = Store(data_dir)
         self.static_dir = Path(static_dir or Path(__file__).resolve().parents[1] / "static").resolve()
         self.worker = RenderWorker(self.store)
@@ -59,11 +72,13 @@ class Handler(BaseHTTPRequestHandler):
     def _guard(self, mutation=False):
         port = self.server.server_address[1]
         hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
-        if self.headers.get("Host") not in hosts:
-            raise WorkflowError("This prototype accepts loopback requests only.", 403)
+        host = self.headers.get("Host")
+        if host not in hosts and (not self.server.public_host or host != self.server.public_host):
+            raise WorkflowError("This hostname is not configured for this notebook.", 403)
         if mutation:
             origin = self.headers.get("Origin")
-            if origin and origin not in {"http://" + host for host in hosts}:
+            allowed_origin = self.server.public_origin if host == self.server.public_host else "http://" + host
+            if origin and origin != allowed_origin:
                 raise WorkflowError("This save request must come from the local notebook workbench.", 403)
             if self.headers.get("Sec-Fetch-Site") == "cross-site":
                 raise WorkflowError("Cross-site save requests are not accepted.", 403)
@@ -93,31 +108,49 @@ class Handler(BaseHTTPRequestHandler):
         return f"notebook_admin_{self.server.server_address[1]}"
 
     def _admin_cookie(self, token, max_age):
-        return f"{self._admin_cookie_name()}={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={max_age}"
+        secure = "; Secure" if self.headers.get("Host") == self.server.public_host and self.server.public_host else ""
+        return f"{self._admin_cookie_name()}={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={max_age}{secure}"
 
-    def _is_admin(self):
+    def _role(self):
         try:
             cookie = SimpleCookie(self.headers.get("Cookie", ""))
         except CookieError:
             return False
         candidate = cookie.get(self._admin_cookie_name())
-        token, expiry = self.server.admin_session
-        return bool(candidate and expiry > time.monotonic()
-                    and secrets.compare_digest(candidate.value.encode(), token.encode()))
+        if not candidate:
+            return None
+        with self.server.admin_lock:
+            session = self.server.sessions.get(candidate.value)
+            if session and session[1] > time.monotonic():
+                return session[0]
+            self.server.sessions.pop(candidate.value, None)
+        return None
+
+    def _is_admin(self):
+        return self._role() == "admin"
 
     def _admin_login(self, data):
         username = text(data, "username", required=True, max_length=200)
         password = text(data, "password", required=True, max_length=1024)
-        if not self.server.admin_username or not self.server.admin_password:
-            raise WorkflowError("Admin publishing credentials have not been configured.", 503)
-        user_matches = secrets.compare_digest(username.encode(), self.server.admin_username.encode())
-        password_matches = secrets.compare_digest(password.encode(), self.server.admin_password.encode())
-        if not (user_matches and password_matches):
-            raise WorkflowError("Incorrect admin username or password.", 401)
-        token = secrets.token_urlsafe(32)
         with self.server.admin_lock:
-            self.server.admin_session = (token, time.monotonic() + ADMIN_SESSION_SECONDS)
-        return self._json(200, {"admin": True}, cookie=self._admin_cookie(token, ADMIN_SESSION_SECONDS))
+            now = time.monotonic()
+            self.server.login_failures = [t for t in self.server.login_failures if t > now - 300]
+            if len(self.server.login_failures) >= 10:
+                raise WorkflowError("Too many sign-in attempts. Try again in five minutes.", 429)
+            role = None
+            for name, expected_user, expected_password in (("admin", self.server.admin_username, self.server.admin_password),
+                                                            ("student", self.server.team_username, self.server.team_password)):
+                if expected_user and expected_password and secrets.compare_digest(username.encode(), expected_user.encode()) and secrets.compare_digest(password.encode(), expected_password.encode()):
+                    role = name
+                    break
+            if role is None:
+                self.server.login_failures.append(now)
+                raise WorkflowError("Incorrect username or password.", 401)
+            self.server.login_failures.clear()
+            token = secrets.token_urlsafe(32)
+            self.server.sessions = {k: v for k, v in self.server.sessions.items() if v[1] > now}
+            self.server.sessions[token] = (role, now + ADMIN_SESSION_SECONDS)
+        return self._json(200, {"admin": role == "admin", "role": role}, cookie=self._admin_cookie(token, ADMIN_SESSION_SECONDS))
 
 
     def _path(self):
@@ -130,6 +163,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self._guard()
             path = self._path()
+            if path in {"/", "/index.html"} and not self._role():
+                source = self.server.static_dir / "login.html"
+                return self._send(200, source.read_bytes(), "text/html; charset=utf-8")
+            if path in {"/login.js", "/style.css", "/styles.css"}:
+                source = self.server.static_dir / ("login.js" if path == "/login.js" else STATIC[path])
+                return self._send(200, source.read_bytes(), "application/javascript; charset=utf-8" if path.endswith(".js") else "text/css; charset=utf-8")
+            if not self._role():
+                raise WorkflowError("Sign in to access the notebook.", 401)
             if path == "/api/agent-index":
                 return self._json(200, self.server.store.agent_index())
             if path == "/api/state":
@@ -213,10 +254,14 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/admin/login":
                 return self._admin_login(data)
             if path == "/api/admin/logout":
+                cookie = SimpleCookie(self.headers.get("Cookie", ""))
+                candidate = cookie.get(self._admin_cookie_name())
                 with self.server.admin_lock:
-                    if self._is_admin():
-                        self.server.admin_session = ("", 0)
+                    if candidate:
+                        self.server.sessions.pop(candidate.value, None)
                 return self._json(200, {"admin": False}, cookie=self._admin_cookie("", 0))
+            if not self._role():
+                raise WorkflowError("Sign in to access the notebook.", 401)
             if path == "/api/syntheses":
                 return self._json(201, synthesis.save(self.server.store, data, raw))
             match = re.fullmatch(r"/api/captures/(" + ID + r")/file", path)

@@ -4,6 +4,10 @@ import { captureView } from "./capture.js";
 import { synthesisView } from "./synthesis.js";
 
 const $ = (id) => document.getElementById(id);
+$("platform-logout").onclick = async () => {
+  try { await request("/api/admin/logout", {}); location.assign("/"); }
+  catch (error) { status(error.message, true); }
+};
 const detailFields = {
   test_question: "Question being tested", test_method: "Method",
   test_configuration: "Configuration", test_results: "Results",
@@ -686,8 +690,7 @@ $("admin-form").onsubmit = async event => {
 $("admin-logout").onclick = async () => {
   try {
     await request("/api/admin/logout", {});
-    notebook.admin = false;
-    publicationView(false); updateAvailability();
+    location.assign("/");
   } catch (error) { status(error.message, true); }
 };
 $("preview-notebook").addEventListener("click", requestPreview);

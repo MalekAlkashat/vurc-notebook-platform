@@ -527,3 +527,4 @@ body { background:var(--surface); }
 @media (pointer: coarse) {
   .attachment-actions .file-picker { min-height: 44px; }
 }
+ .login-workspace { max-width: 28rem; margin: 4rem auto; padding: 1rem; }

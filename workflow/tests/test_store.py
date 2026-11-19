@@ -1,6 +1,7 @@
 """Storage boundaries that make corrections and editions trustworthy locally."""
 
 import base64
+from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
@@ -104,7 +105,7 @@ class StoreTests(unittest.TestCase):
 
     def test_source_database_rejects_update_delete(self):
         self.entry()
-        with sqlite3.connect(self.store.database) as db:
+        with closing(sqlite3.connect(self.store.database)) as db:
             with self.assertRaises(sqlite3.IntegrityError):
                 db.execute("UPDATE records SET payload='{}'")
             with self.assertRaises(sqlite3.IntegrityError):
@@ -116,7 +117,7 @@ class StoreTests(unittest.TestCase):
         path, _ = self.store.asset_file(asset["asset_id"])
         self.assertEqual(path.read_bytes(), content)
         self.assertEqual(asset["caption"], " Student caption ")
-        with sqlite3.connect(self.store.database) as db:
+        with closing(sqlite3.connect(self.store.database)) as db:
             with self.assertRaises(sqlite3.IntegrityError):
                 db.execute("UPDATE assets SET payload='{}'")
 
