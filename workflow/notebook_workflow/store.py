@@ -11,7 +11,7 @@ import threading
 from notebook_poc.contracts import GROUP_IDS, ENTRY_TYPES, validate_bundle, validate_edition
 
 from .common import WorkflowError, json_bytes, new_id, sha_bytes, text, utc_now, write_immutable
-from .media import decode_asset
+from .media import decode_asset, heic_preview
 from . import synthesis
 
 OPTIONAL_WRITING = ("domain", "design_stage", "test_question", "test_method", "test_configuration", "test_results", "decision_choice", "decision_basis")
@@ -114,7 +114,8 @@ class Store:
     def _append(self, db, group, record, revision_number, raw):
         object_id = record[GROUP_IDS[group]]
         record["capture_request"] = self._capture_request(raw)
-        locator = f"sources/{group}/{record['source_revision']}.json"
+        directory = f"sources/{group}/{object_id}" if group == "entries" else f"sources/{group}"
+        locator = f"{directory}/{record['source_revision']}.json"
         record["original_payload"] = {"path": locator, "sha256": write_immutable(self.root / locator, json_bytes(record))}
         db.execute("INSERT INTO records(source_group,object_id,revision_number,payload) VALUES(?,?,?,?)",
                    (group, object_id, revision_number, json.dumps(record, ensure_ascii=False)))
@@ -156,17 +157,22 @@ class Store:
         with self.connection() as db:
             member = self._member(db, data)
             asset_id = new_id("asset")
-            locator = "assets/" + asset_id + suffix
+            preview = heic_preview(content) if mime == "image/heic" else None
+            locator = f"assets/{asset_id}/original{suffix}"
             record = {"asset_id": asset_id, "filename": filename, "original_locator": locator, "path": locator,
                       "mime_type": mime, "status": "verified", "sha256": write_immutable(self.root / locator, content),
                       "caption": caption, "authors": [member], "uploaded_at": utc_now(), "test_only": True,
                       "capture_request": self._capture_request(raw or json_bytes(data))}
+            if preview is not None:
+                path = f"assets/{asset_id}/preview.jpg"
+                record["preview"] = {"path": path, "sha256": write_immutable(self.root / path, preview)}
             db.execute("INSERT INTO assets(asset_id,payload) VALUES(?,?)", (asset_id, json.dumps(record, ensure_ascii=False)))
             return self.public_asset(record)
 
     @staticmethod
     def public_asset(record):
-        return {**record, "url": "/assets/" + record["asset_id"]}
+        url = "/assets/" + record["asset_id"]
+        return {**record, "url": url, "preview_url": url + "/preview" if record.get("preview") else None}
 
     def _entry_fields(self, db, data, previous=None):
         title = text(data, "title", required=True, max_length=500)
@@ -313,6 +319,33 @@ class Store:
                     "assets": [self.public_asset(record) for record in bundle["assets"]], "editions": [job for job in jobs if job["kind"] == "edition"],
                     "jobs": jobs, "runtime_ready": runtime_ready}
 
+    def agent_index(self):
+        state = self.state()
+        members = {member["member_id"]: member["display_name"] for member in state["members"]}
+        assets = {asset["asset_id"]: asset for asset in state["assets"]}
+        entries_by_issue = {}
+        inbox = []
+        for entry in state["entries"] + state["inbox"]:
+            record = {
+                "id": entry["entry_id"], "revision": entry["source_revision"], "title": entry["title"],
+                "body": entry["body"], "type": entry["entry_type"], "issue_id": entry["primary_issue"],
+                "work_time": entry["work_time"], "submitted_at": entry["submitted_at"],
+                "authors": [{"id": key, "name": members.get(key, key)} for key in entry["authors"]],
+                "contributors": [{"id": key, "name": members.get(key, key)} for key in entry.get("contributors", [])],
+                "attachments": [assets[key] for key in entry["assets"]],
+                "source": entry.get("original_payload") or entry["capture_request"],
+                **{key: entry[key] for key in OPTIONAL_WRITING if key in entry},
+            }
+            if entry["primary_issue"]:
+                entries_by_issue.setdefault(entry["primary_issue"], []).append(record)
+            else:
+                inbox.append(record)
+        return {"version": 1, "issues": [
+            {"id": issue["issue_id"], "title": issue["title"], "purpose": issue["purpose"],
+             "entries": entries_by_issue.get(issue["issue_id"], [])}
+            for issue in state["issues"]
+        ], "inbox": inbox}
+
     def create_job(self, kind, data, raw=None):
         if kind not in {"preview", "edition"}:
             raise WorkflowError("Unknown rendering request.")
@@ -351,6 +384,8 @@ class Store:
                         paths[reference["path"]] = reference["sha256"]
             for asset in bundle["assets"]:
                 paths[asset["original_locator"]] = asset["sha256"]
+                if asset.get("preview"):
+                    paths[asset["preview"]["path"]] = asset["preview"]["sha256"]
                 paths[asset["capture_request"]["path"]] = asset["capture_request"]["sha256"]
             for locator in sorted(paths):
                 source = (self.root / locator).resolve()
@@ -416,15 +451,18 @@ class Store:
                 job.update(pdf_sha256=pdf_sha256, page_count=page_count)
             db.execute("UPDATE jobs SET status=?,payload=? WHERE job_id=?", (job["status"], json.dumps(job), job_id))
 
-    def asset_file(self, asset_id):
+    def asset_file(self, asset_id, preview=False):
         with self.connection() as db:
             row = db.execute("SELECT payload FROM assets WHERE asset_id=?", (asset_id,)).fetchone()
             if row is None:
                 raise WorkflowError("Attachment not found.", 404)
             asset = json.loads(row[0])
-            path = (self.root / asset["original_locator"]).resolve()
+            reference = asset.get("preview") if preview else {"path": asset["original_locator"], "sha256": asset["sha256"]}
+            if not reference:
+                raise WorkflowError("Attachment preview not found.", 404)
+            path = (self.root / reference["path"]).resolve()
             if not path.is_relative_to(self.root / "assets") or not path.is_file():
                 raise WorkflowError("Original attachment bytes are unavailable.", 404)
-            if sha_bytes(path.read_bytes()) != asset["sha256"]:
+            if sha_bytes(path.read_bytes()) != reference["sha256"]:
                 raise WorkflowError("Original attachment bytes failed the stored integrity check.", 409)
             return path, asset

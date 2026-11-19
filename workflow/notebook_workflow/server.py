@@ -87,6 +87,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self._guard()
             path = self._path()
+            if path == "/api/agent-index":
+                return self._json(200, self.server.store.agent_index())
             if path == "/api/state":
                 return self._json(200, self.server.store.state(runtime_ready()))
             match = re.fullmatch(r"/api/issues/(" + ID + r")/synthesis-history", path)
@@ -98,11 +100,12 @@ class Handler(BaseHTTPRequestHandler):
             match = re.fullmatch(r"/api/jobs/(" + ID + r")", path)
             if match:
                 return self._json(200, self.server.store.get_job(match[1]))
-            match = re.fullmatch(r"/assets/(" + ID + r")", path)
+            match = re.fullmatch(r"/assets/(" + ID + r")(/preview)?", path)
             if match:
-                source, asset = self.server.store.asset_file(match[1])
-                download = asset["asset_id"] + source.suffix if asset["mime_type"] == "text/plain" else None
-                return self._send(200, source.read_bytes(), asset["mime_type"], download_name=download)
+                source, asset = self.server.store.asset_file(match[1], preview=bool(match[2]))
+                mime = "image/jpeg" if match[2] else asset["mime_type"]
+                download = None if mime in {"image/png", "image/jpeg"} else asset["asset_id"] + source.suffix
+                return self._send(200, source.read_bytes(), mime, download_name=download)
             match = re.fullmatch(r"/artifacts/(" + ID + r")/([a-z.-]+)", path)
             if match:
                 job = self.server.store.get_job(match[1])
