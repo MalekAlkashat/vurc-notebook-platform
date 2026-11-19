@@ -509,3 +509,23 @@ body { background:var(--surface); }
   .entry-prompts summary { min-height: 38px; }
   #publication { margin-inline: 10px; }
 }
+
+.entry-attachments {
+  background: #f0eedf;
+  border: 1px solid #cecab6;
+  border-radius: 4px;
+  margin-top: 14px;
+  padding: 12px;
+}
+.attachment-heading, .attachment-actions { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+.attachment-heading { justify-content: space-between; margin-bottom: 8px; }
+.attachment-heading h3 { font: 600 19px/1.2 var(--book-serif); margin: 0; }
+#attachment-count { color: var(--muted); font-size: 13px; }
+.attachment-actions .file-picker { padding: 9px 12px; border: 1px solid var(--accent); border-radius: 3px; }
+.attachment-actions .file-picker:first-child { background: var(--accent); color: white; }
+.attachment-actions .file-picker:first-child:hover { background: #16382c; }
+.attachment-actions .camera-picker { background: var(--paper); }
+#quick-previews:not(:empty) { border-top: 1px solid var(--line); margin-top: 10px; }
+@media (pointer: coarse) {
+  .attachment-actions .file-picker { min-height: 44px; }
+}

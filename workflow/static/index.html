@@ -54,10 +54,17 @@
             </details>
           </div>
           <textarea id="quick-note" rows="5" required placeholder="What happened in the workshop?"></textarea>
-          <div class="quick-tools"><label class="file-picker"><span aria-hidden="true">＋</span> Photos &amp; files<input type="file" id="quick-files" multiple accept="image/png,image/jpeg,.heic,.heif,.step,.stp,.stl,.3mf,.iges,.igs,.dxf,.dwg,.txt,.md,.py,.cpp,.h,.csv,.ino,.js,.json,.c,.hpp,.ts,.yaml,.yml,.tex,.rs,.java"></label>
+          <section class="entry-attachments" aria-labelledby="attachments-heading">
+            <div class="attachment-heading">
+              <h3 id="attachments-heading">Attachments</h3>
+              <span id="attachment-count" role="status"></span>
+            </div>
+            <div class="attachment-actions"><label class="file-picker"><span aria-hidden="true">＋</span> Add photos or files<input type="file" id="quick-files" multiple accept="image/png,image/jpeg,.heic,.heif,.step,.stp,.stl,.3mf,.iges,.igs,.dxf,.dwg,.txt,.md,.py,.cpp,.h,.csv,.ino,.js,.json,.c,.hpp,.ts,.yaml,.yml,.tex,.rs,.java"></label>
           <label class="file-picker camera-picker">Take photo<input type="file" id="quick-camera" accept="image/*" capture="environment"></label>
-          <details class="people-picker"><summary>Teammates</summary><div id="quick-people"></div></details></div>
-          <div id="quick-previews"></div>
+            </div>
+            <div id="quick-previews"></div>
+          </section>
+          <div class="quick-tools"><details class="people-picker"><summary>Teammates</summary><div id="quick-people"></div></details></div>
           <div class="editor-footer"><span id="quick-writer"></span><button class="primary" id="quick-save">Save entry</button></div>
           <p id="quick-feedback" role="status"></p>
         </form>
