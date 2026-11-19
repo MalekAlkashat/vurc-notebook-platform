@@ -19,9 +19,11 @@ export function captureView(api) {
     const now = new Date();
     $("quick-date").value = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
   }
+  let destinationId = null;
   function leave() {
-    if (busy || (dirty && !confirm("Discard this unsaved update?"))) return false;
-    reset(); $("capture-panel").hidden = true; return true;
+    if (busy) return false;
+    $("capture-panel").hidden = true;
+    return true;
   }
   function render() {
     const state = api.state(), issue = state.issues.find(item => item.issue_id === api.issue());
@@ -29,6 +31,7 @@ export function captureView(api) {
     const recent = !issue && !state.inbox.length;
     $("capture-heading").textContent = issue?.title || (recent ? "Recent entries" : "Inbox");
     $("capture-purpose").textContent = issue?.purpose || (recent ? "" : "Choose an issue for each of these entries.");
+    destinationId = issue?.issue_id || null;
     placement.sync(issue);
     $("capture-synthesis").hidden = !issue;
     const memberName = id => state.members.find(item => item.member_id === id)?.display_name || "Unknown student";
@@ -45,13 +48,18 @@ export function captureView(api) {
     const list = $("timeline"); list.replaceChildren();
     const records = issue ? state.entries.filter(entry => entry.primary_issue === issue.issue_id) : [...(recent ? state.entries : state.inbox)];
     records.sort((a,b) => (b.work_time.start || "").localeCompare(a.work_time.start || "") || b.submitted_at.localeCompare(a.submitted_at));
+    let previousDay;
     for (const record of recent ? records.slice(0, 5) : records) {
-      const article = element("article"), body = element("div"), gallery = element("div",undefined,"figure-gallery");
+      const article = element("article"), body = element("div", undefined, "log-writing"), gallery = element("div",undefined,"figure-gallery");
       const names = record.authors.map(memberName).join(", ");
       const others = (record.contributors || []).map(memberName).join(", ");
       const date = record.work_time.start;
       const dateLabel = date ? new Intl.DateTimeFormat(undefined, {day:"numeric", month:"short", year:"numeric"}).format(new Date(date + "T12:00:00")) : record.work_time.reported_label;
-      article.append(element("p", [dateLabel, names, others && "with " + others].filter(Boolean).join(" · "), "entry-byline"));
+      if (dateLabel !== previousDay) {
+        list.append(element("div", dateLabel, "log-date"));
+        previousDay = dateLabel;
+      }
+      article.append(element("p", [names, others && "with " + others].filter(Boolean).join(" · "), "entry-byline"));
       if (recent) article.append(element("h3", state.issues.find(item => item.issue_id === record.primary_issue)?.title || record.title));
       renderEntryWriting(body, record.body); article.append(body);
       const assets = record.assets.map(id => state.assets.find(asset => asset.asset_id === id)).filter(Boolean);
@@ -60,7 +68,7 @@ export function captureView(api) {
         const link = element("a", asset.caption || asset.filename); link.href = asset.url; article.append(link,element("br"));
       }
       if (issue || recent) {
-        const button = element("button","Entry details","quiet"); button.onclick = () => api.open(record.entry_id); article.append(button);
+        const button = element("button","Read entry →","quiet log-link"); button.onclick = () => api.open(record.entry_id); article.append(button);
       } else if (state.issues.length) {
         const controls = element("div", undefined, "filing-controls");
         const host = element("div"), button = element("button", "File entry");
@@ -136,5 +144,5 @@ export function captureView(api) {
     finally { busy = false; form.inert = false; $("quick-save").disabled = false; }
   };
   reset();
-  return {render,leave,dirty:()=>dirty,busy:()=>busy};
+  return {render,leave,destination:()=>destinationId,dirty:()=>dirty,busy:()=>busy};
 }

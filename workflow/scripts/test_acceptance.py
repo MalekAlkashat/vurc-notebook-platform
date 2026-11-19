@@ -49,6 +49,7 @@ class Server:
         self.log = None
         self.port = None
         self.starts = 0
+        self.cookie = None
 
     def start(self):
         with socket.socket() as probe:
@@ -56,7 +57,11 @@ class Server:
             self.port = probe.getsockname()[1]
         self.starts += 1
         self.log = (self.output / f"server-{self.starts}.log").open("wb")
+        self.cookie = None
         environment = os.environ.copy()
+        credentials = {"username": "test-admin", "password": "test-only-publishing-password"}
+        environment["NOTEBOOK_ADMIN_USERNAME"] = credentials["username"]
+        environment["NOTEBOOK_ADMIN_PASSWORD"] = credentials["password"]
         environment["PYTHONPATH"] = os.pathsep.join([
             str(PROJECT), str(RENDERER), str(RENDERER / ".deps"),
             environment.get("PYTHONPATH", ""),
@@ -78,6 +83,12 @@ class Server:
             try:
                 status, value, _ = self.request("GET", "/api/state")
                 if status == 200:
+                    for endpoint in ("/api/previews", "/api/editions"):
+                        self.json("POST", endpoint, {"member_id": "not-an-admin", "label": "Rejected"}, expected=403)
+                    self.json("POST", "/api/admin/login", {**credentials, "password": "wrong"}, expected=401)
+                    code, _, headers = self.request("POST", "/api/admin/login", credentials)
+                    require(code == 200 and "httponly" in headers.get("set-cookie", "").lower(), "Admin session cookie missing")
+                    self.cookie = headers["set-cookie"].split(";", 1)[0]
                     return value
             except (OSError, http.client.HTTPException) as exc:
                 last_error = str(exc)
@@ -103,6 +114,8 @@ class Server:
     def request(self, method, path, data=None, headers=None):
         connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=20)
         supplied = {"Content-Type": "application/json"} if data is not None else {}
+        if self.cookie:
+            supplied["Cookie"] = self.cookie
         supplied.update(headers or {})
         body = json.dumps(data, ensure_ascii=False).encode("utf-8") if data is not None else None
         try:

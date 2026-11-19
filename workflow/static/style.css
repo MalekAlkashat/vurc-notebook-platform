@@ -390,3 +390,122 @@ body { background:var(--surface); }
   .quick-tools .file-picker, .quick-tools summary, #quick-save { min-height:44px; }
   .quick-file input, #quick-date, .identity-controls select { font-size:16px; }
 }
+
+.note-heading { margin:22px 0 6px; }
+.note-heading .note-label { float:left; margin:0; }
+.entry-prompts { text-align:right; font-size:13px; }
+.entry-prompts summary { cursor:pointer; color:var(--accent); font-weight:600; }
+.entry-prompts ul { clear:both; text-align:left; margin:10px 0; padding:8px 12px 8px 28px; background:var(--accent-soft); }
+.entry-prompts li + li { margin-top:4px; }
+#admin-form input { margin-bottom:12px; }
+@media (pointer:coarse) {
+  .entry-prompts summary { min-height:32px; }
+}
+
+/* The composer and the issue history are the two pages of the open notebook. */
+:root {
+  --surface: #e5e5d7;
+  --paper: #fcf9ed;
+  --ink: #252e27;
+  --muted: #505c4e;
+  --line: #cccbbb;
+  --accent: #214d3d;
+  --accent-soft: #e4ebdc;
+  --cover: #203d33;
+  --margin-ink: #b57664;
+  --book-serif: "Baskervville", Baskerville, Georgia, serif;
+  --page-padding: clamp(24px, 3.3vw, 52px);
+}
+.topbar {
+  color: #f7f1dd;
+  background: var(--cover);
+  border-bottom: 1px solid #142c24;
+  min-height: 72px;
+}
+.product h1 { font: 600 24px/1.1 var(--book-serif); letter-spacing: -.02em; }
+.product::before { border-color: #e0c58e; flex:none; }
+.view-nav button, .identity-controls button, .identity-controls label { color: #f7f1dd; }
+.view-nav button:not([aria-pressed=true]):hover, .identity-controls button:hover { color: var(--ink); }
+.view-nav [aria-pressed=true] { background: #f3ead1; color: var(--cover); }
+.identity-controls select { color: var(--cover); border-color: #c2cbbf; }
+.topbar :focus-visible { outline-color: #f3d7a1; }
+.workspace { max-width: 1430px; margin: auto; padding: clamp(20px, 3vw, 44px) clamp(16px, 4vw, 64px); }
+#capture-panel {
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  border: 1px solid #bdbca7;
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: 0 3px #d2d1bc, 0 4px #bdbca7, 0 7px #d4d3be, 0 8px #bdbca7, 0 12px 22px #272d2120;
+}
+#quick-form { padding: var(--page-padding); }
+.sheet-heading { align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.compose-title { font: 600 clamp(35px, 4.4vw, 60px)/1 var(--book-serif); letter-spacing: -.045em; }
+.date-control input { border-bottom: 1px solid var(--line); border-radius: 0; }
+.log-jump { display: none; }
+.entry-routing { border-bottom: 0; padding: 14px 0 0; }
+.issue-picker input { background: #fffdf5; border-color: #b8b9a5; }
+.issue-results { background: var(--paper); }
+.note-heading { margin-top: 17px; }
+#quick-note {
+  padding: 0 8px 0 16px;
+  border-left: 1px solid var(--margin-ink);
+  min-height: 7lh;
+  font: 19px/32px var(--book-serif);
+  background: repeating-linear-gradient(transparent 0 31px, #c8ccb8 31px 32px);
+}
+#quick-note::placeholder { font-style: italic; }
+.quick-tools { margin: 8px 0 12px; gap: 8px 16px; }
+.quick-tools .file-picker, .quick-tools summary { text-decoration: underline; text-underline-offset: 4px; }
+#quick-writer { font: italic 16px var(--book-serif); }
+.log-section {
+  padding: var(--page-padding);
+  border-left: 1px solid #c0bda8;
+  background: linear-gradient(90deg, #dad7c36b 0, transparent 20px);
+  border-radius: 0 4px 4px 0;
+}
+#capture-heading, .directory-head h2, #publication h2, dialog h2,
+.record-heading h2, .issue-context h2 {
+  font-family: var(--book-serif);
+  letter-spacing: -.025em;
+}
+#capture-heading { font-size: clamp(27px, 3vw, 42px); font-weight: 600; }
+#capture-purpose { font: 17px/1.35 var(--book-serif); color: var(--muted); }
+.log-date { border-bottom: 1px solid #bdbca9; padding: 6px 0; margin-top: 10px; font: 12px/1.5 var(--mono); color: var(--accent); }
+#timeline article { border-top: 0; border-bottom: 1px solid #dddaca; padding: 13px 0; }
+.log-writing { font: 17px/1.45 var(--book-serif); }
+.log-writing > :last-child { margin-bottom: 0; }
+#timeline .log-link { padding-left: 0; color: var(--accent); font-size: 13px; }
+#timeline figure { padding: 5px; background: #fffdf4; border: 1px solid #d4cfba; }
+#timeline figcaption { font: italic 14px/1.3 var(--book-serif); }
+:is(#entry-detail, #entry-form, #synthesis-panel, #synthesis-editor, #issue-context, #publication) {
+  max-width: 950px;
+  margin-inline: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(18px, 3vw, 40px);
+}
+#issue-context { margin-bottom: 12px; }
+#publication { margin: clamp(16px, 4vw, 52px) auto; }
+#publication .publish-bar, #publication .edition-section { padding: 10px 0; border: 0; background: transparent; }
+#publication .edition-section { border-top: 1px solid var(--line); margin-top: 14px; }
+.page-back { margin: 0 0 14px; padding-left: 0; color: var(--accent); }
+#issue-directory .row-button { border-radius: 0; border-bottom: 1px solid var(--line); }
+#issue-directory .row-button:hover { background: var(--accent-soft); }
+.test-footer { background: var(--cover); color: #ece8d7; }
+@media (max-width: 760px) {
+  .topbar { gap: 5px 10px; }
+  .product h1 { font-size: 18px; }
+  .workspace { padding: 13px 10px 24px; }
+  #capture-panel { display: block; }
+  #quick-form, .log-section { padding: 17px; }
+  .compose-title { font-size: clamp(29px, 8vw, 40px); }
+  .sheet-heading { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 4px 10px; }
+  .date-control { grid-area: 1 / 2 / 3 / 3; }
+  .log-jump { display: inline-block; width: fit-content; font-size: 13px; }
+  #quick-note { min-height: 5lh; font-size: 18px; }
+  .log-section { background: transparent; border-left: 0; border-top: 2px solid var(--line); margin: 0; }
+  .entry-prompts summary { min-height: 38px; }
+  #publication { margin-inline: 10px; }
+}

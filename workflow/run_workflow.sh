@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+if [ -f .env ]; then
+  set -a
+  . ./.env
+  set +a
+fi
 task_workflow_dir="$PWD"
 task_renderer_dir="$PWD/../notebook-renderer-poc"
 task_bundled_python="/Users/morshu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
