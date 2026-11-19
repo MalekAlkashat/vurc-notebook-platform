@@ -30,6 +30,23 @@ class StoreTests(unittest.TestCase):
     def correction(self, entry, **updates):
         return self.store.correct_entry(entry["entry_id"], {**self.fields, "expected_revision": entry["source_revision"], "reason": "Add the omitted unit.", **updates})
 
+    def test_file_inbox_capture_preserves_writer_receipt_and_is_retry_safe(self):
+        filer = self.store.create_member({"display_name": "Other student"})["member_id"]
+        data = {**self.fields, "request_id": "first-note", "primary_issue": None, "contributors": [filer]}
+        self.store.capture(data)
+        self.store.capture(data)
+        inbox, = self.store.state()["inbox"]
+        self.assertEqual(self.store.state()["entries"], [])
+        destination = {"member_id": filer, "primary_issue": self.issue["issue_id"]}
+        result = self.store.file_capture("first-note", destination)
+        self.assertEqual(self.store.file_capture("first-note", destination), result)
+        entry, = self.store.state()["entries"]
+        for field in ("body", "work_time", "submitted_at", "authors", "contributors", "assets"):
+            self.assertEqual(entry[field], inbox[field])
+        self.assertEqual(self.store.state()["inbox"], [])
+        with self.assertRaises(WorkflowError):
+            self.store.capture({**data, "body": "Changed."})
+
     def test_exact_source_fields_and_raw_request_bytes(self):
         raw = b'{  "raw": "Spacing in this HTTP payload remains." }\n'
         result = self.store.create_entry(self.fields, raw)

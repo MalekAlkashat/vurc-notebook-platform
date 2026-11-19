@@ -8,7 +8,7 @@ A local engineering notebook workbench and LaTeX/PDF renderer. Original student 
 
 | Working now | Planned next |
 | --- | --- |
-| Local issues, original entries/uploads, correction history, previews and fixed editions. | Capture inbox, independently stored writing sections and student review. |
+| Capture inbox, issue timelines, original entries/uploads, correction history, previews and fixed editions. | Independently stored writing sections and student review. |
 | Issue-wide synthesis demonstration with saved writing; no model service is called. | Versioned chapter/topic outline, cached LaTeX fragments and one master notebook assembly. |
 | Fictional examples and repeatable source/renderer checks. | Authenticated team access, backup/restore and a small student pilot. |
 

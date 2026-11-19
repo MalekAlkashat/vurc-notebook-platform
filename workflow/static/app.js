@@ -1,5 +1,6 @@
 "use strict";
 import { renderEntryWriting, renderGallery } from "./presentation.js";
+import { captureView } from "./capture.js";
 import { synthesisView } from "./synthesis.js";
 
 const $ = (id) => document.getElementById(id);
@@ -17,16 +18,33 @@ let editorDirty = false;
 let uploading = false;
 let activeJobId = null;
 let jobTimer = null;
-let selectedMember = readPreference("notebook-test-member");
+const writerCookie = "notebook_writer_" + (location.port || "default");
+const writerPreference = "notebook-test-member";
+let selectedMember = readWriter();
 const synthesis = synthesisView({ notebook: () => notebook, issue: () => selectedIssue,
   member: () => selectedMember, request, refresh: refreshState, status, chooseEntry });
 
-function readPreference(key) {
-  try { return localStorage.getItem(key) || ""; } catch { return ""; }
+const capture = captureView({state: () => notebook, issue: () => selectedIssue, member: () => selectedMember,
+  request, refresh: refreshState, status, open: chooseEntry, chooseIssue, createIssue: openIssueForm, base64: fileBase64});
+
+function readWriter() {
+  try {
+    const cookie = document.cookie.split("; ").find(part => part.startsWith(writerCookie + "="));
+    if (cookie) return decodeURIComponent(cookie.slice(writerCookie.length + 1));
+  } catch { /* Cookie access can be blocked by the browser. */ }
+  try { return localStorage.getItem(writerPreference) || ""; } catch { return ""; }
 }
 
-function savePreference(key, value) {
-  try { localStorage.setItem(key, value); } catch { /* The workflow still works without local preferences. */ }
+function rememberWriter(value) {
+  try {
+    document.cookie = writerCookie + "=" + encodeURIComponent(value)
+      + "; Path=/; SameSite=Strict; Max-Age=" + (value ? 15552000 : 0)
+      + (location.protocol === "https:" ? "; Secure" : "");
+  } catch { /* Keep the in-memory selection when cookies are unavailable. */ }
+  try {
+    if (value) localStorage.setItem(writerPreference, value);
+    else localStorage.removeItem(writerPreference);
+  } catch { /* Storage is optional. */ }
 }
 
 function node(tag, text, className) {
@@ -74,6 +92,7 @@ function memberRequired() {
 function discardEditor() {
   if (editorDirty && !window.confirm("Discard the unsaved changes in this entry form?")) return false;
   if (!synthesis.close()) return false;
+  if (!capture.leave()) return false;
   editorDirty = false;
   return true;
 }
@@ -107,20 +126,23 @@ async function refreshState(initial = false) {
   refresh.textContent = "Refreshing…";
   try {
     notebook = await request("/api/state");
-    for (const key of ["members", "issues", "entries", "assets", "editions", "jobs", "syntheses"]) notebook[key] ||= [];
+    for (const key of ["members", "issues", "entries", "assets", "editions", "jobs", "syntheses", "inbox"]) notebook[key] ||= [];
     if (!notebook.members.some((member) => member.member_id === selectedMember)) selectedMember = "";
     if (selectedIssue && !notebook.issues.some((issue) => issue.issue_id === selectedIssue)) selectedIssue = null;
+    if (initial) rememberWriter(selectedMember);
     if (selectedEntry && !notebook.entries.some((entry) => entry.entry_id === selectedEntry)) selectedEntry = null;
     renderMembers(); renderIndexes(); renderEditions(); updateAvailability();
     $("notebook-count").textContent = `${notebook.issues.length} ${notebook.issues.length === 1 ? "issue" : "issues"} · ${notebook.entries.length} ${notebook.entries.length === 1 ? "entry" : "entries"} in the current notebook`;
     if (!notebook.runtime_ready) status("Writing and saving are available. PDF building needs the local renderer runtime to be set up.");
     if (initial) {
-      selectedIssue = notebook.issues[0]?.issue_id || null;
-      if (selectedIssue) chooseIssue(selectedIssue);
+      selectedIssue = null;
+      chooseIssue(selectedIssue);
       const unfinished = notebook.jobs.find((job) => ["queued", "running"].includes(job.status));
       if (unfinished) watchJob(unfinished);
     }
-    if (selectedEntry && $("entry-form").hidden) renderEntry();
+    $("inbox").textContent = notebook.inbox.length ? "Inbox · " + notebook.inbox.length : "Inbox";
+    if (!$("capture-panel").hidden) capture.render();
+    else if (selectedEntry && $("entry-form").hidden) renderEntry();
     else if (selectedIssue && $("entry-form").hidden && !synthesis.isEditing()) showSynthesis();
     return true;
   } catch (error) {
@@ -138,7 +160,7 @@ async function refreshState(initial = false) {
 
 function renderMembers() {
   const select = $("member-select");
-  select.replaceChildren(new Option("Choose a student", ""));
+  select.replaceChildren(new Option("Choose your name", ""));
   for (const member of notebook.members) select.add(new Option(member.display_name, member.member_id));
   select.value = selectedMember;
 }
@@ -158,9 +180,15 @@ function renderIndexes() {
   const issues = $("issue-list");
   issues.replaceChildren();
   if (!notebook.issues.length) issues.append(node("li", "No issues yet. Add a student, then create the question you are working on.", "empty"));
-  for (const issue of notebook.issues) {
+  const issueQuery = $("directory-search").value.trim().toLocaleLowerCase();
+  const visibleIssues = notebook.issues.filter(issue => (issue.title + " " + issue.purpose).toLocaleLowerCase().includes(issueQuery));
+  if (notebook.issues.length && !visibleIssues.length) issues.append(node("li", "No matching issues.", "empty"));
+  for (const issue of visibleIssues) {
     const count = issue.entry_count ?? notebook.entries.filter((entry) => entry.primary_issue === issue.issue_id).length;
-    issues.append(indexRow(issue.title, `${issue.state || "open"} · ${count} ${count === 1 ? "entry" : "entries"}`, issue.issue_id === selectedIssue, () => chooseIssue(issue.issue_id)));
+    issues.append(indexRow(issue.title, `${issue.state || "open"} · ${count} ${count === 1 ? "entry" : "entries"}`, issue.issue_id === selectedIssue, () => {
+      chooseIssue(issue.issue_id);
+      if (window.matchMedia("(max-width: 650px)").matches && !$("capture-panel").hidden) $("workspace").focus();
+    }));
   }
   const query = $("entry-search").value.toLocaleLowerCase();
   const entries = notebook.entries.filter((entry) => (!selectedIssue || entry.primary_issue === selectedIssue) && `${entry.title}\n${entry.body}`.toLocaleLowerCase().includes(query));
@@ -181,14 +209,19 @@ function renderIssueContext() {
 }
 
 function chooseIssue(id) {
-  if (!discardEditor()) return;
+  if (capture.busy()) return;
+  if ($("capture-panel").hidden && !discardEditor()) return;
+  publicationView(false);
   selectedIssue = id; selectedEntry = null; correctingEntry = null;
   $("entry-form").hidden = true;
   $("entry-detail").hidden = true;
   $("workspace-empty").hidden = true;
   $("evidence-feedback").hidden = true;
   renderIndexes(); updateAvailability();
-  showSynthesis();
+  $("issue-context").hidden = true;
+  $("inbox").setAttribute("aria-pressed", String(!id));
+  capture.render();
+  setBrowse(false);
 }
 
 function showSynthesis() {
@@ -201,6 +234,8 @@ function showSynthesis() {
 
 function chooseEntry(id) {
   if (!discardEditor()) return;
+  setBrowse(false);
+  publicationView(false);
   selectedEntry = id;
   const entry = notebook.entries.find((record) => record.entry_id === id);
   if (entry) selectedIssue = entry.primary_issue;
@@ -326,6 +361,8 @@ function dateMode() {
 
 function openEditor(entry = null) {
   if (!memberRequired() || !selectedIssue || !discardEditor()) return;
+  setBrowse(false);
+  publicationView(false);
   const form = $("entry-form"); form.reset();
   correctingEntry = entry;
   attachedAssets = [...(entry?.assets || [])];
@@ -359,7 +396,7 @@ function entryPayload() {
     member_id: selectedMember, primary_issue: selectedIssue,
     title: form.elements.title.value, entry_type: form.elements.entry_type.value,
     body: form.elements.body.value, work_date: $("unknown-date").checked ? null : $("work-date").value,
-    time_label: $("time-label").value, assets: [...attachedAssets]
+    time_label: $("time-label").value || $("work-date").value, assets: [...attachedAssets]
   };
   for (const key of Object.keys(detailFields)) payload[key] = form.elements[key].value;
   if (correctingEntry) {
@@ -530,7 +567,7 @@ async function addStudent(event) {
   formBusy(form, true); feedback(form.querySelector(".form-feedback"), "Saving student name…");
   try {
     const member = await request("/api/members", { display_name });
-    selectedMember = member.member_id; savePreference("notebook-test-member", selectedMember);
+    selectedMember = member.member_id; rememberWriter(selectedMember);
     $("student-dialog").close(); await refreshState(); status("Student name saved and selected for this local test.");
   } catch (error) { feedback(form.querySelector(".form-feedback"), error.message, true); }
   finally { formBusy(form, false); }
@@ -538,7 +575,7 @@ async function addStudent(event) {
 
 async function addIssue(event) {
   event.preventDefault();
-  if (!memberRequired() || !discardEditor()) return;
+  if (!memberRequired() || capture.busy() || ($("capture-panel").hidden && !discardEditor())) return;
   const form = $("issue-form");
   const payload = { member_id: selectedMember, title: $("issue-title").value, purpose: $("issue-purpose").value };
   formBusy(form, true); feedback(form.querySelector(".form-feedback"), "Saving issue…");
@@ -550,25 +587,42 @@ async function addIssue(event) {
     $("entry-detail").hidden = true;
     $("workspace-empty").hidden = false;
     $("evidence-feedback").hidden = true;
-    form.hidden = true; await refreshState(); status("Issue saved. Write the first entry when you are ready.");
-    $("new-entry").focus();
+    form.hidden = true; await refreshState(); chooseIssue(issue.issue_id); status("Issue saved. Write the first entry when you are ready.");
+    $("quick-note").focus();
   } catch (error) { feedback(form.querySelector(".form-feedback"), error.message, true); }
   finally { formBusy(form, false); }
 }
 
 $("member-select").addEventListener("change", () => {
-  selectedMember = $("member-select").value; savePreference("notebook-test-member", selectedMember);
+  if (capture.busy()) { $("member-select").value = selectedMember; return; }
+  const onTimeline = !selectedEntry && $("synthesis-panel").hidden && $("entry-form").hidden && !synthesis.isEditing();
+  selectedMember = $("member-select").value; rememberWriter(selectedMember);
   updateAvailability(); $("correct-entry").disabled = !selectedMember;
+  if (onTimeline) capture.render();
   if (!$("synthesis-panel").hidden) synthesis.render();
-  if (selectedMember) status("Selected writer updated. Saved source revisions keep their original attribution.");
+  if (selectedMember) status("Writer selected for this browser.");
 });
-$("add-student").addEventListener("click", () => { $("student-form").reset(); feedback($("student-form").querySelector(".form-feedback"), ""); $("student-dialog").showModal(); });
+$("add-student").addEventListener("click", () => { if (capture.busy()) return; $("student-form").reset(); feedback($("student-form").querySelector(".form-feedback"), ""); $("student-dialog").showModal(); });
 $("cancel-student").addEventListener("click", () => $("student-dialog").close());
 $("student-form").addEventListener("submit", addStudent);
-$("new-issue").addEventListener("click", () => {
-  if (!memberRequired()) return;
-  $("issue-form").hidden = false; $("issue-form").reset(); feedback($("issue-form").querySelector(".form-feedback"), ""); $("issue-title").focus();
-});
+function setBrowse(open) {
+  const directory = $("issue-directory");
+  if (open && !directory.open) directory.showModal();
+  if (!open && directory.open) directory.close();
+}
+$("browse-toggle").onclick = () => { setBrowse(true); $("directory-search").focus(); };
+$("close-directory").onclick = () => setBrowse(false);
+$("directory-search").oninput = renderIndexes;
+function openIssueForm(title = "") {
+  if (!selectedMember) { setBrowse(false); memberRequired(); return; }
+  setBrowse(true);
+  const form = $("issue-form");
+  form.reset(); form.hidden = false;
+  $("issue-title").value = title;
+  feedback(form.querySelector(".form-feedback"), "");
+  $("issue-title").focus();
+}
+$("new-issue").onclick = () => openIssueForm();
 $("cancel-issue").addEventListener("click", () => { $("issue-form").hidden = true; $("new-issue").focus(); });
 $("issue-form").addEventListener("submit", addIssue);
 $("new-entry").addEventListener("click", () => openEditor());
@@ -576,7 +630,7 @@ $("correct-entry").addEventListener("click", () => openEditor(notebook.entries.f
 $("cancel-entry").addEventListener("click", () => {
   if (!discardEditor()) return;
   $("entry-form").hidden = true;
-  if (selectedEntry) renderEntry(); else showSynthesis();
+  if (selectedEntry) renderEntry(); else chooseIssue(selectedIssue);
   $("new-entry").focus();
 });
 $("entry-form").addEventListener("input", () => { editorDirty = true; });
@@ -586,7 +640,26 @@ $("unknown-date").addEventListener("change", dateMode);
 $("upload-asset").addEventListener("click", uploadAsset);
 $("entry-search").addEventListener("input", renderIndexes);
 $("history-panel").addEventListener("toggle", loadHistory);
-$("show-synthesis").addEventListener("click", () => chooseIssue(selectedIssue));
+function readSynthesis() {
+  if (!discardEditor()) return;
+  selectedEntry = null;
+  $("entry-form").hidden = true;
+  showSynthesis();
+}
+$("show-synthesis").addEventListener("click", readSynthesis);
+$("capture-synthesis").addEventListener("click", readSynthesis);
+$("inbox").addEventListener("click", () => chooseIssue(null));
+function publicationView(active) {
+  $("publication").hidden = !active;
+  document.querySelector(".workbench").hidden = active;
+  $("updates-view").setAttribute("aria-pressed", String(!active));
+  $("notebook-view").setAttribute("aria-pressed", String(active));
+}
+$("updates-view").onclick = () => {
+  publicationView(false);
+  if ($("capture-panel").hidden) chooseIssue(selectedIssue);
+};
+$("notebook-view").onclick = () => publicationView(true);
 $("preview-notebook").addEventListener("click", requestPreview);
 $("create-edition").addEventListener("click", () => { if (!memberRequired()) return; $("edition-form").reset(); feedback($("edition-form").querySelector(".form-feedback"), ""); $("edition-dialog").showModal(); });
 $("cancel-edition").addEventListener("click", () => $("edition-dialog").close());
@@ -600,5 +673,5 @@ $("refresh-state").addEventListener("click", async () => {
     else { const unfinished = notebook.jobs.find((job) => ["queued", "running"].includes(job.status)); if (unfinished) watchJob(unfinished); }
   }
 });
-window.addEventListener("beforeunload", (event) => { if (editorDirty || synthesis.dirty()) { event.preventDefault(); event.returnValue = ""; } });
+window.addEventListener("beforeunload", (event) => { if (editorDirty || capture.dirty() || synthesis.dirty()) { event.preventDefault(); event.returnValue = ""; } });
 refreshState(true);
