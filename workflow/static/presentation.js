@@ -62,7 +62,7 @@ export function renderGallery(container, figures, assets) {
     if (!asset?.mime_type.startsWith("image/")) continue;
     const item = element("figure", undefined, "evidence-figure");
     const link = element("a"); link.href = asset.url; link.target = "_blank"; link.rel = "noopener";
-    const image = element("img"); image.src = asset.url; image.alt = figure.caption || asset.filename; image.loading = "lazy";
+    const image = element("img"); image.src = asset.preview_url || asset.url; image.alt = figure.caption || asset.filename; image.loading = "lazy";
     image.addEventListener("error", () => { image.hidden = true; link.append(element("span", "Image unavailable. Open original file.")); });
     link.append(image); item.append(link);
     const caption = element("figcaption", figure.caption || asset.filename);

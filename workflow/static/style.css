@@ -381,3 +381,12 @@ body { background:var(--surface); }
   .product::before { display:none; }
   .view-nav button { padding:6px; }
 }
+
+.camera-picker { display:none; }
+#quick-feedback { overflow-wrap:anywhere; }
+@media (pointer:coarse) {
+  .camera-picker { display:block; }
+  .quick-tools { gap:4px 14px; }
+  .quick-tools .file-picker, .quick-tools summary, #quick-save { min-height:44px; }
+  .quick-file input, #quick-date, .identity-controls select { font-size:16px; }
+}

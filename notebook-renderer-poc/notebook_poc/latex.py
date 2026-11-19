@@ -337,7 +337,11 @@ class Writer:
                 self.add(code_block(code_text.splitlines()))
                 self.map_text("entries", row, field + ".exact_source", code_text, code_text.splitlines())
         for asset_id in row.get("assets", []):
-            self.figure(asset_id, "entries", row)
+            asset = next(item for item in self.bundle["assets"] if item["asset_id"] == asset_id)
+            if asset["mime_type"].startswith("model/") or asset["mime_type"] in {"application/acad", "application/dxf"}:
+                self.add(r"\textbf{CAD attachment} " + escape(asset.get("filename", asset_id)) + r"\par" + "\n")
+            else:
+                self.figure(asset_id, "entries", row)
         for index, rel in enumerate(row.get("relationships", [])):
             self.add(r"\needspace{5\baselineskip}" + "\n")
             revision = rel.get("target_revision")

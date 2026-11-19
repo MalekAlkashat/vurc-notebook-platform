@@ -47,6 +47,17 @@ class StoreTests(unittest.TestCase):
         with self.assertRaises(WorkflowError):
             self.store.capture({**data, "body": "Changed."})
 
+    def test_agent_index_links_cad_to_its_entry_without_treating_it_as_code(self):
+        cad = b"solid bracket\nendsolid bracket\n"
+        asset = self.store.create_asset({"member_id": self.member["member_id"], "filename": "bracket.stl",
+                                        "content_base64": base64.b64encode(cad).decode(), "caption": "Prototype"})
+        entry = self.entry(assets=[asset["asset_id"]])["entry"]
+        self.assertEqual(entry["code_references"], [])
+        indexed, = self.store.agent_index()["issues"][0]["entries"]
+        self.assertEqual(indexed["revision"], entry["source_revision"])
+        self.assertEqual(indexed["attachments"], [asset])
+        self.assertEqual((self.root / asset["original_locator"]).read_bytes(), cad)
+
     def test_exact_source_fields_and_raw_request_bytes(self):
         raw = b'{  "raw": "Spacing in this HTTP payload remains." }\n'
         result = self.store.create_entry(self.fields, raw)

@@ -124,6 +124,15 @@ def build(input_path, edition_id, output_dir, *, compiler=None, offline=True, pu
             retained = staging / locator
             retained.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, retained)
+            if row["mime_type"] == "image/heic":
+                preview = row["preview"]
+                source = (base / preview["path"]).resolve()
+                if not source.is_relative_to(base) or digest(source) != preview["sha256"]:
+                    raise ValueError("HEIC preview changed during build: " + row["asset_id"])
+                retained_preview = staging / preview["path"]
+                retained_preview.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, retained_preview)
+                media_hashes[preview["path"]] = digest(retained_preview)
             target = media / (hashlib.sha256(row["asset_id"].encode()).hexdigest()[:12] + source.suffix.lower())
             shutil.copy2(source, target)
             asset_paths[row["asset_id"]] = "media/" + target.name

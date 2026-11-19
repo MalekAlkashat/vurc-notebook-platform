@@ -97,14 +97,17 @@ export function captureView(api) {
     }
   }
   form.oninput = event => { if (event.target.id !== "quick-destination") dirty = true; };
-  $("quick-files").onchange = event => {
+  function addFiles(event) {
     const chosen = [...event.target.files]; event.target.value = "";
     if (chosen.some(file => file.size > 10*1024*1024) || chosen.length + files.length > 30) {
       $("quick-feedback").textContent = "Choose up to 30 files, each 10 MiB or smaller."; return;
     }
-    for (const file of chosen) files.push({file, caption:"", url:file.type.startsWith("image/") ? URL.createObjectURL(file) : null});
+    for (const file of chosen) files.push({file, caption:"", url:/^image\/(jpeg|png)$/.test(file.type) ? URL.createObjectURL(file) : null});
+    $("quick-feedback").textContent = "";
     dirty = true; previews();
-  };
+  }
+  $("quick-files").onchange = addFiles;
+  $("quick-camera").onchange = addFiles;
   form.onsubmit = async event => {
     event.preventDefault(); if (busy) return;
     if (!api.member()) {
@@ -117,14 +120,19 @@ export function captureView(api) {
       work_date:date || null, time_label:date || "Date unknown",
       contributors:[...$("quick-people").querySelectorAll(":checked")].map(input => input.value)};
     busy = true; form.inert = true; $("quick-feedback").textContent = "Saving update…";
+    let uploadName;
     try {
-      for (const item of files) {
+      for (const [index, item] of files.entries()) {
+        uploadName = item.file.name;
+        $("quick-feedback").textContent = `Uploading ${index + 1} of ${files.length} · ${item.file.name}`;
         if (!item.asset) item.asset = await api.request("/api/assets",{member_id:member,filename:item.file.name,
           caption:item.caption,content_base64:await api.base64(item.file)});
       }
+      uploadName = null;
+      $("quick-feedback").textContent = "Saving entry…";
       await api.request("/api/captures",{...data,assets:files.map(item => item.asset.asset_id)});
       reset(); if (await api.refresh()) api.status(issue ? "Entry saved to " + (api.state().issues.find(item => item.issue_id === issue)?.title || "this issue") + "." : "Entry saved to Inbox.");
-    } catch(error) { $("quick-feedback").textContent = error.message; previews(); }
+    } catch(error) { $("quick-feedback").textContent = uploadName ? uploadName + " · " + error.message : error.message; previews(); }
     finally { busy = false; form.inert = false; $("quick-save").disabled = false; }
   };
   reset();
