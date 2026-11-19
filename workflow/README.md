@@ -34,11 +34,11 @@ Local records and uploads are excluded from Git. The default data directory is `
 
 ## Try the complete sequence
 
-1. Add/select your self-declared student identity.
+1. Select your name or choose **Add name**. This browser remembers the writer using a first-party cookie for 180 days and local storage when available. Switch names in **Writing as** when sharing a device.
 2. Create an issue with the question or purpose being investigated.
-3. Type a note under **Add an update**, confirm its work date, and select any teammates and files. Caption photos and choose **Save update**. Use **Inbox** for loose updates and file them under an issue later. Under **Find a source entry**, **Write entry** opens the detailed test or decision form.
+3. Under **New entry**, choose **File under** and write what happened, confirm its work date, and select any teammates and files. Caption photos and choose **Save entry**. Use **Inbox** for loose updates and file them under an issue later. Under **Search entries**, **Write entry** opens the detailed test or decision form.
 4. Read any evidence questions. A missing test detail or caption does not invent a value or silently rewrite the source.
-5. Open **Notebook** and request a PDF preview and open the resulting draft. A preview does not add a fixed edition to the edition history.
+5. Open **Publish** and request a PDF preview and open the resulting draft. A preview does not add a fixed edition to the edition history.
 6. Create a named edition. Its source revision selections are pinned when you request it.
 7. Open the saved entry, begin a correction, give the reason and save a new revision.
 8. Create another edition. Open both PDFs and the source history to compare them.

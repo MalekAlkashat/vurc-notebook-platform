@@ -18,19 +18,33 @@ let editorDirty = false;
 let uploading = false;
 let activeJobId = null;
 let jobTimer = null;
-let selectedMember = readPreference("notebook-test-member");
+const writerCookie = "notebook_writer_" + (location.port || "default");
+const writerPreference = "notebook-test-member";
+let selectedMember = readWriter();
 const synthesis = synthesisView({ notebook: () => notebook, issue: () => selectedIssue,
   member: () => selectedMember, request, refresh: refreshState, status, chooseEntry });
 
 const capture = captureView({state: () => notebook, issue: () => selectedIssue, member: () => selectedMember,
   request, refresh: refreshState, status, open: chooseEntry, base64: fileBase64});
 
-function readPreference(key) {
-  try { return localStorage.getItem(key) || ""; } catch { return ""; }
+function readWriter() {
+  try {
+    const cookie = document.cookie.split("; ").find(part => part.startsWith(writerCookie + "="));
+    if (cookie) return decodeURIComponent(cookie.slice(writerCookie.length + 1));
+  } catch { /* Cookie access can be blocked by the browser. */ }
+  try { return localStorage.getItem(writerPreference) || ""; } catch { return ""; }
 }
 
-function savePreference(key, value) {
-  try { localStorage.setItem(key, value); } catch { /* The workflow still works without local preferences. */ }
+function rememberWriter(value) {
+  try {
+    document.cookie = writerCookie + "=" + encodeURIComponent(value)
+      + "; Path=/; SameSite=Strict; Max-Age=" + (value ? 15552000 : 0)
+      + (location.protocol === "https:" ? "; Secure" : "");
+  } catch { /* Keep the in-memory selection when cookies are unavailable. */ }
+  try {
+    if (value) localStorage.setItem(writerPreference, value);
+    else localStorage.removeItem(writerPreference);
+  } catch { /* Storage is optional. */ }
 }
 
 function node(tag, text, className) {
@@ -115,14 +129,13 @@ async function refreshState(initial = false) {
     for (const key of ["members", "issues", "entries", "assets", "editions", "jobs", "syntheses", "inbox"]) notebook[key] ||= [];
     if (!notebook.members.some((member) => member.member_id === selectedMember)) selectedMember = "";
     if (selectedIssue && !notebook.issues.some((issue) => issue.issue_id === selectedIssue)) selectedIssue = null;
-    $("inbox").textContent = notebook.inbox.length ? "Inbox · " + notebook.inbox.length : "Inbox";
-    if (!$("capture-panel").hidden) capture.render();
-    else if (selectedEntry && !notebook.entries.some((entry) => entry.entry_id === selectedEntry)) selectedEntry = null;
+    if (initial) rememberWriter(selectedMember);
+    if (selectedEntry && !notebook.entries.some((entry) => entry.entry_id === selectedEntry)) selectedEntry = null;
     renderMembers(); renderIndexes(); renderEditions(); updateAvailability();
     $("notebook-count").textContent = `${notebook.issues.length} ${notebook.issues.length === 1 ? "issue" : "issues"} · ${notebook.entries.length} ${notebook.entries.length === 1 ? "entry" : "entries"} in the current notebook`;
     if (!notebook.runtime_ready) status("Writing and saving are available. PDF building needs the local renderer runtime to be set up.");
     if (initial) {
-      selectedIssue = notebook.issues[0]?.issue_id || null;
+      selectedIssue = null;
       chooseIssue(selectedIssue);
       const unfinished = notebook.jobs.find((job) => ["queued", "running"].includes(job.status));
       if (unfinished) watchJob(unfinished);
@@ -147,7 +160,7 @@ async function refreshState(initial = false) {
 
 function renderMembers() {
   const select = $("member-select");
-  select.replaceChildren(new Option("Choose a student", ""));
+  select.replaceChildren(new Option("Choose your name", ""));
   for (const member of notebook.members) select.add(new Option(member.display_name, member.member_id));
   select.value = selectedMember;
 }
@@ -193,7 +206,8 @@ function renderIssueContext() {
 }
 
 function chooseIssue(id) {
-  if (!discardEditor()) return;
+  if (capture.busy()) return;
+  if ($("capture-panel").hidden && !discardEditor()) return;
   selectedIssue = id; selectedEntry = null; correctingEntry = null;
   $("entry-form").hidden = true;
   $("entry-detail").hidden = true;
@@ -203,6 +217,7 @@ function chooseIssue(id) {
   $("issue-context").hidden = true;
   $("inbox").setAttribute("aria-pressed", String(!id));
   capture.render();
+  setBrowse(false);
 }
 
 function showSynthesis() {
@@ -544,7 +559,7 @@ async function addStudent(event) {
   formBusy(form, true); feedback(form.querySelector(".form-feedback"), "Saving student name…");
   try {
     const member = await request("/api/members", { display_name });
-    selectedMember = member.member_id; savePreference("notebook-test-member", selectedMember);
+    selectedMember = member.member_id; rememberWriter(selectedMember);
     $("student-dialog").close(); await refreshState(); status("Student name saved and selected for this local test.");
   } catch (error) { feedback(form.querySelector(".form-feedback"), error.message, true); }
   finally { formBusy(form, false); }
@@ -552,7 +567,7 @@ async function addStudent(event) {
 
 async function addIssue(event) {
   event.preventDefault();
-  if (!memberRequired() || !discardEditor()) return;
+  if (!memberRequired() || capture.busy() || ($("capture-panel").hidden && !discardEditor())) return;
   const form = $("issue-form");
   const payload = { member_id: selectedMember, title: $("issue-title").value, purpose: $("issue-purpose").value };
   formBusy(form, true); feedback(form.querySelector(".form-feedback"), "Saving issue…");
@@ -571,17 +586,30 @@ async function addIssue(event) {
 }
 
 $("member-select").addEventListener("change", () => {
-  if (capture.busy() || (capture.dirty() && !capture.leave())) { $("member-select").value = selectedMember; return; }
+  if (capture.busy()) { $("member-select").value = selectedMember; return; }
   const onTimeline = !selectedEntry && $("synthesis-panel").hidden && $("entry-form").hidden && !synthesis.isEditing();
-  selectedMember = $("member-select").value; savePreference("notebook-test-member", selectedMember);
+  selectedMember = $("member-select").value; rememberWriter(selectedMember);
   updateAvailability(); $("correct-entry").disabled = !selectedMember;
   if (onTimeline) capture.render();
   if (!$("synthesis-panel").hidden) synthesis.render();
-  if (selectedMember) status("Selected writer updated. Saved source revisions keep their original attribution.");
+  if (selectedMember) status("Writer selected for this browser.");
 });
-$("add-student").addEventListener("click", () => { if (capture.busy() || capture.dirty()) { status("Save or discard the current update before adding a student.", true); return; } $("student-form").reset(); feedback($("student-form").querySelector(".form-feedback"), ""); $("student-dialog").showModal(); });
+$("add-student").addEventListener("click", () => { if (capture.busy()) return; $("student-form").reset(); feedback($("student-form").querySelector(".form-feedback"), ""); $("student-dialog").showModal(); });
 $("cancel-student").addEventListener("click", () => $("student-dialog").close());
 $("student-form").addEventListener("submit", addStudent);
+function setBrowse(open) {
+  $("browse-toggle").setAttribute("aria-expanded", String(open));
+}
+$("browse-toggle").onclick = () => setBrowse($("browse-toggle").getAttribute("aria-expanded") !== "true");
+$("quick-destination").onchange = event => {
+  if (event.target.value === "create-issue") {
+    event.target.value = selectedIssue || "";
+    setBrowse(true);
+    $("new-issue").click();
+    return;
+  }
+  chooseIssue(event.target.value || null);
+};
 $("new-issue").addEventListener("click", () => {
   if (!memberRequired()) return;
   $("issue-form").hidden = false; $("issue-form").reset(); feedback($("issue-form").querySelector(".form-feedback"), ""); $("issue-title").focus();

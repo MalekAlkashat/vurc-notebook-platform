@@ -20,11 +20,16 @@ export function captureView(api) {
     const state = api.state(), issue = state.issues.find(item => item.issue_id === api.issue());
     $("capture-panel").hidden = false;
     $("capture-heading").textContent = issue?.title || "Inbox";
-    $("capture-purpose").textContent = issue?.purpose || "Save an update here when its issue is still undecided.";
+    $("capture-purpose").textContent = issue?.purpose || "Entries waiting for an issue.";
+    const destination = $("quick-destination");
+    destination.replaceChildren(new Option("Inbox · file later", ""));
+    for (const item of state.issues) destination.add(new Option(item.title, item.issue_id));
+    destination.add(new Option("+ Create an issue", "create-issue"));
+    destination.value = issue?.issue_id || "";
     $("capture-synthesis").hidden = !issue;
     const memberName = id => state.members.find(item => item.member_id === id)?.display_name || "Unknown student";
-    $("quick-writer").textContent = api.member() ? "Writing as " + memberName(api.member()) : "Choose a writer above";
-    $("quick-save").disabled = busy || !api.member();
+    $("quick-writer").textContent = api.member() ? "Writing as " + memberName(api.member()) : "Choose your name to sign";
+    $("quick-save").disabled = busy;
     const people = $("quick-people");
     const selected = [...people.querySelectorAll(":checked")].map(input => input.value);
     people.replaceChildren();
@@ -64,7 +69,7 @@ export function captureView(api) {
       }
       list.append(article);
     }
-    if (!records.length) list.append(element("p",issue ? "No updates for this issue yet." : "No updates waiting to be filed.","empty"));
+    if (!records.length) list.append(element("p",issue ? "No updates for this issue yet." : "Your unfiled entries will appear here.","empty"));
   }
   function previews() {
     const area = $("quick-previews"); area.replaceChildren();
@@ -90,7 +95,12 @@ export function captureView(api) {
     dirty = true; previews();
   };
   form.onsubmit = async event => {
-    event.preventDefault(); if (busy || !api.member()) return;
+    event.preventDefault(); if (busy) return;
+    if (!api.member()) {
+      $("quick-feedback").textContent = "Choose your name to sign this entry.";
+      if (api.state().members.length) $("member-select").focus(); else $("add-student").click();
+      return;
+    }
     const member = api.member(), issue = api.issue(), date = $("quick-date").value;
     const data = {member_id:member, primary_issue:issue, request_id:requestId, body:$("quick-note").value,
       work_date:date || null, time_label:date || "Date unknown",
@@ -102,9 +112,9 @@ export function captureView(api) {
           caption:item.caption,content_base64:await api.base64(item.file)});
       }
       await api.request("/api/captures",{...data,assets:files.map(item => item.asset.asset_id)});
-      reset(); if (await api.refresh()) api.status(issue ? "Update saved to this issue." : "Update saved to the inbox.");
+      reset(); if (await api.refresh()) api.status(issue ? "Entry saved to " + (api.state().issues.find(item => item.issue_id === issue)?.title || "this issue") + "." : "Entry saved to Inbox.");
     } catch(error) { $("quick-feedback").textContent = error.message; previews(); }
-    finally { busy = false; form.inert = false; $("quick-save").disabled = !api.member(); }
+    finally { busy = false; form.inert = false; $("quick-save").disabled = false; }
   };
   reset();
   return {render,leave,dirty:()=>dirty,busy:()=>busy};
