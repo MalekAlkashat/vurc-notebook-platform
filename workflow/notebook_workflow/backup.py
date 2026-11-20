@@ -8,7 +8,9 @@ import os
 from pathlib import Path, PurePosixPath
 import shutil
 import sqlite3
+import stat
 import threading
+import time
 import uuid
 
 import yaml
@@ -36,7 +38,17 @@ def remove_tree(path, parent):
     path, parent = Path(path), Path(parent).resolve()
     if path.is_symlink() or path.resolve().parent != parent or path.resolve() == parent:
         raise ValueError("Refusing to remove a directory outside its expected parent.")
-    shutil.rmtree(io_path(path))
+    def retry_readonly(function, name, error):
+        # OneDrive marks locally synced directories read-only on Windows.
+        # Only clear that attribute inside the already confined deletion target.
+        item = Path(name)
+        if (os.name != "nt" or not isinstance(error[1], PermissionError)
+                or not item.resolve().is_relative_to(io_path(path).resolve())
+                or not (item.stat().st_file_attributes & stat.FILE_ATTRIBUTE_READONLY)):
+            raise error[1]
+        os.chmod(item, item.stat().st_mode | stat.S_IWRITE)
+        function(name)
+    shutil.rmtree(io_path(path), onerror=retry_readonly)
 
 
 def contained(root, relative):
@@ -265,9 +277,13 @@ class BackupManager:
             self.thread.join(timeout=2)
 
     def _schedule(self):
+        next_run = 0
         while not self.stop_event.is_set():
-            self.run(force=False)
-            self.stop_event.wait(3600)
+            if time.monotonic() >= next_run or self.status().get("error"):
+                self.run(force=False)
+                next_run = time.monotonic() + 3600
+            # Also notices a failed manual backup while the hourly check is not due.
+            self.stop_event.wait(60)
 
     def request(self):
         if not self.destination:
