@@ -575,3 +575,32 @@ body { background:var(--surface); }
   #publication { margin-inline: 16px; padding: 20px; min-width: 0; }
   .dashboard-overview > div { min-width: 0; overflow-wrap: anywhere; }
 }
+.header-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.header-actions button { position: relative; background: transparent; color: #f7f1dd; border-color: #8caa9a; }
+.header-actions [aria-pressed=true] { background: #f3ead1; color: var(--cover); }
+#notebook-view { padding-right: 22px; }
+#header-menu-toggle { display: none; }
+.admin-alert-dot { position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px var(--paper); }
+.admin-alert-dot.critical { background: #bc2626; }
+.admin-alert-dot.warning { background: #d5a400; }
+.writer-identity { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.writer-identity label { margin: 0; white-space: nowrap; }
+.writer-identity select { max-width: 280px; }
+.device-draft-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.device-draft-tools p { margin: 0; font-size: 13px; color: var(--muted); }
+.device-draft-tools .error { color: var(--danger); }
+.device-draft-card { padding: 16px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.device-draft-card button { margin: 6px 8px 0 0; }
+.connection-warning { background: #fff0ee; color: #8b1f1f; padding: 14px 24px; border-bottom: 1px solid #bf5148; }
+.connection-warning p { margin: 0; }
+@media (max-width: 760px) {
+  .topbar { display: flex; flex-wrap: nowrap; justify-content: space-between; min-height: 62px; gap: 10px; }
+  .topbar .product h1 { font-size: 23px; white-space: nowrap; }
+  .topbar .view-nav { display: none; }
+  .topbar.menu-open .view-nav { display: flex; flex-direction: column; position: absolute; top: 100%; right: 14px; min-width: 160px; padding: 10px; background: var(--cover); border: 1px solid #8caa9a; box-shadow: 0 5px 12px #0003; }
+  .header-actions { gap: 8px; }
+  #header-menu-toggle { display: block; }
+  .writer-identity select { flex: 1; max-width: none; font-size: 16px; }
+  .device-draft-tools { align-items: start; }
+  .device-draft-tools button { white-space: nowrap; }
+}

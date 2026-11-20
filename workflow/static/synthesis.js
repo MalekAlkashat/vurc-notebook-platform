@@ -66,8 +66,8 @@ export function synthesisView(api) {
     dirty = false; $("synthesis-edit-body").focus();
   }
 
-  function close() {
-    if (dirty && !window.confirm("Discard the unsaved synthesis changes?")) return false;
+  function close(force = false) {
+    if (dirty && !force && !window.confirm("Discard the unsaved synthesis changes?")) return false;
     dirty = false; $("synthesis-editor").hidden = true; $("synthesis-panel").hidden = true;
     return true;
   }
@@ -84,6 +84,7 @@ export function synthesisView(api) {
     $("save-synthesis").disabled = true; $("synthesis-feedback").textContent = "Saving synthesis…";
     try {
       await api.request("/api/syntheses", payload); dirty = false;
+      await api.clearDraft().catch(() => api.status("Synthesis saved. Its device draft could not be cleared.", true));
       $("synthesis-editor").hidden = true; await api.refresh(); render();
       api.status("Synthesis saved. The original entries and previous versions are retained.");
     } catch (error) { $("synthesis-feedback").textContent = error.message; }
@@ -103,5 +104,25 @@ export function synthesisView(api) {
       }
     } catch (error) { list.textContent = `${error.message} Close and reopen to retry.`; }
   });
-  return { render, close, dirty: () => dirty, isEditing: () => !$("synthesis-editor").hidden };
+  function draft() {
+    if (!dirty) return null;
+    return {value:{issueId:api.issue(), title:$("synthesis-edit-title").value, body:$("synthesis-edit-body").value,
+      authorship:$("synthesis-authorship").value, expectedRevision, editorSources,
+      figures:[...$("synthesis-edit-figures").querySelectorAll("textarea")].map(input=>({asset_id:input.dataset.assetId, caption:input.value}))}};
+  }
+  function restore(value) {
+    openEditor();
+    expectedRevision = value.expectedRevision;
+    editorSources = value.editorSources;
+    $("synthesis-edit-title").value = value.title; $("synthesis-edit-body").value = value.body;
+    $("synthesis-authorship").value = value.authorship;
+    for (const figure of value.figures) {
+      let input = [...$("synthesis-edit-figures").querySelectorAll("textarea")].find(item=>item.dataset.assetId===figure.asset_id);
+      if (!input) { const label = element("label", "Previously selected image"); input = element("textarea"); input.dataset.assetId = figure.asset_id; label.append(input); $("synthesis-edit-figures").append(label); }
+      input.value = figure.caption;
+    }
+    dirty = true;
+    $("synthesis-feedback").textContent = "Recovered device draft. Original source revisions are retained; review any conflict before saving.";
+  }
+  return { render, close, draft, restore, dirty: () => dirty, isEditing: () => !$("synthesis-editor").hidden };
 }

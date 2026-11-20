@@ -142,10 +142,30 @@ export function captureView(api) {
       uploadName = null;
       $("quick-feedback").textContent = "Saving entry…";
       await api.request("/api/captures",{...data,assets:files.map(item => item.asset.asset_id)});
+      dirty = false;
+      await api.clearDraft().catch(() => api.status("Entry saved. Its device draft could not be cleared; do not resubmit the cached copy.", true));
       reset(); if (await api.refresh()) api.status(issue ? "Entry saved to " + (api.state().issues.find(item => item.issue_id === issue)?.title || "this issue") + "." : "Entry saved to Inbox.");
     } catch(error) { $("quick-feedback").textContent = uploadName ? uploadName + " · " + error.message : error.message; previews(); }
     finally { busy = false; form.inert = false; $("quick-save").disabled = false; }
   };
   reset();
-  return {render,leave,destination:()=>destinationId,dirty:()=>dirty,busy:()=>busy};
+  function draft() {
+    if (!dirty) return null;
+    return {value:{body:$("quick-note").value, date:$("quick-date").value, issueId:destinationId, requestId,
+      contributors:[...$("quick-people").querySelectorAll(":checked")].map(input=>input.value)},
+      files:files.map(item=>({file:item.file, caption:item.caption, asset:item.asset}))};
+  }
+  function restore(value, restoredFiles) {
+    reset();
+    $("quick-note").value = value.body;
+    $("quick-date").value = value.date;
+    requestId = value.requestId;
+    files = restoredFiles.map(item=>({...item, asset:api.state().assets.some(asset=>asset.asset_id===item.asset?.asset_id) ? item.asset : null,
+      url:/^image\/(jpeg|png)$/.test(item.file.type) ? URL.createObjectURL(item.file) : null}));
+    render();
+    for (const input of $("quick-people").querySelectorAll("input")) input.checked = value.contributors.includes(input.value);
+    dirty = true; previews();
+    $("quick-feedback").textContent = "Recovered from this device. Check the name and issue before saving.";
+  }
+  return {render,leave,draft,restore,discard:()=>{reset();render();},destination:()=>destinationId,dirty:()=>dirty,busy:()=>busy};
 }

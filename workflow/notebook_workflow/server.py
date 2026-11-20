@@ -1,6 +1,7 @@
 """Loopback-only HTTP interface with contained artifact serving."""
 
 import json
+import hashlib
 import mimetypes
 import os
 import secrets
@@ -18,8 +19,8 @@ from .store import Store
 from . import synthesis
 from .backup import BackupManager
 from .alerts import dashboard
+from .sessions import Sessions, SESSION_SECONDS
 
-ADMIN_SESSION_SECONDS = 8 * 60 * 60
 MAX_REQUEST_BYTES = 15 * 1024 * 1024
 ARTIFACTS = {"notebook.pdf": "application/pdf", "notebook.tex": "text/plain; charset=utf-8", "manifest.json": "application/json; charset=utf-8", "source-bundle.json": "application/json; charset=utf-8", "verification.json": "application/json; charset=utf-8"}
 ARTIFACTS.update({"synthesis.pdf": "application/pdf", "syntheses.json": "application/json; charset=utf-8"})
@@ -27,6 +28,7 @@ ID = r"[A-Za-z0-9_.:-]+"
 STATIC = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "/styles.css": "styles.css", "/style.css": "style.css"}
 STATIC.update({"/presentation.js": "presentation.js", "/synthesis.js": "synthesis.js", "/capture.js": "capture.js", "/issue-picker.js": "issue-picker.js"})
 STATIC["/alerts.js"] = "alerts.js"
+STATIC["/drafts.js"] = "drafts.js"
 
 
 class WorkflowServer(ThreadingHTTPServer):
@@ -51,9 +53,12 @@ class WorkflowServer(ThreadingHTTPServer):
             self.public_host = None
         self.admin_session = ("", 0)
         self.admin_lock = threading.Lock()
-        self.sessions = {}
         self.login_failures = []
         self.store = Store(data_dir, mode=mode, team_id=team_id, team_name=team_name)
+        self.sessions = Sessions(self.store.root / ".auth", {
+            "admin": (self.admin_username, self.admin_password),
+            "student": (self.team_username, self.team_password),
+        })
         self.backups = BackupManager(self.store, backup_dir)
         self.static_dir = Path(static_dir or Path(__file__).resolve().parents[1] / "static").resolve()
         self.worker = RenderWorker(self.store)
@@ -125,12 +130,7 @@ class Handler(BaseHTTPRequestHandler):
         candidate = cookie.get(self._admin_cookie_name())
         if not candidate:
             return None
-        with self.server.admin_lock:
-            session = self.server.sessions.get(candidate.value)
-            if session and session[1] > time.monotonic():
-                return session[0]
-            self.server.sessions.pop(candidate.value, None)
-        return None
+        return self.server.sessions.role(candidate.value)
 
     def _is_admin(self):
         return self._role() == "admin"
@@ -153,10 +153,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.login_failures.append(now)
                 raise WorkflowError("Incorrect username or password.", 401)
             self.server.login_failures.clear()
-            token = secrets.token_urlsafe(32)
-            self.server.sessions = {k: v for k, v in self.server.sessions.items() if v[1] > now}
-            self.server.sessions[token] = (role, now + ADMIN_SESSION_SECONDS)
-        return self._json(200, {"admin": role == "admin", "role": role}, cookie=self._admin_cookie(token, ADMIN_SESSION_SECONDS))
+            token = self.server.sessions.create(role)
+        return self._json(200, {"admin": role == "admin", "role": role}, cookie=self._admin_cookie(token, SESSION_SECONDS))
 
 
     def _path(self):
@@ -190,7 +188,10 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/agent-index":
                 return self._json(200, self.server.store.agent_index())
             if path == "/api/state":
-                return self._json(200, {**self.server.store.state(runtime_ready()), "admin": self._is_admin()})
+                role = self._role()
+                username = self.server.admin_username if role == "admin" else self.server.team_username
+                scope = hashlib.sha256(json_bytes([self.server.store.identity, role, username])).hexdigest()
+                return self._json(200, {**self.server.store.state(runtime_ready()), "admin": role == "admin", "draft_scope": scope})
             match = re.fullmatch(r"/api/issues/(" + ID + r")/synthesis-history", path)
             if match:
                 return self._json(200, synthesis.history(self.server.store, match[1]))
@@ -272,9 +273,8 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/admin/logout":
                 cookie = SimpleCookie(self.headers.get("Cookie", ""))
                 candidate = cookie.get(self._admin_cookie_name())
-                with self.server.admin_lock:
-                    if candidate:
-                        self.server.sessions.pop(candidate.value, None)
+                if candidate:
+                    self.server.sessions.revoke(candidate.value)
                 return self._json(200, {"admin": False}, cookie=self._admin_cookie("", 0))
             if not self._role():
                 raise WorkflowError("Sign in to access the notebook.", 401)

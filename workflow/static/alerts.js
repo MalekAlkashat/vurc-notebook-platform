@@ -40,18 +40,18 @@ export function alertCenter({ openAdmin }) {
     const critical = active.filter(item => item.severity === "critical").length;
     const notices = active.length - critical;
     const noticeLabel = notices === 1 ? "notice" : "notices";
-    const button = $("alert-toggle");
-    button.className = "alert-indicator " + (critical ? "critical" : active.length ? "warning" : "clear");
-    button.textContent = !checked ? "Checking alerts…" : critical ? `! ${critical} critical${notices ? ` · ${notices} ${noticeLabel}` : ""}` : `Alerts · ${active.length}`;
-    button.setAttribute("aria-label", checked ? `${critical} critical ${critical === 1 ? "alert" : "alerts"}, ${notices} ${noticeLabel}. Open alerts` : "Checking alerts. Open alerts");
+    const dot = $("admin-alert-dot");
+    dot.hidden = !admin || !checked || !active.length;
+    dot.className = "admin-alert-dot " + (critical ? "critical" : "warning");
+    $("notebook-view").setAttribute("aria-label", admin && checked && active.length ? `Admin, ${critical} critical ${critical === 1 ? "alert" : "alerts"}, ${notices} ${noticeLabel}` : "Admin");
     const announcement = active.filter(item => item.severity === "critical").map(item => item.title).join(". ");
     if ($("critical-announcement").textContent !== announcement) $("critical-announcement").textContent = announcement;
-    list($("alert-popover-list"), active);
     list($("dashboard-alert-list"), showIgnored ? all : active);
     $("dashboard-alert-summary").textContent = checked ? `${critical} critical · ${notices} ${noticeLabel}` : "Checking alerts…";
     $("show-ignored").textContent = showIgnored ? "Hide ignored notices" : "Show ignored notices";
     $("restore-notices").hidden = !ignored.length;
-    $("alerts-admin-link").hidden = !admin;
+    $("connection-warning").hidden = !problem;
+    $("connection-warning-text").textContent = problem ? `${problem.title}. ${problem.message} ${problem.action}` : "";
     $("alerts-sign-in").hidden = problem?.id !== "session-expired";
     $("dashboard-checked").textContent = data ? `Last checked ${new Date(data.checked_at).toLocaleString()}${problem ? " · status may be out of date" : " · refreshes every 15 seconds"}` : "Waiting for a successful status check.";
     $("dashboard-server").textContent = problem ? "Status unavailable" : checked ? "Responding" : "Checking";
@@ -98,9 +98,6 @@ export function alertCenter({ openAdmin }) {
       if (current === generation) { checked = true; render(); timer = setTimeout(refresh, 15000); }
     }
   }
-  $("alert-toggle").onclick = () => $("alert-popover").showModal();
-  $("close-alerts").onclick = () => $("alert-popover").close();
-  $("alerts-admin-link").onclick = () => { $("alert-popover").close(); openAdmin(); };
   $("show-ignored").onclick = () => { showIgnored = !showIgnored; render(); };
   $("restore-notices").onclick = () => { ignored = []; saveIgnored(); render(); };
   $("dashboard-refresh").onclick = () => { $("dashboard-refresh").disabled = true; refresh(); };

@@ -59,7 +59,7 @@ Environment/credential changes require restarting the launcher as well as the no
 .\workflow\scripts\restart_windows_notebook.ps1 -StateDir 'C:\NotebookLocal\service'
 ```
 
-For permanent shutdown, create `shutdown`, wait for a fresh `stopped` status, then disable the task. Leave the marker until intentionally resuming service. For the SPARC installation, private `settings.ps1` contains `NOTEBOOK_TEAM_USERNAME` and `NOTEBOOK_TEAM_PASSWORD`; these control the shared student login, independently of the persisted SPARC notebook identity. Keep this file outside Git. Restarting the server ends existing eight-hour in-memory sessions.
+For permanent shutdown, create `shutdown`, wait for a fresh `stopped` status, then disable the task. Leave the marker until intentionally resuming service. For the SPARC installation, private `settings.ps1` contains `NOTEBOOK_TEAM_USERNAME` and `NOTEBOOK_TEAM_PASSWORD`; these control the shared student login, independently of the persisted SPARC notebook identity. Keep this file outside Git. Sessions last seven days from sign-in and survive restarts through private `data/.auth/` storage. This stores hashed tokens and a credential-binding key, not plaintext passwords. Protect it with the same operating-system access restrictions as the private data directory. Changing either role's login credentials invalidates that role's sessions when the server restarts; logout revokes the current session. Authentication files are excluded from backups, so restoring a notebook requires fresh sign-in. The first upgrade from the older in-memory session implementation also requires fresh sign-in.
 
 ```powershell
 New-Item -ItemType File -Path 'C:\NotebookLocal\service\maintenance' -Force
