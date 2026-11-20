@@ -51,7 +51,7 @@ Keep credentials private and outside Git. The shared team account can capture an
 
 Each entry save keeps supplied writing as entered. Students edit source records in the interface; generated LaTeX is an artifact. Corrections retain the original submission receipt, add a new system receipt and link to the preceding revision.
 
-HEIC uploads use macOS `sips` or Linux `heif-convert` (install the libheif command-line tools). The workbench keeps the original and makes a JPEG for the timeline and PDF. CAD uploads provide the original download and a filename in the PDF. The [agent index](API.md) provides entries and ordered attachments grouped by issue.
+New still-photo uploads support JPEG, PNG, HEIC/HEIF, WebP, AVIF, TIFF, BMP and GIF through pinned Pillow/pillow-heif dependencies, including on Windows. Every accepted photo keeps its exact original bytes and receives a JPEG preview for the timeline and PDF: EXIF orientation applied, maximum edge 2560 pixels, quality 90, transparency on white, and no copied EXIF/GPS metadata. Animated and multi-page files are rejected instead of silently selecting a frame. The 10 MiB original-file limit remains. Existing assets and fixed editions are unchanged; older JPEG/PNG assets can still render directly. No external HEIC converter is required. CAD uploads provide the original download and a filename in the PDF. The [agent index](API.md) provides entries and ordered attachments grouped by issue.
 
 ## Read related entries in the current demonstration
 

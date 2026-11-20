@@ -234,14 +234,16 @@ def validate_bundle(bundle, base_dir, publication=False):
                 if hashlib.sha256(data).hexdigest() != asset["sha256"]:
                     raise ValueError("asset bytes do not match declared SHA256")
                 mime = asset.get("mime_type")
-                if mime == "image/heic":
+                if mime in {"image/heic", "image/webp", "image/avif", "image/tiff", "image/bmp", "image/gif"} or asset.get("preview") is not None:
+                    if not isinstance(mime, str) or not mime.startswith("image/"):
+                        raise ValueError("Only images can provide a JPEG preview")
                     preview = asset.get("preview")
                     if not isinstance(preview, dict) or preview.get("path") != f"assets/{aid}/preview.jpg":
-                        raise ValueError("HEIC asset requires its generated JPEG preview")
+                        raise ValueError("Image asset requires its generated JPEG preview")
                     jpg = _safe_file(base_dir, preview["path"]).read_bytes()
                     if not (jpg.startswith(b"\xff\xd8") and jpg.endswith(b"\xff\xd9")
                             and hashlib.sha256(jpg).hexdigest() == preview.get("sha256")):
-                        raise ValueError("HEIC preview bytes failed verification")
+                        raise ValueError("Image preview bytes failed verification")
                 if mime == "image/png" and (not data.startswith(b"\x89PNG\r\n\x1a\n") or b"IEND" not in data):
                     raise ValueError("PNG asset is not a readable complete image container")
                 if mime == "image/jpeg" and (not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9")):

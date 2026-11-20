@@ -11,7 +11,7 @@ import threading
 from notebook_poc.contracts import GROUP_IDS, ENTRY_TYPES, validate_bundle, validate_edition
 
 from .common import WorkflowError, json_bytes, new_id, sha_bytes, text, utc_now, write_immutable
-from .media import decode_asset, heic_preview
+from .media import decode_asset, photo_preview
 from . import synthesis
 from .identity import load as load_identity
 
@@ -164,7 +164,7 @@ class Store:
         with self.connection() as db:
             member = self._member(db, data)
             asset_id = self.new_id("asset")
-            preview = heic_preview(content) if mime == "image/heic" else None
+            preview = photo_preview(content)[2] if mime.startswith("image/") else None
             locator = f"assets/{asset_id}/original{suffix}"
             record = {"asset_id": asset_id, "filename": filename, "original_locator": locator, "path": locator,
                       "mime_type": mime, "status": "verified", "sha256": write_immutable(self.root / locator, content),
