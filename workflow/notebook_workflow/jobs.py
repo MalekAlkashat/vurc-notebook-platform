@@ -100,19 +100,19 @@ class RenderWorker:
             for path in sorted(target.iterdir()):
                 request_hashes[str(path.relative_to(output))] = hashlib.sha256(path.read_bytes()).hexdigest()
         manifest_path = output / "manifest.json"
-        manifest = json.loads(manifest_path.read_text())
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         if drafts:
             manifest["synthesis_versions"] = [{"issue_id": draft["issue_id"], "revision": draft["source_revision"],
                                                 "sources": draft["sources"], "stale": draft["stale"]} for draft in drafts]
             for name in ("synthesis.pdf", "synthesis.tex", "syntheses.json"):
                 manifest["artifacts"][name] = hashlib.sha256((output / name).read_bytes()).hexdigest()
         manifest["workflow"] = {"kind": job["kind"], "job_id": job["job_id"], "label": job["label"],
-                                "capture_request_files": request_hashes, "capture_mode": "local_workflow_test",
+                                "capture_request_files": request_hashes, "capture_mode": bundle["capture_mode"],
                                 "identity": "Self-declared student identity, not authenticated",
                                 "completed_at": utc_now()}
         write_json(manifest_path, manifest)
         verification_path = output / "verification.json"
-        verification = json.loads(verification_path.read_text())
+        verification = json.loads(verification_path.read_text(encoding="utf-8"))
         if any(hashlib.sha256((output / locator).read_bytes()).hexdigest() != digest for locator, digest in request_hashes.items()):
             raise ValueError("Frozen capture request bytes changed.")
         verification["checks"].append({"id": "WORKFLOW-RAW-CAPTURE", "result": "PASS", "files": len(request_hashes)})

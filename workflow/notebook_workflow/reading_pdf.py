@@ -24,6 +24,8 @@ def build_reading_pdf(output, bundle, drafts):
     assets = {asset["asset_id"]: asset for asset in bundle["assets"]}
     preamble = PREAMBLE.replace("EDITIONLABEL", "Working synthesis")
     preamble = preamble.replace("TEST ONLY - FICTIONAL FIXTURES - NOT A STUDENT NOTEBOOK", "WORKING DRAFT - FOR STUDENT REVIEW")
+    if not bundle["test_only"]:
+        preamble = preamble.replace("WORKING DRAFT - FOR STUDENT REVIEW", escape(bundle["team"]["name"]) + " | WORKING DRAFT - FOR STUDENT REVIEW")
     parts, expected = [preamble], []
     for index, draft in enumerate(drafts):
         if index:

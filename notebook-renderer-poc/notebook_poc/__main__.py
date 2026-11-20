@@ -17,7 +17,7 @@ def main():
     args = parser.parse_args()
     if args.command == "validate":
         from .contracts import validate_bundle, validate_edition
-        bundle = json.loads(args.input.read_text())
+        bundle = json.loads(args.input.read_text(encoding="utf-8"))
         if args.edition:
             report = validate_edition(bundle, args.edition, args.input.parent, publication=args.publication)
         else:

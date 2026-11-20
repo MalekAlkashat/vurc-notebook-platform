@@ -1,6 +1,6 @@
 # Local workflow prototype API
 
-All inputs and outputs are JSON unless an artifact or asset URL is opened. Errors return `{ "error": "human-readable message" }`. The server binds to loopback and requires an administrator or shared team session for notebook data and actions. Individual student identity remains self-declared. An optional `NOTEBOOK_PUBLIC_ORIGIN` permits one exact HTTPS hostname behind a reverse proxy. This is a TEST ONLY workflow; the workbench does not call a model service.
+All inputs and outputs are JSON unless an artifact or asset URL is opened. Errors return `{ "error": "human-readable message" }`. The server binds to loopback and requires an administrator or shared team session for notebook data and actions. Individual student identity remains self-declared. An optional `NOTEBOOK_PUBLIC_ORIGIN` permits one exact HTTPS hostname behind a reverse proxy. Team installations store real records; default developer installations and fixtures remain TEST ONLY. The workbench does not call a model service.
 
 This contract describes the current implementation. The active [documentation guideline](../docs/product/DOCUMENTATION_GUIDELINE.md) and [assembly design](../docs/architecture/NOTEBOOK_ASSEMBLY.md) describe a capture inbox and propose stored writing sections, a versioned book outline, student review, explicit edition selection and reusable LaTeX fragments. Quick capture and inbox filing are available below. Stored writing sections and outline selection remain planned. Current synthesis labels and draft status do not establish student authorship or event eligibility.
 
@@ -13,6 +13,9 @@ The Updates view opens the selected issue timeline or the inbox. The inline comp
 - `POST /api/captures/{request_id}/file` accepts the filing student's `member_id` and a destination `primary_issue`. Filing preserves the writer, work date, receipt, attachments and wording. Filing twice under the same issue returns the same entry.
 
 ## Requests
+
+- `GET /api/backups`: administrator-only `{ enabled, busy, last_success, snapshot, error, message }`. Timestamps are UTC; `snapshot` is an opaque backup directory name, never a local absolute path. The status describes a verified local copy prepared for OneDrive, not confirmed cloud synchronization. Students receive 403 and anonymous callers 401.
+- `POST /api/backups`: administrator-only `{}` -> 202 with the same status shape; starts one background backup, or reports the existing running backup. Disabled backups return 503. Backup failure does not prevent student saves. Restore is an offline CLI operation, not an HTTP endpoint.
 
 - `GET /api/state`: `{ mode, team, members, issues, entries, assets, editions, jobs, runtime_ready }`. Members, issues and entries contain their current source record fields. Issues include `entry_count`. Editions/jobs have `status` (`queued`, `running`, `complete`, `failed`), `created_at`, `label`, `job_id`, and, on completion, `pdf_url`, `tex_url`, `manifest_url`, `bundle_url`, `entry_count`, `pdf_sha256`. Jobs also carry `kind` (`preview`, `edition`) and `error` on failure. `editions` contains edition jobs; `jobs` contains previews and editions. No raw server filesystem paths are exposed.
 - `POST /api/members`: `{ display_name }` with an admin session -> member source record. User-entered name is retained, with TEST mode stated in the interface.

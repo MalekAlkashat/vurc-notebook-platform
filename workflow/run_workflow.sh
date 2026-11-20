@@ -28,7 +28,7 @@ if [ "${1:-}" = "--setup" ]; then
     "$task_python" -m notebook_poc build "$task_renderer_dir/fixtures/baseline.json" --edition TEST-EDITION-A --output "$task_setup_output" --warm-cache
   fi
 fi
-if ! "$task_python" -c 'import jsonschema, pypdf' >/dev/null 2>&1; then
+if ! "$task_python" -c 'import jsonschema, pypdf, yaml' >/dev/null 2>&1; then
   echo "Dependencies are missing. Run ./run_workflow.sh --setup once."
   exit 1
 fi

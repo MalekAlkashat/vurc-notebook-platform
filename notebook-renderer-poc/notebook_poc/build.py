@@ -24,7 +24,7 @@ def digest(path):
 
 
 def write_json(path, value):
-    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
+    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
 def runtime(compiler=None):
@@ -53,15 +53,15 @@ def compile_tex(tex_path, executable, env, offline=True):
     if offline:
         cmd.append("--only-cached")
     cmd += ["--outdir", str(tex_path.parent), tex_path.name]
-    result = subprocess.run(cmd, cwd=tex_path.parent, env=env, text=True, capture_output=True, timeout=120)
-    tex_path.with_suffix(".compiler.txt").write_text(result.stdout + result.stderr)
+    result = subprocess.run(cmd, cwd=tex_path.parent, env=env, text=True, encoding="utf-8", errors="replace", capture_output=True, timeout=120)
+    tex_path.with_suffix(".compiler.txt").write_text(result.stdout + result.stderr, encoding="utf-8")
     if result.returncode or not tex_path.with_suffix(".pdf").exists():
         raise RuntimeError("LaTeX compilation failed: " + (result.stdout + result.stderr)[-1800:])
     return tex_path.with_suffix(".pdf")
 
 
 def page_map(aux_path, source_map):
-    text = aux_path.read_text() if aux_path.exists() else ""
+    text = aux_path.read_text(encoding="utf-8") if aux_path.exists() else ""
     labels = {}
     for match in re.finditer(r"\\newlabel\{([^}]+)\}\{\{[^}]*\}\{(\d+)\}", text):
         labels[match[1]] = int(match[2])
@@ -74,8 +74,8 @@ def page_map(aux_path, source_map):
 def build(input_path, edition_id, output_dir, *, compiler=None, offline=True, publication=False):
     from .contracts import validate_edition, select_records, asset_locator
     input_path = Path(input_path).resolve(); base = input_path.parent
-    bundle = json.loads(input_path.read_text())
-    report = validate_edition(bundle, edition_id, base, publication=publication)
+    bundle = json.loads(input_path.read_text(encoding="utf-8"))
+    report = validate_edition(bundle, edition_id, base, publication=publication or bundle.get("test_only") is False)
     if not report["ok"]:
         raise ValueError(json.dumps(report["blockers"], indent=2))
     edition = next(row for row in bundle["editions"] if row["edition_id"] == edition_id)
@@ -159,7 +159,7 @@ def build(input_path, edition_id, output_dir, *, compiler=None, offline=True, pu
         write_json(staging / "source-bundle.json", frozen_bundle)
         write_json(staging / "validation.json", report)
         tex, spans = render_notebook(bundle, selected, edition, asset_paths, report)
-        tex_path = staging / "notebook.tex"; tex_path.write_text(tex)
+        tex_path = staging / "notebook.tex"; tex_path.write_text(tex, encoding="utf-8", newline="\n")
         compile_tex(tex_path, executable, env, offline)
         labels = page_map(staging / "notebook.aux", spans)
         write_json(staging / "source-map.json", {"fields": spans, "destinations": labels,
@@ -168,11 +168,11 @@ def build(input_path, edition_id, output_dir, *, compiler=None, offline=True, pu
         for row in selected["summaries"]:
             filename = "summary-" + row["summary_type"]
             summary_tex, _ = render_summary(bundle, selected, edition, row)
-            path = staging / (filename + ".tex"); path.write_text(summary_tex)
+            path = staging / (filename + ".tex"); path.write_text(summary_tex, encoding="utf-8", newline="\n")
             pdf = compile_tex(path, executable, env, offline)
             summaries.append({"id": row["summary_id"], "revision": row["source_revision"], "type": row["summary_type"], "file": pdf.name})
         credits_tex, _ = render_credits(bundle, selected, edition)
-        credits_path = staging / "summary-credit.tex"; credits_path.write_text(credits_tex)
+        credits_path = staging / "summary-credit.tex"; credits_path.write_text(credits_tex, encoding="utf-8", newline="\n")
         compile_tex(credits_path, executable, env, offline)
         fonts = {p.name: digest(p) for p in (staging / "fonts").iterdir() if p.is_file()}
         render_sources = {str(p.relative_to(staging)): digest(p) for p in (staging / "render-source").rglob("*") if p.is_file()}
@@ -184,6 +184,8 @@ def build(input_path, edition_id, output_dir, *, compiler=None, offline=True, pu
                                  "source_date_epoch": env["SOURCE_DATE_EPOCH"], "source_files": render_sources,
                                  "profile": {"paper": "A4", "margin_mm": 22, "body_pt": 11}}, "artifacts": artifacts,
                     "summaries": summaries, "frozen": True}
+        if not bundle["test_only"]:
+            manifest["team"] = bundle["team"]
         write_json(staging / "manifest.json", manifest)
         from .verify import verify_edition
         verification = verify_edition(staging)

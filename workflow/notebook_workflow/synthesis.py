@@ -80,7 +80,7 @@ def save(store, data, raw=None):
         number = row[0] + 1 if row else 1
         record = {"issue_id": issue_id, "source_revision": issue_id + "-s" + str(number),
                   "version": number, "title": title, "body": body, "authorship": origin,
-                  "status": "draft", "saved_by": member, "saved_at": utc_now(), "test_only": True,
+                  "status": "draft", "saved_by": member, "saved_at": utc_now(), "test_only": store.test_only,
                   "sources": sources, "figures": figures}
         record["capture_request"] = store._capture_request(raw or json_bytes(data))
         locator = "syntheses/" + record["source_revision"] + ".json"
