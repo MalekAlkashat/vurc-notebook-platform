@@ -57,7 +57,7 @@ class OriginTests(unittest.TestCase):
         return result
 
     def test_sign_in_protects_data_and_admin_actions(self):
-        for path in ("/api/state", "/api/agent-index", "/assets/example", "/artifacts/example/notebook.pdf"):
+        for path in ("/api/state", "/api/health", "/api/alerts", "/api/agent-index", "/assets/example", "/artifacts/example/notebook.pdf"):
             self.assertEqual(self.exchange("GET", path)[0], 401)
         self.assertEqual(self.exchange("POST", "/api/issues", {})[0], 401)
         self.assertEqual(self.exchange("POST", "/api/admin/login", {"username": "team", "password": "wrong"})[0], 401)
@@ -67,10 +67,15 @@ class OriginTests(unittest.TestCase):
         self.assertEqual(self.exchange("GET", "/api/state", cookie=cookie)[0], 200)
         self.assertEqual(self.exchange("POST", "/api/members", {"display_name": "Student"}, cookie)[0], 403)
         self.assertEqual(self.exchange("GET", "/api/backups", cookie=cookie)[0], 403)
+        self.assertEqual(self.exchange("GET", "/api/alerts", cookie=cookie)[0], 403)
+        self.assertEqual(self.exchange("GET", "/api/health", cookie=cookie)[0], 200)
         self.assertEqual(self.exchange("POST", "/api/backups", {}, cookie)[0], 403)
         self.assertEqual(self.exchange("POST", "/api/admin/logout", {}, cookie)[0], 200)
         self.assertEqual(self.exchange("GET", "/api/state", cookie=cookie)[0], 401)
         _, admin_cookie, _ = self.exchange("POST", "/api/admin/login", {"username": "admin", "password": "admin-password"})
         self.assertEqual(self.exchange("POST", "/api/members", {"display_name": "Student"}, admin_cookie)[0], 201)
         self.assertEqual(self.exchange("GET", "/api/backups", cookie=admin_cookie)[0], 200)
+        code, _, body = self.exchange("GET", "/api/alerts", cookie=admin_cookie)
+        self.assertEqual(code, 200)
+        self.assertIn("alerts", json.loads(body))
         self.assertEqual(self.exchange("POST", "/api/backups", {}, admin_cookie)[0], 503)

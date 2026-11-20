@@ -12,8 +12,10 @@
   <header class="topbar">
     <div class="product"><h1>Engineering notebook</h1></div>
     <nav class="view-nav" aria-label="Notebook views"><button id="updates-view" aria-pressed="true">Write</button><button id="browse-toggle" type="button" aria-haspopup="dialog">Index</button><button id="notebook-view" aria-pressed="false">Admin</button></nav>
-    <div class="identity-controls"><label for="member-select">Writing as</label><select id="member-select"><option value="">Choose your name</option></select><button id="platform-logout" type="button" class="quiet">Sign out</button></div>
+    <div class="identity-controls"><label for="member-select">Writing as</label><select id="member-select"><option value="">Choose your name</option></select><button id="platform-logout" type="button" class="quiet">Sign out</button><button id="alert-toggle" type="button" class="alert-indicator clear" aria-haspopup="dialog" aria-controls="alert-popover">Checking alerts…</button></div>
   </header>
+  <span id="critical-announcement" class="sr-only" role="alert" aria-atomic="true"></span>
+  <dialog id="alert-popover" aria-labelledby="alert-popover-heading"><div class="section-heading"><h2 id="alert-popover-heading">Alerts</h2><button id="close-alerts" type="button" class="quiet">Close</button></div><div id="alert-popover-list"></div><a id="alerts-sign-in" href="/" hidden>Sign in again</a><button id="alerts-admin-link" type="button" hidden>Open admin dashboard</button></dialog>
   <div id="global-status" class="global-status" role="status" aria-live="polite"></div>
     <dialog id="issue-directory" aria-labelledby="directory-heading"><div class="directory-head"><h2 id="directory-heading">Notebook index</h2><button id="close-directory" type="button" class="quiet">Close</button></div>
       <div id="browse-panel"><section class="issue-index">
@@ -135,8 +137,17 @@
     </form>
   </dialog>
   <div id="publication" hidden>
+  <div class="dashboard-heading"><div><p class="overline">Notebook administration</p><h2 id="dashboard-title">Admin dashboard</h2><p id="notebook-count">Loading notebook…</p></div><button id="dashboard-refresh" type="button">Refresh status</button></div>
+  <p id="dashboard-checked" class="field-help" role="status">Waiting for a status check.</p>
+  <div class="dashboard-overview" aria-label="Operational status">
+    <div><h3>Notebook</h3><strong id="dashboard-server">Checking</strong><p>Storage: <span id="dashboard-storage">Not checked</span></p></div>
+    <div><h3>Local backup</h3><strong id="dashboard-backup">Not checked</strong><p>Cloud upload is not confirmed here.</p></div>
+    <div><h3>PDF compiler</h3><strong id="dashboard-renderer">Not checked</strong><p>Writing does not require the compiler.</p></div>
+  </div>
+  <section class="dashboard-alerts" aria-labelledby="dashboard-alert-heading"><div class="section-heading"><div><h2 id="dashboard-alert-heading">Needs attention</h2><p id="dashboard-alert-summary">Checking alerts…</p></div><div class="alert-tools"><button id="show-ignored" type="button" class="quiet">Show ignored notices</button><button id="restore-notices" type="button" class="quiet" hidden>Restore ignored notices</button></div></div><p class="field-help">Red alerts need action and stay visible until resolved. Yellow notices can wait or be ignored on this browser.</p><div id="dashboard-alert-list"></div></section>
+  <section class="dashboard-backups" aria-labelledby="backup-heading"><div class="section-heading"><h2 id="backup-heading">Backup protection</h2><button id="backup-now" type="button">Back up now</button></div><p id="backup-status" role="status">Loading backup status…</p></section>
   <div class="publish-bar">
-    <div><h2>Publish notebook</h2><p id="notebook-count">Loading notebook…</p><p id="backup-status" role="status">Loading backup status…</p><button id="backup-now" type="button" class="quiet">Back up now</button></div>
+    <div><h2>Publishing and team</h2><p>Build PDFs, preserve editions and manage student names.</p></div>
     <div class="toolbar-actions"><button id="add-student" type="button">Add student name</button><button id="admin-logout" type="button" class="quiet">Sign out</button><button id="preview-notebook" type="button" disabled>Preview current PDF</button><button id="create-edition" type="button" disabled>Create fixed edition</button></div>
   </div>
   <section class="edition-section" aria-labelledby="edition-title"><div class="section-heading"><h2 id="edition-title">Fixed editions</h2><p class="field-help">New entries and corrections go into the next edition.</p></div><ul id="edition-list" class="edition-list"><li class="empty">Loading editions…</li></ul></section>

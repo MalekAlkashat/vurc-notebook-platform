@@ -92,6 +92,9 @@ def supervise(command, directory, data_dir, port, *, interval=15, grace=90, fail
         with exclusive(directory / "supervisor.lock"):
             delay = retry
             while True:
+                if (directory / "shutdown").exists():
+                    write_status(directory, "stopped")
+                    return
                 if (directory / "maintenance").exists():
                     write_status(directory, "maintenance")
                     time.sleep(interval)
@@ -112,15 +115,16 @@ def supervise(command, directory, data_dir, port, *, interval=15, grace=90, fail
                 logger.info("Starting notebook.")
                 job = Job()
                 child = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                         creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+                                         creationflags=(subprocess.CREATE_NO_WINDOW | 4) if os.name == "nt" else 0)
                 job.assign(child)
+                job.resume(child)
                 reader = threading.Thread(target=relay, args=(child.stdout, logger), daemon=True)
                 reader.start()
                 started = time.monotonic()
                 bad = 0
                 while child.poll() is None:
-                    if (directory / "maintenance").exists():
-                        logger.info("Maintenance requested; stopping notebook.")
+                    if any((directory / name).exists() for name in ("maintenance", "shutdown")):
+                        logger.info("Maintenance or launcher shutdown requested; stopping notebook.")
                         break
                     ready = healthy(port, timeout=timeout)
                     if ready:
@@ -142,6 +146,9 @@ def supervise(command, directory, data_dir, port, *, interval=15, grace=90, fail
                 reader.join(timeout=5)
                 logger.info("Notebook stopped (exit %s).", child.returncode)
                 child = None
+                if (directory / "shutdown").exists():
+                    write_status(directory, "stopped")
+                    return
                 write_status(directory, "retrying")
                 time.sleep(delay)
                 delay = min(delay * 2, 60)
