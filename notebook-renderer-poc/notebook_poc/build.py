@@ -124,11 +124,11 @@ def build(input_path, edition_id, output_dir, *, compiler=None, offline=True, pu
             retained = staging / locator
             retained.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, retained)
-            if row["mime_type"] == "image/heic":
+            if row.get("preview"):
                 preview = row["preview"]
                 source = (base / preview["path"]).resolve()
                 if not source.is_relative_to(base) or digest(source) != preview["sha256"]:
-                    raise ValueError("HEIC preview changed during build: " + row["asset_id"])
+                    raise ValueError("Image preview changed during build: " + row["asset_id"])
                 retained_preview = staging / preview["path"]
                 retained_preview.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, retained_preview)

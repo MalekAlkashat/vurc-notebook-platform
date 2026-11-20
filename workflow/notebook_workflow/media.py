@@ -3,9 +3,14 @@
 import base64
 import binascii
 from pathlib import Path, PurePath
-import shutil
-import subprocess
-import tempfile
+from io import BytesIO
+import warnings
+
+from PIL import Image, ImageOps, ImageCms, UnidentifiedImageError
+from pillow_heif import register_heif_opener
+
+register_heif_opener(thumbnails=False)
+Image.MAX_IMAGE_PIXELS = 100_000_000
 import struct
 import zlib
 
@@ -20,25 +25,52 @@ CAD_TYPES = {".step": "model/step", ".stp": "model/step", ".stl": "model/stl",
 HEIC_BRANDS = {b"heic", b"heix", b"hevc", b"hevx"}
 
 
-def heic_preview(content):
-    """Create a browser and LaTeX compatible derivative of the primary image."""
-    converter = shutil.which("sips") or shutil.which("heif-convert")
-    if not converter:
-        raise WorkflowError("HEIC needs sips on macOS or heif-convert on Linux.")
-    with tempfile.TemporaryDirectory() as directory:
-        source = Path(directory) / "original.heic"
-        target = Path(directory) / "preview.jpg"
-        source.write_bytes(content)
-        args = [str(source), str(target)]
-        if Path(converter).name == "sips":
-            args = ["-Z", "2048", "-s", "format", "jpeg", str(source), "--out", str(target)]
-        try:
-            subprocess.run([converter, *args], capture_output=True, check=True, timeout=20)
-            image = target.read_bytes()
-            _jpeg(image)
-            return image
-        except (OSError, subprocess.SubprocessError, WorkflowError) as exc:
-            raise WorkflowError("This HEIC photo could not be opened. Try exporting it as JPEG.") from exc
+PHOTO_FORMATS = {"JPEG": ("image/jpeg", ".jpg"), "PNG": ("image/png", ".png"),
+                 "HEIF": ("image/heic", ".heic"), "WEBP": ("image/webp", ".webp"),
+                 "AVIF": ("image/avif", ".avif"), "TIFF": ("image/tiff", ".tiff"),
+                 "BMP": ("image/bmp", ".bmp"), "GIF": ("image/gif", ".gif")}
+PHOTO_SUFFIXES = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp", ".avif", ".tif", ".tiff", ".bmp", ".gif"}
+
+
+def photo_preview(content, *, identify_only=False):
+    """Decode a still photo to an oriented, bounded JPEG; never alter its original."""
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            with Image.open(BytesIO(content)) as original:
+                if original.format not in PHOTO_FORMATS:
+                    raise WorkflowError("Choose a supported still photo: HEIC, JPEG, PNG, WebP, AVIF, TIFF, BMP or GIF.")
+                width, height = original.size
+                if not all(0 < n <= 20_000 for n in (width, height)) or width * height > 100_000_000:
+                    raise WorkflowError("Use an image no larger than 20,000 pixels per side and 100 megapixels.")
+                if getattr(original, "n_frames", 1) != 1:
+                    raise WorkflowError("Animated or multi-page images are not supported. Export the required frame as a still photo.")
+                mime, suffix = PHOTO_FORMATS[original.format]
+                if identify_only:
+                    return mime, suffix, None
+                original.load()  # Validate compressed pixels, not just a header/signature.
+                image = ImageOps.exif_transpose(original)
+                image.thumbnail((2560, 2560), Image.Resampling.LANCZOS)
+                alpha = image.convert("RGBA").getchannel("A") if "A" in image.getbands() or "transparency" in image.info else None
+                profile = image.info.get("icc_profile")
+                if profile:
+                    color = image if image.mode in {"RGB", "CMYK", "LAB"} else image.convert("RGB")
+                    image = ImageCms.profileToProfile(color, ImageCms.ImageCmsProfile(BytesIO(profile)), ImageCms.createProfile("sRGB"), outputMode="RGB")
+                else:
+                    image = image.convert("RGB")
+                if alpha is not None:
+                    background = Image.new("RGB", image.size, "white")
+                    background.paste(image, mask=alpha)
+                    image = background
+                output = BytesIO()
+                # No EXIF/GPS is copied to the public preview. Original metadata remains intact.
+                image.save(output, "JPEG", quality=90, optimize=True)
+                return mime, suffix, output.getvalue()
+    except WorkflowError:
+        raise
+    except (OSError, ValueError, SyntaxError, UnidentifiedImageError, Image.DecompressionBombError,
+            Image.DecompressionBombWarning, ImageCms.PyCMSError) as exc:
+        raise WorkflowError("This photo could not be decoded safely. Export it as JPEG or PNG and try again.") from exc
 
 
 def _png(data):
@@ -123,12 +155,9 @@ def decode_asset(data):
     if content.startswith(b"\xff\xd8\xff"):
         _jpeg(content)
         return filename, content, "image/jpeg", ".jpg"
-    if suffix in {".heic", ".heif"}:
-        size = int.from_bytes(content[:4], "big")
-        brands = {content[8:12], *(content[i:i+4] for i in range(16, min(size, len(content)), 4))}
-        if content[4:8] != b"ftyp" or not brands.intersection(HEIC_BRANDS):
-            raise WorkflowError("Choose a valid HEIC photo.")
-        return filename, content, "image/heic", suffix
+    if suffix in PHOTO_SUFFIXES:
+        mime, detected_suffix, _ = photo_preview(content, identify_only=True)
+        return filename, content, mime, detected_suffix
     if suffix in CAD_TYPES:
         return filename, content, CAD_TYPES[suffix], suffix
     if suffix not in TEXT_SUFFIXES:

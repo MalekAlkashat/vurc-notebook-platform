@@ -100,3 +100,26 @@ class OriginTests(unittest.TestCase):
             self.assertEqual(code, 200)
             self.assertEqual(json.loads(payload)["admin"], role == "admin")
         self.assertEqual(self.exchange("GET", "/api/alerts", cookie=cookies["student"])[0], 403)
+
+    def test_student_photo_upload_serves_exact_original_and_jpeg_preview(self):
+        import base64
+        from io import BytesIO
+        from PIL import Image
+
+        member = self.server.store.create_member({"display_name": "Fictional photo writer"})["member_id"]
+        _, cookie, _ = self.exchange("POST", "/api/admin/login", {"username": "team", "password": "team-password"})
+        for format in ("HEIF", "PNG"):
+            with self.subTest(format=format):
+                data = BytesIO()
+                Image.new("RGB", (60, 40), "red").save(data, format=format)
+                original = data.getvalue()
+                code, _, payload = self.exchange("POST", "/api/assets", {"member_id": member, "filename": "fictional." + format.lower(),
+                    "content_base64": base64.b64encode(original).decode()}, cookie)
+                self.assertEqual(code, 201)
+                asset = json.loads(payload)
+                self.assertEqual(self.exchange("GET", asset["url"], cookie=cookie)[2], original)
+                code, _, preview = self.exchange("GET", asset["preview_url"], cookie=cookie)
+                self.assertEqual(code, 200)
+                with Image.open(BytesIO(preview)) as image:
+                    self.assertEqual(image.format, "JPEG")
+                    self.assertEqual(image.size, (60, 40))
