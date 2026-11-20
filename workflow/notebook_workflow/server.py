@@ -29,6 +29,7 @@ STATIC = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "
 STATIC.update({"/presentation.js": "presentation.js", "/synthesis.js": "synthesis.js", "/capture.js": "capture.js", "/issue-picker.js": "issue-picker.js"})
 STATIC["/alerts.js"] = "alerts.js"
 STATIC["/drafts.js"] = "drafts.js"
+STATIC["/favicon.svg"] = "favicon.svg"
 
 
 class WorkflowServer(ThreadingHTTPServer):
@@ -170,6 +171,8 @@ class Handler(BaseHTTPRequestHandler):
             if path in {"/", "/index.html"} and not self._role():
                 source = self.server.static_dir / "login.html"
                 return self._send(200, source.read_bytes(), "text/html; charset=utf-8")
+            if path == "/favicon.svg":
+                return self._send(200, (self.server.static_dir / STATIC[path]).read_bytes(), "image/svg+xml")
             if path in {"/login.js", "/style.css", "/styles.css"}:
                 source = self.server.static_dir / ("login.js" if path == "/login.js" else STATIC[path])
                 return self._send(200, source.read_bytes(), "application/javascript; charset=utf-8" if path.endswith(".js") else "text/css; charset=utf-8")
