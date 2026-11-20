@@ -64,6 +64,7 @@ class OriginTests(unittest.TestCase):
         status, cookie, _ = self.exchange("POST", "/api/admin/login", {"username": "team", "password": "team-password"})
         self.assertEqual(status, 200)
         self.assertIn("Secure", cookie)
+        self.assertIn("Max-Age=604800", cookie)
         self.assertEqual(self.exchange("GET", "/api/state", cookie=cookie)[0], 200)
         self.assertEqual(self.exchange("POST", "/api/members", {"display_name": "Student"}, cookie)[0], 403)
         self.assertEqual(self.exchange("GET", "/api/backups", cookie=cookie)[0], 403)
@@ -79,3 +80,23 @@ class OriginTests(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertIn("alerts", json.loads(body))
         self.assertEqual(self.exchange("POST", "/api/backups", {}, admin_cookie)[0], 503)
+
+    def test_both_role_cookies_survive_http_server_restart(self):
+        cookies = {}
+        for username, role in (("admin", "admin"), ("team", "student")):
+            code, cookie, _ = self.exchange("POST", "/api/admin/login", {"username": username, "password": username + "-password"})
+            self.assertEqual(code, 200)
+            cookies[role] = cookie.split(";", 1)[0]
+        address = self.server.server_address
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join()
+        with patch.dict(os.environ, {"NOTEBOOK_PUBLIC_ORIGIN": "https://notebook.malek.buzz", "NOTEBOOK_ADMIN_USERNAME": "admin", "NOTEBOOK_ADMIN_PASSWORD": "admin-password", "NOTEBOOK_TEAM_USERNAME": "team", "NOTEBOOK_TEAM_PASSWORD": "team-password"}):
+            self.server = WorkflowServer(address, self.temp.name)
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        for role, cookie in cookies.items():
+            code, _, payload = self.exchange("GET", "/api/state", cookie=cookie)
+            self.assertEqual(code, 200)
+            self.assertEqual(json.loads(payload)["admin"], role == "admin")
+        self.assertEqual(self.exchange("GET", "/api/alerts", cookie=cookies["student"])[0], 403)

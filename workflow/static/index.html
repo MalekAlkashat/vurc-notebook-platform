@@ -10,12 +10,13 @@
 <body>
   <a class="skip-link" href="#workspace">Skip to notebook workspace</a>
   <header class="topbar">
-    <div class="product"><h1>Engineering notebook</h1></div>
-    <nav class="view-nav" aria-label="Notebook views"><button id="updates-view" aria-pressed="true">Write</button><button id="browse-toggle" type="button" aria-haspopup="dialog">Index</button><button id="notebook-view" aria-pressed="false">Admin</button></nav>
-    <div class="identity-controls"><label for="member-select">Writing as</label><select id="member-select"><option value="">Choose your name</option></select><button id="platform-logout" type="button" class="quiet">Sign out</button><button id="alert-toggle" type="button" class="alert-indicator clear" aria-haspopup="dialog" aria-controls="alert-popover">Checking alerts…</button></div>
+    <div class="product"><h1>Eng. Book</h1></div>
+    <nav id="header-navigation" class="view-nav" aria-label="Notebook views"><button id="updates-view" aria-pressed="true">Write</button><button id="browse-toggle" type="button" aria-haspopup="dialog">Index</button><button id="platform-logout" type="button" class="quiet">Sign out</button></nav>
+    <div class="header-actions"><button id="notebook-view" aria-pressed="false">Admin<span id="admin-alert-dot" class="admin-alert-dot" aria-hidden="true" hidden></span></button><button id="header-menu-toggle" type="button" aria-expanded="false" aria-controls="header-navigation">Menu</button></div>
   </header>
   <span id="critical-announcement" class="sr-only" role="alert" aria-atomic="true"></span>
-  <dialog id="alert-popover" aria-labelledby="alert-popover-heading"><div class="section-heading"><h2 id="alert-popover-heading">Alerts</h2><button id="close-alerts" type="button" class="quiet">Close</button></div><div id="alert-popover-list"></div><a id="alerts-sign-in" href="/" hidden>Sign in again</a><button id="alerts-admin-link" type="button" hidden>Open admin dashboard</button></dialog>
+  <div id="connection-warning" class="connection-warning" role="alert" hidden><p id="connection-warning-text"></p><a id="alerts-sign-in" href="/" hidden>Sign in again</a></div>
+  <dialog id="device-drafts" aria-labelledby="device-draft-heading"><div class="section-heading"><h2 id="device-draft-heading">Drafts on this device</h2><button id="close-device-drafts" type="button">Close</button></div><p class="field-help">These are private to this browser and account. Recovery does not submit anything to the notebook. Browser storage can still be cleared by device settings or private browsing.</p><div id="device-draft-list"></div></dialog>
   <div id="global-status" class="global-status" role="status" aria-live="polite"></div>
     <dialog id="issue-directory" aria-labelledby="directory-heading"><div class="directory-head"><h2 id="directory-heading">Notebook index</h2><button id="close-directory" type="button" class="quiet">Close</button></div>
       <div id="browse-panel"><section class="issue-index">
@@ -39,6 +40,8 @@
     </dialog>
   <div class="workbench">
     <main id="workspace" class="workspace" tabindex="-1">
+      <div class="writer-identity"><label for="member-select">Writing as</label><select id="member-select"><option value="">Choose your name</option></select></div>
+      <div class="device-draft-tools"><p id="draft-status" role="status">Checking device drafts…</p><button id="recover-device-drafts" type="button" class="quiet">Recover drafts</button></div>
       <section id="capture-panel" hidden>
         <form id="quick-form">
           <div class="sheet-heading"><h2 class="compose-title">New entry</h2><a class="log-jump" href="#capture-heading">Past entries ↓</a><label class="date-control">Work date<input type="date" id="quick-date" title="Clear if unknown"></label></div>

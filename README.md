@@ -64,3 +64,5 @@ Build three stored writing sections under two topics, reuse unchanged LaTeX frag
 - [Original research pack](audited-source/notebook-standard/README.md)
 
 Local records, personal team PDFs, imported Discord material and machine caches stay outside Git. Historical reports retain their original dates and environment details; navigation links have been made relative to this repository.
+
+The workbench uses the **Eng. Book** label with a compact phone menu, writer selection beside the entry, administrator notification dots, seven-day restart-safe sign-ins, and recoverable device drafts including selected attachments. Device drafts remain local browser data until explicitly saved; see [API behavior](workflow/API.md) and [server operations](workflow/OPERATIONS.md).

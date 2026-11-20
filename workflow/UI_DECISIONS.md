@@ -1,10 +1,18 @@
 # Workbench interface decisions
 
+## Device drafts and compact header — 2026-11-20
+
+- Eng. Book is the product label; the stored SPARC team identity remains unchanged.
+- On phones the header contains the brand, Admin (when authorized) and Menu. Writer selection sits immediately above the entry workspace.
+- Admin alone carries a red/yellow dot when active findings exist, with severity/count in its accessible label. Connection/session failures remain visible to all affected users.
+- Device draft storage includes attachment bytes and supports explicit recovery across tabs/reloads. It never submits writing automatically or changes pinned correction/synthesis revision checks. Cache errors remain visible; browser data is not a substitute for saving.
+- Seven-day sign-ins survive server maintenance; changing credentials or signing out revokes access.
+
 ## Operational alerts and phone inputs — 2026-11-20
 
 - The top-right indicator stays available while scrolling. Critical findings use red with an explicit action-needed label; optional notices use yellow. Severity is also written in text for accessibility.
 - Admin is now a status dashboard: local notebook/storage, backup and compiler readings, actionable alerts, backup controls, publishing and retained editions. Operations remain restricted to the administrator role; student alerts cover their connection and session only.
-- Optional notices can be ignored locally and restored. Critical alerts stay visible until their underlying condition resolves. Status refreshes do not rebuild unchanged alert cards, preserving focus and reading position. The alert popup opens only on request and uses a native dialog with Escape/focus behavior.
+- Optional notices can be ignored locally and restored. Critical alerts stay visible until their underlying condition resolves. Status refreshes do not rebuild unchanged alert cards, preserving focus and reading position. The Admin dashboard opens on request; the header no longer has a separate alert popup or counter.
 - The dashboard reports local backup verification separately from unknown OneDrive cloud sync. It does not infer that a quiet notebook needs a new snapshot merely from an old snapshot date.
 - Phone text inputs are at least 16px to avoid focus zoom. Forms remain within page gutters; manual pinch zoom is available. Responsive browser checks cover 390px layouts, but do not replace physical iPhone testing.
 
