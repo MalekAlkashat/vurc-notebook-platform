@@ -30,7 +30,7 @@ Setup also starts the workbench; stop it with Ctrl-C when finished. On later run
 ./workflow/run_workflow.sh --data-dir "$PWD/workflow/.data/my-practice-copy"
 ```
 
-Use fictional practice records in your own data directory. Other platforms need Tectonic 0.17.0 through `NOTEBOOK_TECTONIC`; automatic compiler installation is Apple Silicon macOS only. See [workflow setup](workflow/README.md) and [renderer setup](notebook-renderer-poc/README.md). The app is local and TEST ONLY, with self-declared identities; this is not a shared hosted team service.
+Use fictional practice records in your own data directory. Other platforms need Tectonic 0.17.0 through `NOTEBOOK_TECTONIC`; automatic compiler installation is Apple Silicon macOS only. See [workflow setup](workflow/README.md) and [renderer setup](notebook-renderer-poc/README.md). The developer default remains TEST ONLY. Real single-team installations require an explicit persistent identity and separate data/backup configuration; see [server operations](workflow/OPERATIONS.md). Never run contributor tests against a live notebook.
 
 ## Agree on one small task
 

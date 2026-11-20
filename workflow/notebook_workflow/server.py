@@ -16,6 +16,7 @@ from .common import WorkflowError, json_bytes, text
 from .jobs import RenderWorker, runtime_ready
 from .store import Store
 from . import synthesis
+from .backup import BackupManager
 
 ADMIN_SESSION_SECONDS = 8 * 60 * 60
 MAX_REQUEST_BYTES = 15 * 1024 * 1024
@@ -30,7 +31,7 @@ class WorkflowServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
 
-    def __init__(self, address, data_dir, static_dir=None):
+    def __init__(self, address, data_dir, static_dir=None, *, mode=None, team_id=None, team_name=None, backup_dir=None):
         if address[0] != "127.0.0.1":
             raise ValueError("This prototype can bind only to 127.0.0.1.")
         self.admin_username = os.environ.get("NOTEBOOK_ADMIN_USERNAME", "")
@@ -50,13 +51,16 @@ class WorkflowServer(ThreadingHTTPServer):
         self.admin_lock = threading.Lock()
         self.sessions = {}
         self.login_failures = []
-        self.store = Store(data_dir)
+        self.store = Store(data_dir, mode=mode, team_id=team_id, team_name=team_name)
+        self.backups = BackupManager(self.store, backup_dir)
         self.static_dir = Path(static_dir or Path(__file__).resolve().parents[1] / "static").resolve()
         self.worker = RenderWorker(self.store)
         super().__init__(address, Handler)
         self.worker.start()
+        self.backups.start()
 
     def server_close(self):
+        self.backups.stop()
         self.worker.stop()
         super().server_close()
 
@@ -171,6 +175,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, source.read_bytes(), "application/javascript; charset=utf-8" if path.endswith(".js") else "text/css; charset=utf-8")
             if not self._role():
                 raise WorkflowError("Sign in to access the notebook.", 401)
+            if path == "/api/backups":
+                if not self._is_admin():
+                    raise WorkflowError("Administrator access is required for backups.", 403)
+                return self._json(200, self.server.backups.status())
             if path == "/api/agent-index":
                 return self._json(200, self.server.store.agent_index())
             if path == "/api/state":
@@ -262,6 +270,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, {"admin": False}, cookie=self._admin_cookie("", 0))
             if not self._role():
                 raise WorkflowError("Sign in to access the notebook.", 401)
+            if path == "/api/backups":
+                if not self._is_admin():
+                    raise WorkflowError("Administrator access is required for backups.", 403)
+                try:
+                    return self._json(202, self.server.backups.request())
+                except ValueError as exc:
+                    raise WorkflowError(str(exc), 503) from None
             if path == "/api/syntheses":
                 return self._json(201, synthesis.save(self.server.store, data, raw))
             match = re.fullmatch(r"/api/captures/(" + ID + r")/file", path)
