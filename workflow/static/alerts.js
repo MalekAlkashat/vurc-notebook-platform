@@ -2,7 +2,7 @@
 
 export function alertCenter({ openAdmin }) {
   const $ = id => document.getElementById(id);
-  let admin = false, data = null, problem = null, timer = null, generation = 0, showIgnored = false;
+  let admin = false, data = null, problem = null, timer = null, generation = 0, showIgnored = false, checked = false;
   const key = "notebook-ignored-notices:" + location.origin;
   let ignored = [];
   try { const saved = JSON.parse(localStorage.getItem(key) || "[]"); if (Array.isArray(saved)) ignored = saved.filter(item => typeof item === "string").slice(-100); } catch { /* Optional browser preference. */ }
@@ -16,11 +16,11 @@ export function alertCenter({ openAdmin }) {
   };
   function saveIgnored() { try { localStorage.setItem(key, JSON.stringify(ignored)); } catch { /* Ignore works in this tab. */ } }
   function list(target, items) {
-    const signature = JSON.stringify(items.map(item => [item, isIgnored(item)]));
+    const signature = JSON.stringify([checked, items.map(item => [item, isIgnored(item)])]);
     if (target.dataset.signature === signature) return;
     target.dataset.signature = signature;
     target.replaceChildren();
-    if (!items.length) { target.append(element("p", "No active alerts. Status checks continue automatically.", "alert-empty")); return; }
+    if (!items.length) { target.append(element("p", checked ? "No active alerts. Status checks continue automatically." : "Checking status…", "alert-empty")); return; }
     for (const item of items) {
       const card = element("article", undefined, "alert-card " + item.severity + (isIgnored(item) ? " ignored" : ""));
       card.append(element("p", item.severity === "critical" ? "Critical · Action needed" : isIgnored(item) ? "Notice · Ignored" : "Notice · Optional", "alert-severity"));
@@ -38,21 +38,23 @@ export function alertCenter({ openAdmin }) {
     const all = [...(problem ? [problem] : []), ...(data?.alerts || [])];
     const active = all.filter(item => !isIgnored(item));
     const critical = active.filter(item => item.severity === "critical").length;
+    const notices = active.length - critical;
+    const noticeLabel = notices === 1 ? "notice" : "notices";
     const button = $("alert-toggle");
     button.className = "alert-indicator " + (critical ? "critical" : active.length ? "warning" : "clear");
-    button.textContent = critical ? `! ${critical} critical${active.length > critical ? ` · ${active.length - critical} notices` : ""}` : `Alerts · ${active.length}`;
-    button.setAttribute("aria-label", `${critical} critical alerts, ${active.length - critical} notices. Open alerts`);
+    button.textContent = !checked ? "Checking alerts…" : critical ? `! ${critical} critical${notices ? ` · ${notices} ${noticeLabel}` : ""}` : `Alerts · ${active.length}`;
+    button.setAttribute("aria-label", checked ? `${critical} critical ${critical === 1 ? "alert" : "alerts"}, ${notices} ${noticeLabel}. Open alerts` : "Checking alerts. Open alerts");
     const announcement = active.filter(item => item.severity === "critical").map(item => item.title).join(". ");
     if ($("critical-announcement").textContent !== announcement) $("critical-announcement").textContent = announcement;
     list($("alert-popover-list"), active);
     list($("dashboard-alert-list"), showIgnored ? all : active);
-    $("dashboard-alert-summary").textContent = `${critical} critical · ${active.length - critical} notices`;
+    $("dashboard-alert-summary").textContent = checked ? `${critical} critical · ${notices} ${noticeLabel}` : "Checking alerts…";
     $("show-ignored").textContent = showIgnored ? "Hide ignored notices" : "Show ignored notices";
     $("restore-notices").hidden = !ignored.length;
     $("alerts-admin-link").hidden = !admin;
     $("alerts-sign-in").hidden = problem?.id !== "session-expired";
     $("dashboard-checked").textContent = data ? `Last checked ${new Date(data.checked_at).toLocaleString()}${problem ? " · status may be out of date" : " · refreshes every 15 seconds"}` : "Waiting for a successful status check.";
-    $("dashboard-server").textContent = problem ? "Status unavailable" : "Responding";
+    $("dashboard-server").textContent = problem ? "Status unavailable" : checked ? "Responding" : "Checking";
     $("dashboard-storage").textContent = data ? data.checks.storage_ok ? "Readable" : "Needs attention" : "Not checked";
     $("dashboard-renderer").textContent = data ? data.checks.renderer_ready ? "Ready" : "Unavailable" : "Not checked";
     if (data) {
@@ -93,7 +95,7 @@ export function alertCenter({ openAdmin }) {
       problem = { id: "connection-lost", severity: "critical", title: "Notebook status cannot be reached", message: "The connection or server may be unavailable. A successful save cannot be assumed.", action: "Keep unsaved writing open. Status will retry automatically; check the connection and server if this continues." };
     } finally {
       clearTimeout(timeout);
-      if (current === generation) { render(); timer = setTimeout(refresh, 15000); }
+      if (current === generation) { checked = true; render(); timer = setTimeout(refresh, 15000); }
     }
   }
   $("alert-toggle").onclick = () => $("alert-popover").showModal();
@@ -106,6 +108,6 @@ export function alertCenter({ openAdmin }) {
   window.addEventListener("offline", refresh);
   return {
     refresh,
-    setRole(value) { if (admin !== Boolean(value)) { admin = Boolean(value); data = null; problem = null; refresh(); } },
+    setRole(value) { if (admin !== Boolean(value)) { admin = Boolean(value); data = null; problem = null; checked = false; render(); refresh(); } },
   };
 }
