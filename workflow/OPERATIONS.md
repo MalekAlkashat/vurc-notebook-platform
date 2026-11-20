@@ -25,7 +25,44 @@ $env:NOTEBOOK_PUBLIC_ORIGIN = 'https://notebook.malek.buzz'
 .\.venv\Scripts\python.exe -m notebook_workflow --data-dir C:\NotebookData --port 6767
 ```
 
-Require the configured data directory to exist in the launcher. The Cloudflare service URL is `http://127.0.0.1:6767`; its HTTP Host Header is `notebook.malek.buzz` (a hostname, not a URL). Keep credentials separate from the data and backups. This milestone does not install automatic startup after reboot.
+Require the configured data directory to exist in the launcher. The Cloudflare service URL is `http://127.0.0.1:6767`; its HTTP Host Header is `notebook.malek.buzz` (a hostname, not a URL). Keep credentials separate from the data and backups.
+
+## Windows startup and failure recovery
+
+The SPARC installation uses a **SPARC Notebook** scheduled task. It starts 15 seconds after boot, before sign-in, and runs the private launcher under the existing notebook owner's account with limited privileges. S4U stores no Windows password; it cannot access authenticated network shares or encrypted files. Live records, dependencies, renderer caches, credentials, and the OneDrive backup destination must be readable local paths. Set the backup destination to its absolute path, without depending on the noninteractive session's OneDrive environment variables. OneDrive itself retains its existing user sign-in startup task; cloud uploads may wait for sign-in and connectivity.
+
+After setting the usual private environment variables, the launcher should invoke the supervisor and propagate its exit status:
+
+```powershell
+& $python -u -m notebook_workflow.supervisor --port 6767 --data-dir $dataDir --state-dir $stateDir
+exit $LASTEXITCODE
+```
+
+Keep `$stateDir` outside Git and outside the live data directory. Register from an **administrator PowerShell**, specifying the existing owner's account if elevation uses another account:
+
+```powershell
+.\workflow\scripts\install_windows_startup.ps1 -Launcher 'C:\NotebookLocal\start-workbench.ps1' -User 'COMPUTER\owner'
+Start-ScheduledTask -TaskName 'SPARC Notebook'
+```
+
+The installer supports `-WhatIf`; it does not stop a running server. Stop any manually launched notebook during the initial handoff. The task ignores overlapping launches, permits battery operation, has no run time or network prerequisite, and retries a failed launcher every minute. A five-minute repeating trigger also recovers an exited supervisor. Do not run the server as an administrator or SYSTEM solely to avoid configuring this task.
+
+The supervisor holds an OS file lock, refuses missing identity/database files, and waits if another process occupies the port. It never kills that process. Every 15 seconds it requests the local sign-in page, checking the notebook's server header with a five-second timeout. After a 90-second startup allowance, three consecutive failures restart its own process tree; successful checks reset the failure count. Exits retry after 10 seconds, increasing to at most 60 seconds for repeated startup failures. On Windows, a kill-on-close Job Object prevents orphaned Python/renderer descendants if the supervisor exits or crashes. Recovery uses the same data directory; interrupted render jobs are reported as failed on reopening and can be submitted again. Already completed editions remain fixed. This is a process/HTTP liveness check, not a complete storage or renderer audit.
+
+`$stateDir\status.json` records state, PIDs and update time. `supervisor.log` rotates at approximately 2 MB with five retained files and includes child process diagnostics. Keep those files private. Inspect with `Get-ScheduledTask`, `Get-ScheduledTaskInfo`, and `Get-Content`; a running task alone does not prove healthy HTTP service.
+
+For maintenance or code/dependency updates, create `$stateDir\maintenance`, wait until `status.json` reports `maintenance`, then update code. Removing the marker resumes the server. The marker persists across reboots. For a permanent shutdown, create the marker first, wait for the child to stop, then disable the scheduled task. Do not delete or reinitialize live data when startup reports a configuration failure.
+
+```powershell
+New-Item -ItemType File -Path 'C:\NotebookLocal\service\maintenance' -Force
+Get-Content 'C:\NotebookLocal\service\status.json'
+# Once state is maintenance, update code/dependencies, then:
+Remove-Item -LiteralPath 'C:\NotebookLocal\service\maintenance'
+```
+
+Cloudflared is a separate automatic Windows service with service-failure restart enabled. It reconnects its tunnel when connectivity returns; notebook HTTP checks do not depend on the public URL or Internet. Do not restart the notebook for a DNS, Internet, Cloudflare, or OneDrive outage. Local saves continue, and failed local backup preparations retry every minute; successful unchanged-data checks remain hourly. Check the tunnel/service separately if local HTTP works but public access does not. Recovery cannot make the website available during a power or Internet outage. Actual reboot, sign-out, and network-disconnection tests must be reported separately from simulated process failures; registration alone is not evidence of an observed reboot.
+
+The [Windows recovery validation report](../docs/reports/2026-11-20-windows-recovery.md) records the installed configuration, executed tests and remaining limits.
 
 ## What backups contain
 
@@ -35,7 +72,7 @@ Snapshots contain `workflow.sqlite3`, `installation.json`, original source/reque
 
 Backups are prepared and verified locally, copied into a `.pending-*` folder under the configured destination, verified again, then renamed to a timestamped snapshot. A OneDrive client can still upload the constituent files at different times: a cloud-restored snapshot is usable only when the verifier accepts it. The application says **Backup prepared locally for OneDrive**, never **synced**. Check OneDrive separately for account, quota, and sync problems; keep the backup folder locally available.
 
-Retention keeps the latest snapshot in each of the most recent 24 backed-up UTC hours and one latest snapshot per UTC day in the last 30 days. Pruning happens only after a new snapshot verifies. Unrecognized, damaged, or different-installation folders are not pruned. Failures remain visible in Admin; server-only `backup-error.txt` contains diagnostic details. Student records continue saving locally.
+Retention keeps the latest snapshot in each of the most recent 24 backed-up UTC hours and one latest snapshot per UTC day in the last 30 days. Pruning happens only after a new snapshot verifies. Unrecognized, damaged, or different-installation folders are not pruned. Failures remain visible in Admin; server-only `backup-error.txt` contains diagnostic details. Failed preparations retry in one minute without restarting the server. Student records continue saving locally.
 
 ## Verify and restore
 
