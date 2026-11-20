@@ -291,7 +291,7 @@ class BackupManager:
         if not self.mutex.acquire(blocking=False):
             return self.status()
         try:
-            self._update(busy=True, error=None, message="Preparing a verified local backup…")
+            self._update(busy=True, message="Preparing a verified local backup…")
         except Exception:
             self.mutex.release()
             raise
@@ -319,7 +319,7 @@ class BackupManager:
         if not self.destination or not self.mutex.acquire(blocking=False):
             return self.status()
         try:
-            self._update(busy=True, error=None, message="Preparing a verified local backup…")
+            self._update(busy=True, message="Preparing a verified local backup…")
             self._perform(force=force)
         except Exception as exc:
             self._failed(exc)
@@ -340,7 +340,7 @@ class BackupManager:
                 db.execute("PRAGMA journal_mode=DELETE")
                 rows = database_rows(db)
                 signature = sha_bytes(("\n".join(db.iterdump())).encode("utf-8") + json_bytes(self.store.identity))
-            if not force and signature == self.last_signature:
+            if not force and signature == self.last_signature and not self.status().get("error"):
                 self._update(busy=False, message="No notebook changes since the last verified backup.")
                 return
             shutil.copyfile(self.store.root / "installation.json", staging / "installation.json")
@@ -381,10 +381,10 @@ class BackupManager:
             shutil.copytree(io_path(staging), io_path(pending))
             verify_snapshot(pending)
             pending.rename(self.destination / name)
+            self._prune()
             self.last_signature = signature
             self._update(busy=False, last_success=manifest["created_at"], snapshot=name, error=None,
                          message="Backup prepared locally for OneDrive.")
-            self._prune()
         finally:
             if staging.exists():
                 remove_tree(staging, self.store.root.parent)

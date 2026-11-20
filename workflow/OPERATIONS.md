@@ -51,7 +51,15 @@ The supervisor holds an OS file lock, refuses missing identity/database files, a
 
 `$stateDir\status.json` records state, PIDs and update time. `supervisor.log` rotates at approximately 2 MB with five retained files and includes child process diagnostics. Keep those files private. Inspect with `Get-ScheduledTask`, `Get-ScheduledTaskInfo`, and `Get-Content`; a running task alone does not prove healthy HTTP service.
 
-For maintenance or code/dependency updates, create `$stateDir\maintenance`, wait until `status.json` reports `maintenance`, then update code. Removing the marker resumes the server. The marker persists across reboots. For a permanent shutdown, create the marker first, wait for the child to stop, then disable the scheduled task. Do not delete or reinitialize live data when startup reports a configuration failure.
+For maintenance or code/dependency updates, create `$stateDir\maintenance`, wait until `status.json` reports `maintenance`, then update code. Removing the marker resumes the server. The marker persists across reboots. For a complete shutdown or launcher restart, use the separate shutdown procedure below. Do not delete or reinitialize live data when startup reports a configuration failure.
+
+Environment/credential changes require restarting the launcher as well as the notebook child. After editing private settings, use the cooperative restart helper below; stopping the Windows task alone can leave detached supervisor descendants running with the old environment. The helper creates a persistent `shutdown` marker, waits for a fresh `stopped` status after child cleanup, stops the task, removes that marker and starts a new launcher. On timeout it retains the marker and reports failure. A `maintenance` marker, if present, continues to pause the newly launched notebook.
+
+```powershell
+.\workflow\scripts\restart_windows_notebook.ps1 -StateDir 'C:\NotebookLocal\service'
+```
+
+For permanent shutdown, create `shutdown`, wait for a fresh `stopped` status, then disable the task. Leave the marker until intentionally resuming service. For the SPARC installation, private `settings.ps1` contains `NOTEBOOK_TEAM_USERNAME` and `NOTEBOOK_TEAM_PASSWORD`; these control the shared student login, independently of the persisted SPARC notebook identity. Keep this file outside Git. Restarting the server ends existing eight-hour in-memory sessions.
 
 ```powershell
 New-Item -ItemType File -Path 'C:\NotebookLocal\service\maintenance' -Force

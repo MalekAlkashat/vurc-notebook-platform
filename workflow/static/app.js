@@ -2,6 +2,7 @@
 import { renderEntryWriting, renderGallery } from "./presentation.js";
 import { captureView } from "./capture.js";
 import { synthesisView } from "./synthesis.js";
+import { alertCenter } from "./alerts.js";
 
 const $ = (id) => document.getElementById(id);
 $("platform-logout").onclick = async () => {
@@ -22,7 +23,7 @@ let editorDirty = false;
 let uploading = false;
 let activeJobId = null;
 let jobTimer = null;
-let backupTimer = null;
+const alerts = alertCenter({ openAdmin: () => publicationView(true) });
 const writerCookie = "notebook_writer_" + (location.port || "default");
 const writerPreference = "notebook-test-member";
 let selectedMember = readWriter();
@@ -119,7 +120,7 @@ function updateAvailability() {
   const writerReady = Boolean(selectedMember);
   const canBuild = notebook.admin && notebook.entries.length > 0 && notebook.runtime_ready;
   $("new-entry").disabled = !writerReady || !selectedIssue;
-  $("notebook-view").textContent = notebook.admin ? "Publish" : "Admin";
+  $("notebook-view").textContent = "Admin";
   $("preview-notebook").disabled = !canBuild;
   $("create-edition").disabled = !canBuild;
   $("save-entry").disabled = uploading;
@@ -140,7 +141,7 @@ async function refreshState(initial = false) {
     if (initial) rememberWriter(selectedMember);
     if (selectedEntry && !notebook.entries.some((entry) => entry.entry_id === selectedEntry)) selectedEntry = null;
     renderMembers(); renderIndexes(); renderEditions(); updateAvailability();
-    if (notebook.admin && !$('publication').hidden) refreshBackups();
+    alerts.setRole(notebook.admin);
     if (!notebook.admin && !$("publication").hidden) publicationView(false);
     $("notebook-count").textContent = `${notebook.issues.length} ${notebook.issues.length === 1 ? "issue" : "issues"} · ${notebook.entries.length} ${notebook.entries.length === 1 ? "entry" : "entries"} in the current notebook`;
     if (!notebook.runtime_ready) status("Writing and saving are available. PDF building needs the local renderer runtime to be set up.");
@@ -661,24 +662,11 @@ function publicationView(active) {
   document.querySelector(".workbench").hidden = active;
   $("updates-view").setAttribute("aria-pressed", String(!active));
   $("notebook-view").setAttribute("aria-pressed", String(active));
-  if (active && notebook.admin) refreshBackups();
-  else clearTimeout(backupTimer);
+  if (active && notebook.admin) alerts.refresh();
 }
 
 async function refreshBackups() {
-  clearTimeout(backupTimer);
-  if (!notebook.admin || $("publication").hidden) return;
-  try {
-    const result = await request("/api/backups");
-    $("backup-status").textContent = (result.error || result.message)
-      + (result.last_success ? ` Last verified: ${new Date(result.last_success).toLocaleString()}.` : "");
-    $("backup-status").classList.toggle("error", Boolean(result.error));
-    $("backup-now").disabled = !result.enabled || result.busy;
-    backupTimer = setTimeout(refreshBackups, result.busy ? 1500 : 30000);
-  } catch (error) {
-    $("backup-status").textContent = error.message;
-    $("backup-now").disabled = false;
-  }
+  await alerts.refresh();
 }
 $("backup-now").onclick = async () => {
   $("backup-now").disabled = true;
@@ -735,3 +723,4 @@ $("refresh-state").addEventListener("click", async () => {
 });
 window.addEventListener("beforeunload", (event) => { if (editorDirty || capture.dirty() || synthesis.dirty()) { event.preventDefault(); event.returnValue = ""; } });
 refreshState(true);
+alerts.refresh();

@@ -1,5 +1,15 @@
 # Workbench interface decisions
 
+## Operational alerts and phone inputs — 2026-11-20
+
+- The top-right indicator stays available while scrolling. Critical findings use red with an explicit action-needed label; optional notices use yellow. Severity is also written in text for accessibility.
+- Admin is now a status dashboard: local notebook/storage, backup and compiler readings, actionable alerts, backup controls, publishing and retained editions. Operations remain restricted to the administrator role; student alerts cover their connection and session only.
+- Optional notices can be ignored locally and restored. Critical alerts stay visible until their underlying condition resolves. Status refreshes do not rebuild unchanged alert cards, preserving focus and reading position. The alert popup opens only on request and uses a native dialog with Escape/focus behavior.
+- The dashboard reports local backup verification separately from unknown OneDrive cloud sync. It does not infer that a quiet notebook needs a new snapshot merely from an old snapshot date.
+- Phone text inputs are at least 16px to avoid focus zoom. Forms remain within page gutters; manual pinch zoom is available. Responsive browser checks cover 390px layouts, but do not replace physical iPhone testing.
+
+Executed checks and limitations are recorded in the [alert dashboard report](../docs/reports/2026-11-20-alert-dashboard.md).
+
 The owner chose **during-build** interface quality rules and **a compact workbench with denser lists and utility controls** on 2026-10-12. DESIGN.md records that supplied direction. The optional skill installation wizard was not invoked.
 
 Design read before generation: a notebook workbench for VURC students, compact utility controls with visible evidence and revision history, **ENERGY 1 / RHYTHM 2 / MOTION 1**.

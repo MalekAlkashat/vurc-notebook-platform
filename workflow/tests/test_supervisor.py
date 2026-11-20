@@ -41,19 +41,25 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), Handler).serve_
 ''', encoding="utf-8")
         self.process = None
 
-    def start(self):
+    def start(self, delay_assignment=False):
         command = [sys.executable, str(self.fixture), str(self.port), str(self.root / "hang")]
         source = ("from pathlib import Path; from notebook_workflow.supervisor import supervise; "
                   f"supervise({command!r}, Path({str(self.state)!r}), Path({str(self.data)!r}), "
-                  f"{self.port}, interval=.1, grace=.5, failures=2, retry=.1, timeout=.2)")
+                  f"{self.port}, interval=.1, grace=2, failures=2, retry=.1, timeout=.2)")
+        if delay_assignment:
+            # Force the old race: a running venv launcher could spawn Python before
+            # job assignment. Suspended creation must keep descendants owned.
+            source = ("import time; from notebook_workflow.windows_job import Job; original = Job.assign; "
+                      "Job.assign = lambda job, process: (time.sleep(.5), original(job, process))[-1]; " + source)
         self.process = subprocess.Popen([sys.executable, "-c", source], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     def wait_status(self, state, different_pid=None):
+        states = (state,) if isinstance(state, str) else state
         end = time.monotonic() + 12
         while time.monotonic() < end:
             try:
                 value = json.loads((self.state / "status.json").read_text())
-                if value["state"] == state and (different_pid is None or value["child_pid"] != different_pid):
+                if value["state"] in states and (different_pid is None or value["child_pid"] is not None and value["child_pid"] != different_pid):
                     return value
             except (OSError, ValueError):
                 pass
@@ -70,7 +76,7 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), Handler).serve_
         self.temp.cleanup()
 
     def test_crash_restarts_child_and_preserves_data(self):
-        self.start()
+        self.start(delay_assignment=True)
         first = self.wait_status("running")["child_pid"]
         if os.name == "nt":
             subprocess.run(["taskkill", "/PID", str(first), "/F"], check=True, stdout=subprocess.DEVNULL)
@@ -85,7 +91,7 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), Handler).serve_
         first = self.wait_status("running")["child_pid"]
         (self.root / "hang").touch()
         self.wait_status("unresponsive")
-        self.wait_status("starting", different_pid=first)
+        self.wait_status(("starting", "unresponsive"), different_pid=first)
         (self.root / "hang").unlink()
         self.wait_status("running", different_pid=first)
 
@@ -102,6 +108,15 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), Handler).serve_
         self.start()
         self.wait_status("blocked")
         self.assertFalse((self.data / "workflow.sqlite3").exists())
+
+    def test_requested_shutdown_releases_child_and_exits_launcher(self):
+        from notebook_workflow.supervisor import port_busy
+        self.start()
+        self.wait_status("running")
+        (self.state / "shutdown").touch()
+        self.wait_status("stopped")
+        self.assertEqual(self.process.wait(timeout=10), 0)
+        self.assertFalse(port_busy(self.port))
 
     def test_occupied_port_is_not_stopped(self):
         with socket.socket() as occupant:

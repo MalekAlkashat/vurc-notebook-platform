@@ -17,6 +17,7 @@ from .jobs import RenderWorker, runtime_ready
 from .store import Store
 from . import synthesis
 from .backup import BackupManager
+from .alerts import dashboard
 
 ADMIN_SESSION_SECONDS = 8 * 60 * 60
 MAX_REQUEST_BYTES = 15 * 1024 * 1024
@@ -25,6 +26,7 @@ ARTIFACTS.update({"synthesis.pdf": "application/pdf", "syntheses.json": "applica
 ID = r"[A-Za-z0-9_.:-]+"
 STATIC = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "/styles.css": "styles.css", "/style.css": "style.css"}
 STATIC.update({"/presentation.js": "presentation.js", "/synthesis.js": "synthesis.js", "/capture.js": "capture.js", "/issue-picker.js": "issue-picker.js"})
+STATIC["/alerts.js"] = "alerts.js"
 
 
 class WorkflowServer(ThreadingHTTPServer):
@@ -175,6 +177,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, source.read_bytes(), "application/javascript; charset=utf-8" if path.endswith(".js") else "text/css; charset=utf-8")
             if not self._role():
                 raise WorkflowError("Sign in to access the notebook.", 401)
+            if path == "/api/health":
+                return self._json(200, {"ok": True})
+            if path == "/api/alerts":
+                if not self._is_admin():
+                    raise WorkflowError("Administrator access is required for operational alerts.", 403)
+                return self._json(200, dashboard(self.server.store, self.server.backups, runtime_ready()))
             if path == "/api/backups":
                 if not self._is_admin():
                     raise WorkflowError("Administrator access is required for backups.", 403)

@@ -32,6 +32,14 @@ class Job:
         self.kernel.AssignProcessToJobObject.restype = wintypes.BOOL
         self.kernel.CloseHandle.argtypes = [wintypes.HANDLE]
         self.kernel.CloseHandle.restype = wintypes.BOOL
+        self.kernel.CreateToolhelp32Snapshot.argtypes = [wintypes.DWORD, wintypes.DWORD]
+        self.kernel.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+        self.kernel.Thread32First.argtypes = [wintypes.HANDLE, ctypes.c_void_p]
+        self.kernel.Thread32Next.argtypes = [wintypes.HANDLE, ctypes.c_void_p]
+        self.kernel.OpenThread.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        self.kernel.OpenThread.restype = wintypes.HANDLE
+        self.kernel.ResumeThread.argtypes = [wintypes.HANDLE]
+        self.kernel.ResumeThread.restype = wintypes.DWORD
         self.handle = self.kernel.CreateJobObjectW(None, None)
         if not self.handle:
             raise ctypes.WinError(ctypes.get_last_error())
@@ -45,6 +53,41 @@ class Job:
     def assign(self, process):
         if self.handle and not self.kernel.AssignProcessToJobObject(self.handle, int(process._handle)):
             raise ctypes.WinError(ctypes.get_last_error())
+
+    def resume(self, process):
+        """Resume a CREATE_SUSPENDED child only after job assignment.
+
+        subprocess closes the initial thread handle, so obtain it from the
+        documented thread snapshot API. No descendant can escape before assignment.
+        """
+        if not self.handle:
+            return
+        class ThreadEntry(ctypes.Structure):
+            _fields_ = [("size", wintypes.DWORD), ("usage", wintypes.DWORD),
+                        ("tid", wintypes.DWORD), ("pid", wintypes.DWORD),
+                        ("priority", wintypes.LONG), ("delta", wintypes.LONG), ("flags", wintypes.DWORD)]
+        snapshot = self.kernel.CreateToolhelp32Snapshot(4, 0)  # TH32CS_SNAPTHREAD
+        if snapshot == ctypes.c_void_p(-1).value:
+            raise ctypes.WinError(ctypes.get_last_error())
+        try:
+            entry = ThreadEntry()
+            entry.size = ctypes.sizeof(entry)
+            found = self.kernel.Thread32First(snapshot, ctypes.byref(entry))
+            while found:
+                if entry.pid == process.pid:
+                    thread = self.kernel.OpenThread(2, False, entry.tid)  # THREAD_SUSPEND_RESUME
+                    if not thread:
+                        raise ctypes.WinError(ctypes.get_last_error())
+                    try:
+                        if self.kernel.ResumeThread(thread) == 0xFFFFFFFF:
+                            raise ctypes.WinError(ctypes.get_last_error())
+                        return
+                    finally:
+                        self.kernel.CloseHandle(thread)
+                found = self.kernel.Thread32Next(snapshot, ctypes.byref(entry))
+            raise RuntimeError("Suspended notebook thread was not found.")
+        finally:
+            self.kernel.CloseHandle(snapshot)
 
     def close(self):
         if self.handle:

@@ -10,7 +10,7 @@ A local engineering notebook workbench and LaTeX/PDF renderer. Original student 
 | --- | --- |
 | Capture inbox, issue timelines, original entries/uploads, correction history, previews and fixed editions. | Independently stored writing sections and student review. |
 | Issue-wide synthesis demonstration with saved writing; no model service is called. | Versioned chapter/topic outline, cached LaTeX fragments and one master notebook assembly. |
-| Team/admin sign-in, real-team mode, verified backups with YAML exports, restore, and Windows startup/recovery. | Broader server operational hardening. |
+| Team/admin sign-in, real-team mode, verified backups with YAML exports, restore, Windows startup/recovery, and an admin alert dashboard. | Broader server operational hardening. |
 
 The server supports real-team installations and separate fictional test installations. Real records retain original bytes, revision history, and fixed editions. Individual writer names are self-declared within the authenticated team account. Private AI-written demonstrations remain test material; software checks do not establish event eligibility. See [server storage and recovery](workflow/OPERATIONS.md).
 
