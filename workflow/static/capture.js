@@ -7,7 +7,7 @@ export function captureView(api) {
   const form = $("quick-form");
   let files = [], dirty = false, busy = false, requestId;
   const placement = issuePicker($("placement"), {
-    id: "quick-destination", label: "File under", issues: () => api.state().issues, allowInbox: true,
+    id: "quick-destination", label: "File under", issues: () => api.state().issues, entries: () => api.state().entries, member: api.member, allowInbox: true,
     choose: issue => api.chooseIssue(issue?.issue_id || null), create: api.createIssue
   });
   function reset() {
@@ -74,7 +74,7 @@ export function captureView(api) {
         const host = element("div"), button = element("button", "File entry");
         button.disabled = true;
         let selected;
-        const picker = issuePicker(host, {id:"file-" + record.request_id, label:"Destination issue", issues:() => state.issues,
+        const picker = issuePicker(host, {id:"file-" + record.request_id, label:"Destination issue", issues:() => state.issues, entries:() => state.entries, member:api.member,
           choose: item => { selected = item; button.disabled = !api.member(); }});
         button.onclick = async () => {
           if (!selected || !picker.valid()) return;

@@ -1,7 +1,36 @@
 import { element } from "./presentation.js";
 
+// Use submission time so a late account of earlier work still counts as new activity.
+export function issueGroups(issues, entries, memberId, query) {
+  const latest = new Map();
+  const personal = new Map();
+  for (const entry of entries) {
+    const id = entry.primary_issue;
+    const submitted = entry.submitted_at || "";
+    if (submitted > (latest.get(id) || "")) latest.set(id, submitted);
+    const people = [...(entry.authors || []), ...(entry.contributors || [])];
+    if (memberId && people.includes(memberId) && submitted > (personal.get(id) || "")) {
+      personal.set(id, submitted);
+    }
+  }
+  const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const matching = issues.filter(issue => {
+    const text = (issue.title + " " + (issue.purpose || "")).toLocaleLowerCase();
+    return words.every(word => text.includes(word));
+  });
+  const compare = activity => (a, b) =>
+    (activity.get(b.issue_id) || "").localeCompare(activity.get(a.issue_id) || "")
+    || (b.submitted_at || "").localeCompare(a.submitted_at || "")
+    || a.title.localeCompare(b.title)
+    || a.issue_id.localeCompare(b.issue_id);
+  return {
+    recent: matching.filter(issue => personal.has(issue.issue_id)).sort(compare(personal)).slice(0, 4),
+    all: matching.sort(compare(latest))
+  };
+}
+
 // The query and committed issue are separate so unconfirmed text cannot reroute a note.
-export function issuePicker(host, {id, label, issues, allowInbox = false, choose, create}) {
+export function issuePicker(host, {id, label, issues, entries = () => [], member = () => null, allowInbox = false, choose, create}) {
   const input = element("input");
   input.id = id;
   input.type = "text";
@@ -56,21 +85,19 @@ export function issuePicker(host, {id, label, issues, allowInbox = false, choose
   }
   function show() {
     const query = edited ? input.value.trim().toLocaleLowerCase() : "";
-    const words = query.split(/\s+/).filter(Boolean);
-    const rows = issues().filter(issue => {
-      const text = (issue.title + " " + issue.purpose).toLocaleLowerCase();
-      return words.every(word => text.includes(word));
-    }).sort((a,b) => Number(b.title.toLocaleLowerCase().startsWith(query)) - Number(a.title.toLocaleLowerCase().startsWith(query))
-      || a.title.localeCompare(b.title));
-    matches = rows.map(issue => ({title:issue.title, detail:issue.purpose, issue}));
-    if (allowInbox && (!query || "inbox".startsWith(query))) matches.unshift({title:"Inbox", detail:"File later"});
-    if (create && !rows.some(issue => issue.title.toLocaleLowerCase() === query)) {
+    const groups = issueGroups(issues(), entries(), member(), query);
+    const option = issue => ({title:issue.title, detail:issue.purpose, issue});
+    matches = [...groups.recent.map(option), ...groups.all.map(option)];
+    if (groups.recent.length && groups.all.length) matches[groups.recent.length].divider = true;
+    if (allowInbox && (!query || "inbox".startsWith(query))) matches.push({title:"Inbox", detail:"File later"});
+    if (create && !groups.all.some(issue => issue.title.toLocaleLowerCase() === query)) {
       matches.push({title:query ? "Create “" + input.value.trim() + "”" : "Create an issue", create:true});
     }
     list.replaceChildren();
     active = -1;
     matches.forEach((match,index) => {
       const row = element("div", undefined, "issue-option");
+      if (match.divider) row.classList.add("issue-section-start");
       row.id = list.id + "-" + index;
       row.setAttribute("role","option");
       row.setAttribute("aria-selected","false");
@@ -83,10 +110,8 @@ export function issuePicker(host, {id, label, issues, allowInbox = false, choose
     if (!matches.length) list.append(element("p", "No matching issues.", "empty"));
     list.hidden = false;
     input.setAttribute("aria-expanded","true");
-    const selected = matches.findIndex(item => !item.create && (item.issue?.issue_id || null) === (current?.issue_id || null));
-    highlight(query ? 0 : Math.max(0, selected), false);
+    highlight(0, false);
     list.scrollTop = 0;
-    if (!query && selected > 0) list.scrollTop = list.children[selected].offsetTop - list.offsetTop;
   }
   input.onfocus = () => { input.select(); show(); };
   input.onclick = () => { if (list.hidden) { input.select(); show(); } };
