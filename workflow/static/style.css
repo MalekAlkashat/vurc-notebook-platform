@@ -527,3 +527,5 @@ body { background:var(--surface); }
 @media (pointer: coarse) {
   .attachment-actions .file-picker { min-height: 44px; }
 }
+
+.issue-option.issue-section-start { border-top: 1px solid #8d9788; margin-top: 6px; }
