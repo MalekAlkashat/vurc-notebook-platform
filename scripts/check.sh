@@ -26,6 +26,9 @@ if sys.version_info < (3, 11):
 try:
     import jsonschema
     import pypdf
+    import yaml
+    import PIL
+    import pillow_heif
 except ImportError as error:
     raise SystemExit(
         "Dependencies are unavailable for the selected Python. Install "

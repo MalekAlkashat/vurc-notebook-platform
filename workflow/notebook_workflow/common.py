@@ -17,8 +17,8 @@ def utc_now():
     return datetime.now(timezone.utc).isoformat(timespec="microseconds")
 
 
-def new_id(kind):
-    return "TEST-W-" + kind + "-" + uuid.uuid4().hex
+def new_id(kind, *, test_only=True):
+    return ("TEST-W-" if test_only else "NB-") + kind + "-" + uuid.uuid4().hex
 
 
 def json_bytes(value):
@@ -34,6 +34,9 @@ def write_immutable(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("xb") as stream:
         stream.write(value)
+        stream.flush()
+        import os
+        os.fsync(stream.fileno())
     path.chmod(0o600)
     return sha_bytes(value)
 

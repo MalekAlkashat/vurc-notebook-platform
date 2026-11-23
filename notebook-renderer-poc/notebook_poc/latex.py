@@ -199,13 +199,16 @@ class Writer:
         self.parts.append(text)
 
     def metadata_text(self, text):
-        if self.bundle.get("capture_mode") == "local_workflow_test":
+        if self.bundle.get("capture_mode") in {"local_workflow_test", "local_workflow_team"}:
             return " ".join(breakable(token) if len(token) > 24 else escape(token) for token in str(text).split(" "))
         return escape(text)
 
     def preamble(self, edition):
         value = PREAMBLE.replace("EDITIONLABEL", escape(edition["edition_id"]))
-        if self.bundle.get("capture_mode") == "local_workflow_test":
+        if not self.bundle["test_only"]:
+            label = "WORKING DRAFT" if edition.get("workflow_kind") == "preview" else "Engineering notebook"
+            value = value.replace("TEST ONLY - FICTIONAL FIXTURES - NOT A STUDENT NOTEBOOK", escape(self.bundle["team"]["name"] + " | " + label))
+        elif self.bundle.get("capture_mode") == "local_workflow_test":
             value = value.replace("TEST ONLY - FICTIONAL FIXTURES - NOT A STUDENT NOTEBOOK", "TEST ONLY - LOCAL WORKFLOW PROTOTYPE - DO NOT SUBMIT")
         return value
 
@@ -330,7 +333,7 @@ class Writer:
             if path:
                 from pathlib import Path
                 self.add("\\textbf{Exact code snapshot}\n")
-                code_text = (Path(self.output_root) / path).read_text()
+                code_text = (Path(self.output_root) / path).read_text(encoding="utf-8")
                 if asset.get("caption"):
                     self.add("{\\small " + inline(asset["caption"]) + "\\par}\n")
                     self.map_text("entries", row, f"assets[{asset['asset_id']}].caption", asset["caption"])
@@ -389,8 +392,10 @@ def render_notebook(bundle, selected, edition, asset_paths, report):
     w.add(w.metadata_text(bundle["team"]["team_id"] + " | VURC 2026–27 | " + edition["edition_id"]) + "\\par\n")
     if bundle.get("capture_mode") == "local_workflow_test":
         w.add("TEST ONLY local workflow prototype. Source wording was supplied through the capture interface.\\par\n")
-    else:
+    elif bundle["test_only"]:
         w.add("Fictional records for a software rendering experiment.\\par\n")
+    else:
+        w.add("Original team records. Earlier revisions remain available in the source history.\\par\n")
     w.add("\\tableofcontents\\clearpage\n")
     if edition["profile"] == "embedded":
         for summary_type in ("season", "code"):

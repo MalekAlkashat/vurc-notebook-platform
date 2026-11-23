@@ -1,6 +1,12 @@
 # Export contract 0.1.0
 
-This is a proposed software contract for an offline renderer. The original candidate standard remains unchanged. It follows its stable IDs, source revision strings, entry vocabulary, timing labels, attribution and revision-pinned relationships. It does not decide engineering truth, part legality, student ownership or event acceptance.
+## Real-team workflow
+
+Team installations persist their identity separately from code. Their bundles use `test_only: false`, `capture_mode: local_workflow_team`, and permanent non-TEST identifiers. Rendering real bundles applies the existing rejection of fictional records/assets/identities. This validation flag checks source integrity and test separation; it does not establish event eligibility or student authorship. No existing fictional fixture or fixed artifact is relabelled.
+
+Real notebook manifests include `team`; their PDF headers identify the team, with working-draft labels for previews. Verification checks the team header instead of requiring a fictional-fixture notice. Original writing, correction history, source hashes, page links, and frozen-file checks still apply. Test bundles continue to require their test notices. Generated source and JSON use explicit UTF-8 on every platform.
+
+This is the implemented software contract for the offline renderer. The original candidate standard remains unchanged. It follows its stable IDs, source revision strings, entry vocabulary, timing labels, attribution and revision-pinned relationships. It does not decide engineering truth, part legality, student ownership or event acceptance.
 
 The formal capture schema is `schemas/bundle.schema.json` (JSON Schema draft 2020-12). `notebook_poc/contracts.py` adds inclusion and frozen-edition checks using the Python standard library. The schema validates actual string/boolean/array/object types; semantic checks verify available source bytes, hashes, identity/reference resolution and revision history. A renderer must pass edition validation before creating artifacts and still perform its own PDF checks afterward.
 
@@ -66,3 +72,5 @@ Local check IDs are `VI-*` for structural/source integrity, `VE-*` for evidence 
 Run unit tests from the POC directory with `python3 -m unittest discover -s tests -p test_contracts.py -v`. JSON Schema self-validation and malformed-type controls additionally run when `jsonschema` is available. The standard-library semantic tests run without it. Tests cover incomplete-but-eligible evidence, captionless verified assets, pending omission, hashes/raw-field fidelity, path confinement, authors/issues/edition identities, missing pins, cycles and valid same-entry corrections, calendar/zone/date precision, immutable receipts, frozen edition timing, exact event snapshots and TEST publication rejection.
 
 This small implementation is a POC, not the platform ingestion layer. A production capture service needs storage-level append-only records, transaction constraints, concurrency-safe edition freezing, media decoding/quarantine, explicit student adoption and event applicability decisions. Engineering semantic completeness and captions remain student/reviewer responsibilities.
+
+Photo assets may include `preview: { path, sha256 }`, with the path exactly `assets/<asset_id>/preview.jpg`. HEIC, WebP, AVIF, TIFF, BMP and GIF require this verified JPEG derivative; legacy JPEG/PNG assets may omit it. The renderer retains and hashes both original and preview, and uses the preview for PDF figures when present. Preview tampering blocks compilation. Existing frozen editions are not converted or rewritten.

@@ -2,7 +2,7 @@
 
 This milestone connects student capture to the existing notebook renderer. It runs on your computer and keeps issue records, entry revisions, original uploads, previews and fixed editions in local storage. The compact workbench follows the owner's requested direction.
 
-Use practice records here. The interface and generated PDFs are marked TEST ONLY; this is a workflow experiment before a real student pilot and event packaging decisions.
+Explicit team installations store real records and use the saved team identity in PDFs. The default developer installation and fictional fixtures remain TEST ONLY. See [server storage and recovery](OPERATIONS.md) for initialization, backups, and restore.
 
 The active [documentation guideline](../docs/product/DOCUMENTATION_GUIDELINE.md) sets the next workflow: a capture inbox, an issue bank, independently stored student-written sections, review and on-demand notebook assembly. The [assembly design](../docs/architecture/NOTEBOOK_ASSEMBLY.md) adds a stored chapter/topic outline and reusable LaTeX fragments, with cover, contents and page references resolved by a master compilation. Quick updates can go directly to an issue or wait in the inbox. The prototype keeps one current synthesis per issue and exports all current records. Stored sections, review readiness, an editable outline and fragment caching remain to be built.
 
@@ -34,7 +34,9 @@ Local records and uploads are excluded from Git. The default data directory is `
 
 ## Admin publishing
 
-Set `NOTEBOOK_ADMIN_USERNAME` and `NOTEBOOK_ADMIN_PASSWORD` in the server environment or in `workflow/.env` for `run_workflow.sh`. Keep the file private and outside Git. Publishing stays locked when either setting is missing. **Admin** opens the sign-in form. Signing in unlocks **Add student name**, previews, and fixed editions for eight hours, until sign-out or until the server restarts. A new admin sign-in replaces the previous admin session.
+Notebook access requires sign-in. Set `NOTEBOOK_ADMIN_USERNAME`, `NOTEBOOK_ADMIN_PASSWORD`, `NOTEBOOK_TEAM_USERNAME`, and `NOTEBOOK_TEAM_PASSWORD` in the server environment. The team account has student access; only the administrator can add names and create previews or editions. Individual writer names remain self-declared. When using a trusted HTTPS reverse proxy, set `NOTEBOOK_PUBLIC_ORIGIN` to its exact HTTPS origin; the server still binds to loopback. Protect this prototype with an authenticated access layer and keep credentials private.
+
+Keep credentials private and outside Git. The shared team account can capture and correct records; administrators can also add names, create previews and editions, and inspect or request backups. Sessions expire after eight hours, sign-out, or server restart. Concurrent signed-in browsers have independent sessions.
 
 ## Try the complete sequence
 
@@ -49,7 +51,7 @@ Set `NOTEBOOK_ADMIN_USERNAME` and `NOTEBOOK_ADMIN_PASSWORD` in the server enviro
 
 Each entry save keeps supplied writing as entered. Students edit source records in the interface; generated LaTeX is an artifact. Corrections retain the original submission receipt, add a new system receipt and link to the preceding revision.
 
-HEIC uploads use macOS `sips` or Linux `heif-convert` (install the libheif command-line tools). The workbench keeps the original and makes a JPEG for the timeline and PDF. CAD uploads provide the original download and a filename in the PDF. The [agent index](API.md) provides entries and ordered attachments grouped by issue.
+New still-photo uploads support JPEG, PNG, HEIC/HEIF, WebP, AVIF, TIFF, BMP and GIF through pinned Pillow/pillow-heif dependencies, including on Windows. Every accepted photo keeps its exact original bytes and receives a JPEG preview for the timeline and PDF: EXIF orientation applied, maximum edge 2560 pixels, quality 90, transparency on white, and no copied EXIF/GPS metadata. Animated and multi-page files are rejected instead of silently selecting a frame. The 10 MiB original-file limit remains. Existing assets and fixed editions are unchanged; older JPEG/PNG assets can still render directly. No external HEIC converter is required. CAD uploads provide the original download and a filename in the PDF. The [agent index](API.md) provides entries and ordered attachments grouped by issue.
 
 ## Read related entries in the current demonstration
 
@@ -71,11 +73,11 @@ When a synthesis exists, PDF builds also produce a readable `synthesis.pdf`, ava
 
 ## Implementation boundaries
 
-Identity is self-declared, not authenticated. The process binds to loopback and is intended for one local workflow experiment. Its small HTTP server is a prototype implementation; [Python's documentation](https://docs.python.org/3/library/http.server.html) identifies `http.server` as unsuitable for production. Persistent records use [SQLite](https://docs.python.org/3/library/sqlite3.html), with source and asset records appended rather than updated.
+The shared team and administrator accounts are authenticated; individual writer selection remains self-declared. The process binds to loopback behind an explicitly configured HTTPS tunnel. Its small HTTP server remains a prototype implementation; automatic startup and broader operational hardening are separate work. Persistent records use SQLite, with source and asset records appended rather than updated. Verified backups support recovery without replacing an active notebook.
 
 Rendering runs in one local background worker. Completed artifacts survive restarts. An interrupted job is reported as failed with a retry message; this milestone does not provide a durable distributed queue. PNG/JPEG and UTF-8 code/text uploads are supported, with a 10 MiB limit. Uploaded text is displayed and rendered as source, never executed.
 
-The prototype does not yet collect coauthor lists within a single entry, issue state changes, external-source credit records, fabricated-part records or student-authored season/code summaries through the interface. Issue syntheses can combine entries from multiple students and name the source contributors. Accounts, team isolation, backup/restore, hosted storage and deployment are future milestones.
+The interface does not yet collect issue state changes, external-source credit records, fabricated-part records or student-authored season/code summaries. Issue syntheses can combine entries from multiple students and name the source contributors. Separate per-student accounts, multi-team hosting, and automatic machine startup remain future work.
 
 See [API.md](API.md) for the request contract, [DESIGN.md](DESIGN.md) for the owner's interface brief, and the [test report](../docs/reports/WORKFLOW_PROTOTYPE_TEST_REPORT.md) for executed evidence.
 

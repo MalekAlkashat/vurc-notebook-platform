@@ -11,16 +11,21 @@ import threading
 from notebook_poc.contracts import GROUP_IDS, ENTRY_TYPES, validate_bundle, validate_edition
 
 from .common import WorkflowError, json_bytes, new_id, sha_bytes, text, utc_now, write_immutable
-from .media import decode_asset, heic_preview
+from .media import decode_asset, photo_preview
 from . import synthesis
+from .identity import load as load_identity
 
 OPTIONAL_WRITING = ("domain", "design_stage", "test_question", "test_method", "test_configuration", "test_results", "decision_choice", "decision_basis")
 TEAM = {"team_id": "TEST-W-TEAM", "name": "TEST ONLY Local notebook workbench"}
 
 
 class Store:
-    def __init__(self, data_dir):
+    def __init__(self, data_dir, *, mode=None, team_id=None, team_name=None):
         self.root = Path(data_dir).resolve()
+        self.identity = load_identity(self.root, mode=mode, team_id=team_id, team_name=team_name)
+        self.test_only = self.identity["mode"] == "test"
+        self.team = self.identity["team"]
+        self.capture_mode = "local_workflow_test" if self.test_only else "local_workflow_team"
         self.root.mkdir(parents=True, exist_ok=True)
         self.root.chmod(0o700)
         self.database = self.root / "workflow.sqlite3"
@@ -80,9 +85,9 @@ class Store:
         return [json.loads(row[0]) for row in db.execute("SELECT payload FROM assets ORDER BY sequence")]
 
     def _bundle(self, db):
-        bundle = {"schema_version": "0.1.0", "test_only": True, "capture_mode": "local_workflow_test",
-                  "notice": "TEST ONLY local workflow prototype; do not submit these artifacts for judging.",
-                  "team": dict(TEAM), **{group: [] for group in GROUP_IDS}, "assets": self._assets(db), "events": [], "editions": []}
+        bundle = {"schema_version": "0.1.0", "test_only": self.test_only, "capture_mode": self.capture_mode,
+                  "notice": "TEST ONLY local workflow prototype; do not submit these artifacts for judging." if self.test_only else "Original team records; corrections preserve earlier revisions.",
+                  "team": dict(self.team), **{group: [] for group in GROUP_IDS}, "assets": self._assets(db), "events": [], "editions": []}
         for group, record in self._records(db):
             bundle[group].append(record)
         return bundle
@@ -108,7 +113,7 @@ class Store:
         return member_id
 
     def _capture_request(self, raw):
-        locator = "capture-requests/" + new_id("request") + ".json"
+        locator = "capture-requests/" + self.new_id("request") + ".json"
         return {"path": locator, "sha256": write_immutable(self.root / locator, raw)}
 
     def _append(self, db, group, record, revision_number, raw):
@@ -119,7 +124,7 @@ class Store:
         record["original_payload"] = {"path": locator, "sha256": write_immutable(self.root / locator, json_bytes(record))}
         db.execute("INSERT INTO records(source_group,object_id,revision_number,payload) VALUES(?,?,?,?)",
                    (group, object_id, revision_number, json.dumps(record, ensure_ascii=False)))
-        report = validate_bundle(self._bundle(db), self.root)
+        report = validate_bundle(self._bundle(db), self.root, publication=not self.test_only)
         own_blockers = [finding for finding in report["blockers"] if finding["id"] == object_id and finding["revision"] == record["source_revision"]]
         if own_blockers:
             raise WorkflowError("Source integrity check failed: " + "; ".join(item["message"] for item in own_blockers))
@@ -127,18 +132,20 @@ class Store:
                       "eligible": [{"id": object_id, "revision": record["source_revision"]}], "held": []}
         return record, validation
 
-    @staticmethod
-    def _source(kind, object_id=None, revision=1, submitted_at=None):
-        object_id = object_id or new_id(kind)
+    def new_id(self, kind):
+        return new_id(kind, test_only=self.test_only)
+
+    def _source(self, kind, object_id=None, revision=1, submitted_at=None):
+        object_id = object_id or self.new_id(kind)
         receipt = utc_now()
         return {kind + "_id": object_id, "source_revision": object_id + "-r" + str(revision),
-                "submitted_at": submitted_at or receipt, "revision_received_at": receipt, "test_only": True}
+                "submitted_at": submitted_at or receipt, "revision_received_at": receipt, "test_only": self.test_only}
 
     def create_member(self, data, raw=None):
         name = text(data, "display_name", required=True, max_length=200)
         with self.connection() as db:
             record = self._source("member")
-            record.update(display_name=name, student=True, identity_basis="Self-declared student name in local TEST ONLY prototype; not authenticated.")
+            record.update(display_name=name, student=True, identity_basis="Self-declared writer using the shared team or administrator account.")
             return self._append(db, "members", record, 1, raw or json_bytes(data))[0]
 
     def create_issue(self, data, raw=None):
@@ -156,12 +163,12 @@ class Store:
         caption = text(data, "caption") if "caption" in data else ""
         with self.connection() as db:
             member = self._member(db, data)
-            asset_id = new_id("asset")
-            preview = heic_preview(content) if mime == "image/heic" else None
+            asset_id = self.new_id("asset")
+            preview = photo_preview(content)[2] if mime.startswith("image/") else None
             locator = f"assets/{asset_id}/original{suffix}"
             record = {"asset_id": asset_id, "filename": filename, "original_locator": locator, "path": locator,
                       "mime_type": mime, "status": "verified", "sha256": write_immutable(self.root / locator, content),
-                      "caption": caption, "authors": [member], "uploaded_at": utc_now(), "test_only": True,
+                      "caption": caption, "authors": [member], "uploaded_at": utc_now(), "test_only": self.test_only,
                       "capture_request": self._capture_request(raw or json_bytes(data))}
             if preview is not None:
                 path = f"assets/{asset_id}/preview.jpg"
@@ -311,7 +318,7 @@ class Store:
             entries = self._current(bundle, "entries")
             issues = [{**record, "entry_count": sum(entry["primary_issue"] == record["issue_id"] for entry in entries)} for record in self._current(bundle, "issues")]
             jobs = [self.public_job(json.loads(row[0])) for row in db.execute("SELECT payload FROM jobs ORDER BY sequence DESC")]
-            return {"mode": "TEST ONLY local workflow prototype. Self-declared students; no authentication.", "team": dict(TEAM),
+            return {"mode": "TEST ONLY local workflow prototype." if self.test_only else "Team notebook", "team": dict(self.team),
                     "members": self._current(bundle, "members"), "issues": issues, "entries": entries,
                     "inbox": [{**json.loads(payload), "request_id": key} for key, payload in db.execute(
                         "SELECT request_id,payload FROM captures WHERE entry_id IS NULL ORDER BY rowid")],
@@ -355,19 +362,19 @@ class Store:
             bundle = self._bundle(db)
             if not bundle["entries"]:
                 raise WorkflowError("Save an entry before generating a notebook.")
-            job_id = new_id("job")
+            job_id = self.new_id("job")
             created_at = utc_now()
-            edition_id = new_id("edition" if kind == "edition" else "preview")
+            edition_id = self.new_id("edition" if kind == "edition" else "preview")
             selected = {group: [{"id": record[GROUP_IDS[group]], "revision": record["source_revision"]} for record in self._current(bundle, group)] for group in GROUP_IDS}
             canonical = {(item["id"], item["revision"]) for rows in selected.values() for item in rows}
-            edition = {"edition_id": edition_id, "created_at": created_at, "profile": "embedded", "test_only": True, "workflow_kind": kind,
+            edition = {"edition_id": edition_id, "created_at": created_at, "profile": "embedded", "test_only": self.test_only, "workflow_kind": kind,
                        "label": label, "requested_by": member, "selected": selected, "assets": sorted({asset for entry in bundle["entries"] for asset in entry["assets"]}),
                        "events": [], "omissions": [{"id": record[GROUP_IDS[group]], "revision": record["source_revision"],
                                                    "reason": "Earlier source revision retained as original capture and reachable correction history."}
                                                   for group in GROUP_IDS for record in bundle[group] if (record[GROUP_IDS[group]], record["source_revision"]) not in canonical]}
             bundle["assets"] = [asset for asset in bundle["assets"] if asset["asset_id"] in edition["assets"]]
             bundle["editions"] = [edition]
-            report = validate_edition(bundle, edition_id, self.root)
+            report = validate_edition(bundle, edition_id, self.root, publication=not self.test_only)
             if not report["ok"]:
                 raise WorkflowError("Notebook integrity check failed: " + "; ".join(item["message"] for item in report["blockers"]))
             job_root = self.root / "jobs" / job_id

@@ -2,8 +2,14 @@
 import { renderEntryWriting, renderGallery } from "./presentation.js";
 import { captureView } from "./capture.js";
 import { synthesisView } from "./synthesis.js";
+import { alertCenter } from "./alerts.js";
+import { deviceDrafts } from "./drafts.js";
 
 const $ = (id) => document.getElementById(id);
+$("platform-logout").onclick = async () => {
+  try { await request("/api/admin/logout", {}); location.assign("/"); }
+  catch (error) { status(error.message, true); }
+};
 const detailFields = {
   test_question: "Question being tested", test_method: "Method",
   test_configuration: "Configuration", test_results: "Results",
@@ -16,16 +22,59 @@ let correctingEntry = null;
 let attachedAssets = [];
 let editorDirty = false;
 let uploading = false;
+let pendingAssetFile = null;
+let uploadedDraftFiles = [];
 let activeJobId = null;
 let jobTimer = null;
+const alerts = alertCenter({ openAdmin: () => publicationView(true) });
 const writerCookie = "notebook_writer_" + (location.port || "default");
 const writerPreference = "notebook-test-member";
 let selectedMember = readWriter();
 const synthesis = synthesisView({ notebook: () => notebook, issue: () => selectedIssue,
-  member: () => selectedMember, request, refresh: refreshState, status, chooseEntry });
+  member: () => selectedMember, request, refresh: refreshState, status, chooseEntry, clearDraft:()=>drafts.clear("synthesis") });
 
 const capture = captureView({state: () => notebook, issue: () => selectedIssue, member: () => selectedMember,
-  request, refresh: refreshState, status, open: chooseEntry, chooseIssue, createIssue: openIssueForm, base64: fileBase64});
+  request, refresh: refreshState, status, open: chooseEntry, chooseIssue, createIssue: openIssueForm, base64: fileBase64,
+  clearDraft:()=>drafts.clear("capture")});
+
+const drafts = deviceDrafts({scope:()=>notebook.draft_scope, member:()=>selectedMember,
+  memberName:()=>notebook.members.find(item=>item.member_id===selectedMember)?.display_name || "Name not chosen"});
+function recoveryContext(member, issue) {
+  editorDirty = false; pendingAssetFile=null; uploadedDraftFiles=[]; synthesis.close(true); capture.discard();
+  selectedMember = notebook.members.some(item=>item.member_id===member) ? member : "";
+  rememberWriter(selectedMember); renderMembers();
+  chooseIssue(notebook.issues.some(item=>item.issue_id===issue) ? issue : null);
+}
+drafts.register("capture", {snapshot:()=>capture.draft(), restore:(value,files,member)=>{
+  recoveryContext(member,value.issueId); capture.restore(value,files);
+}, discard:()=>capture.discard()});
+drafts.register("entry", {snapshot:()=>{
+  if (!editorDirty && !pendingAssetFile) return null;
+  const fields = Object.fromEntries([...$("entry-form").elements].filter(input=>input.id && !["file","submit","button"].includes(input.type))
+    .map(input=>[input.id,input.type==="checkbox" ? input.checked : input.value]));
+  return {value:{issueId:selectedIssue, fields, body:$("entry-body").value, assets:[...attachedAssets],
+    correction:correctingEntry ? {entry_id:correctingEntry.entry_id,source_revision:correctingEntry.source_revision} : null},
+    files:[...uploadedDraftFiles.filter(item=>attachedAssets.includes(item.asset.asset_id)),
+      ...(pendingAssetFile ? [{file:pendingAssetFile,caption:$("asset-caption").value}] : [])]};
+}, restore:(value,files,member)=>{
+  if (value.correction && !notebook.entries.some(item=>item.entry_id===value.correction.entry_id)) throw new Error("The original entry is unavailable. This correction draft was retained.");
+  if (!notebook.issues.some(item=>item.issue_id===value.issueId)) throw new Error("This entry's issue is unavailable. The device draft was retained.");
+  if (!notebook.members.some(item=>item.member_id===member)) throw new Error("This draft's writer is unavailable. The device draft was retained.");
+  recoveryContext(member,value.issueId);
+  openEditor(value.correction ? notebook.entries.find(item=>item.entry_id===value.correction.entry_id) : null);
+  correctingEntry = value.correction;
+  for (const [id,value] of Object.entries(value.fields)) { const input=$(id); if (!input || !$("entry-form").contains(input)) continue; if (input.type==="checkbox") input.checked=value; else input.value=value; }
+  attachedAssets=[...value.assets]; pendingAssetFile=files.find(item=>!item.asset)?.file || null;
+  uploadedDraftFiles=files.filter(item=>item.asset);
+  renderAssetList($("pending-assets"),attachedAssets,true); dateMode(); editorType(); editorDirty=true;
+  feedback($("upload-feedback"),pendingAssetFile ? `Recovered file: ${pendingAssetFile.name}. Choose Upload to attach it.` : "");
+  feedback($("entry-feedback"),"Recovered from this device. Corrections retain their original revision checks.");
+}, discard:()=>{editorDirty=false; pendingAssetFile=null; uploadedDraftFiles=[]; $("entry-form").hidden=true;}});
+drafts.register("synthesis", {snapshot:()=>synthesis.draft(), restore:(value,files,member)=>{
+  if (!notebook.issues.some(item=>item.issue_id===value.issueId)) throw new Error("This synthesis issue is unavailable. The device draft was retained.");
+  if (!notebook.members.some(item=>item.member_id===member)) throw new Error("This draft's writer is unavailable. The device draft was retained.");
+  recoveryContext(member,value.issueId); capture.leave(); synthesis.restore(value);
+}, discard:()=>synthesis.close(true)});
 
 function readWriter() {
   try {
@@ -114,7 +163,6 @@ function updateAvailability() {
   const writerReady = Boolean(selectedMember);
   const canBuild = notebook.admin && notebook.entries.length > 0 && notebook.runtime_ready;
   $("new-entry").disabled = !writerReady || !selectedIssue;
-  $("notebook-view").textContent = notebook.admin ? "Publish" : "Admin";
   $("preview-notebook").disabled = !canBuild;
   $("create-edition").disabled = !canBuild;
   $("save-entry").disabled = uploading;
@@ -127,12 +175,16 @@ async function refreshState(initial = false) {
   refresh.textContent = "Refreshing…";
   try {
     notebook = await request("/api/state");
+    document.querySelector(".product h1").textContent = "Eng. Book";
+    document.title = `${notebook.team?.name || "Engineering"} notebook`;
     for (const key of ["members", "issues", "entries", "assets", "editions", "jobs", "syntheses", "inbox"]) notebook[key] ||= [];
     if (!notebook.members.some((member) => member.member_id === selectedMember)) selectedMember = "";
     if (selectedIssue && !notebook.issues.some((issue) => issue.issue_id === selectedIssue)) selectedIssue = null;
     if (initial) rememberWriter(selectedMember);
     if (selectedEntry && !notebook.entries.some((entry) => entry.entry_id === selectedEntry)) selectedEntry = null;
     renderMembers(); renderIndexes(); renderEditions(); updateAvailability();
+    alerts.setRole(notebook.admin);
+    drafts.enable();
     if (!notebook.admin && !$("publication").hidden) publicationView(false);
     $("notebook-count").textContent = `${notebook.issues.length} ${notebook.issues.length === 1 ? "issue" : "issues"} · ${notebook.entries.length} ${notebook.entries.length === 1 ? "entry" : "entries"} in the current notebook`;
     if (!notebook.runtime_ready) status("Writing and saving are available. PDF building needs the local renderer runtime to be set up.");
@@ -367,6 +419,8 @@ function openEditor(entry = null) {
   publicationView(false);
   const form = $("entry-form"); form.reset();
   correctingEntry = entry;
+  pendingAssetFile = null;
+  uploadedDraftFiles = [];
   attachedAssets = [...(entry?.assets || [])];
   $("editor-title").textContent = entry ? "Correct this entry" : "New entry";
   $("editor-kind").textContent = entry ? "Correction to a saved entry" : "Student writing";
@@ -448,6 +502,9 @@ async function saveEntry(event) {
   try {
     const result = await request(path, payload);
     editorDirty = false;
+    pendingAssetFile = null;
+    uploadedDraftFiles = [];
+    await drafts.clear("entry").catch(()=>status("Entry saved. Its device draft could not be cleared.",true));
     selectedEntry = result.entry.entry_id;
     await refreshState();
     correctingEntry = null; form.hidden = true; renderIndexes(); renderEntry();
@@ -469,7 +526,7 @@ function fileBase64(file) {
 
 async function uploadAsset() {
   if (!memberRequired()) return;
-  const file = $("asset-file").files[0];
+  const file = pendingAssetFile || $("asset-file").files[0];
   if (!file) { feedback($("upload-feedback"), "Choose an original file before uploading.", true); $("asset-file").focus(); return; }
   if (file.size > 10 * 1024 * 1024) { feedback($("upload-feedback"), "The file exceeds the 10 MiB limit.", true); return; }
   uploading = true; updateAvailability();
@@ -478,9 +535,11 @@ async function uploadAsset() {
     const caption = $("asset-caption").value;
     const content_base64 = await fileBase64(file);
     const asset = await request("/api/assets", { member_id: selectedMember, filename: file.name, content_base64, caption });
+    uploadedDraftFiles.push({file,caption,asset});
     notebook.assets.push(asset); attachedAssets.push(asset.asset_id); editorDirty = true;
     renderAssetList($("pending-assets"), attachedAssets, true);
     $("asset-file").value = ""; $("asset-caption").value = "";
+    pendingAssetFile = null;
     feedback($("upload-feedback"), "Original uploaded and attached. Save the entry to include it in the notebook.");
   } catch (error) { feedback($("upload-feedback"), error.message, true); }
   finally { uploading = false; updateAvailability(); }
@@ -637,6 +696,7 @@ $("entry-form").addEventListener("submit", saveEntry);
 $("entry-type").addEventListener("change", editorType);
 $("unknown-date").addEventListener("change", dateMode);
 $("upload-asset").addEventListener("click", uploadAsset);
+$("asset-file").addEventListener("change",()=>{pendingAssetFile=$("asset-file").files[0] || null; editorDirty=true;});
 $("entry-search").addEventListener("input", renderIndexes);
 $("history-panel").addEventListener("toggle", loadHistory);
 function readSynthesis() {
@@ -653,7 +713,17 @@ function publicationView(active) {
   document.querySelector(".workbench").hidden = active;
   $("updates-view").setAttribute("aria-pressed", String(!active));
   $("notebook-view").setAttribute("aria-pressed", String(active));
+  if (active && notebook.admin) alerts.refresh();
 }
+
+async function refreshBackups() {
+  await alerts.refresh();
+}
+$("backup-now").onclick = async () => {
+  $("backup-now").disabled = true;
+  try { await request("/api/backups", {}); await refreshBackups(); }
+  catch (error) { $("backup-status").textContent = error.message; $("backup-now").disabled = false; }
+};
 function returnToWriting() {
   publicationView(false);
   if ($("capture-panel").hidden) {
@@ -686,8 +756,7 @@ $("admin-form").onsubmit = async event => {
 $("admin-logout").onclick = async () => {
   try {
     await request("/api/admin/logout", {});
-    notebook.admin = false;
-    publicationView(false); updateAvailability();
+    location.assign("/");
   } catch (error) { status(error.message, true); }
 };
 $("preview-notebook").addEventListener("click", requestPreview);
@@ -703,5 +772,9 @@ $("refresh-state").addEventListener("click", async () => {
     else { const unfinished = notebook.jobs.find((job) => ["queued", "running"].includes(job.status)); if (unfinished) watchJob(unfinished); }
   }
 });
-window.addEventListener("beforeunload", (event) => { if (editorDirty || capture.dirty() || synthesis.dirty()) { event.preventDefault(); event.returnValue = ""; } });
+window.addEventListener("beforeunload", (event) => { drafts.flush().catch(()=>{}); if (editorDirty || capture.dirty() || synthesis.dirty()) { event.preventDefault(); event.returnValue = ""; } });
+$("header-menu-toggle").onclick=()=>{const header=document.querySelector(".topbar"); const open=header.classList.toggle("menu-open"); $("header-menu-toggle").setAttribute("aria-expanded",String(open));};
+$("header-navigation").addEventListener("click",()=>{document.querySelector(".topbar").classList.remove("menu-open"); $("header-menu-toggle").setAttribute("aria-expanded","false");});
+document.addEventListener("keydown",event=>{if(event.key==="Escape" && document.querySelector(".topbar").classList.contains("menu-open")){document.querySelector(".topbar").classList.remove("menu-open"); $("header-menu-toggle").setAttribute("aria-expanded","false"); $("header-menu-toggle").focus();}});
 refreshState(true);
+alerts.refresh();

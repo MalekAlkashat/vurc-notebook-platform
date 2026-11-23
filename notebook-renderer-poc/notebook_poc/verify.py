@@ -19,15 +19,17 @@ def sha(path):
 def verify_edition(directory):
     from pypdf import PdfReader
     root = Path(directory)
-    manifest = json.loads((root / "manifest.json").read_text())
-    mapping = json.loads((root / "source-map.json").read_text())
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    mapping = json.loads((root / "source-map.json").read_text(encoding="utf-8"))
     failures, checks = [], []
     reader = PdfReader(root / "notebook.pdf")
     texts = [page.extract_text() or "" for page in reader.pages]
     destinations = reader.named_destinations
     for i, text in enumerate(texts, 1):
-        if "TEST ONLY" not in text:
+        if manifest["test_only"] and "TEST ONLY" not in text:
             failures.append(f"Page {i}: missing fictional-fixture label")
+        if not manifest["test_only"] and (not manifest.get("team", {}).get("name") or manifest["team"]["name"] not in (text.splitlines() or [""])[0]):
+            failures.append(f"Page {i}: missing team header")
     for label, page in mapping["destinations"].items():
         if label.endswith("-end"):
             continue
@@ -75,7 +77,7 @@ def verify_edition(directory):
         summary_counts[summary["type"]] = count
         if count != 1:
             failures.append(f"{summary['type']} summary has {count} pages; source author must shorten it")
-    log = (root / "notebook.log").read_text(errors="replace")
+    log = (root / "notebook.log").read_text(encoding="utf-8", errors="replace")
     if "Missing character:" in log:
         failures.append("LaTeX reported missing glyphs")
     overfull = re.findall(r"Overfull \\[hv]box[^\n]*", log)

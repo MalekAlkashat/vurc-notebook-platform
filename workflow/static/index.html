@@ -4,16 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Engineering notebook</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#workspace">Skip to notebook workspace</a>
   <header class="topbar">
-    <div class="product"><h1>Engineering notebook</h1></div>
-    <nav class="view-nav" aria-label="Notebook views"><button id="updates-view" aria-pressed="true">Write</button><button id="browse-toggle" type="button" aria-haspopup="dialog">Index</button><button id="notebook-view" aria-pressed="false">Admin</button></nav>
-    <div class="identity-controls"><label for="member-select">Writing as</label><select id="member-select"><option value="">Choose your name</option></select></div>
+    <div class="product"><h1>Eng. Book</h1></div>
+    <nav id="header-navigation" class="view-nav" aria-label="Notebook views"><button id="updates-view" aria-pressed="true">Write</button><button id="browse-toggle" type="button" aria-haspopup="dialog">Index</button><button id="platform-logout" type="button" class="quiet">Sign out</button></nav>
+    <div class="header-actions"><button id="notebook-view" aria-pressed="false">Admin<span id="admin-alert-dot" class="admin-alert-dot" aria-hidden="true" hidden></span></button><button id="header-menu-toggle" type="button" aria-expanded="false" aria-controls="header-navigation">Menu</button></div>
   </header>
+  <span id="critical-announcement" class="sr-only" role="alert" aria-atomic="true"></span>
+  <div id="connection-warning" class="connection-warning" role="alert" hidden><p id="connection-warning-text"></p><a id="alerts-sign-in" href="/" hidden>Sign in again</a></div>
+  <dialog id="device-drafts" aria-labelledby="device-draft-heading"><div class="section-heading"><h2 id="device-draft-heading">Drafts on this device</h2><button id="close-device-drafts" type="button">Close</button></div><p class="field-help">These are private to this browser and account. Recovery does not submit anything to the notebook. Browser storage can still be cleared by device settings or private browsing.</p><div id="device-draft-list"></div></dialog>
   <div id="global-status" class="global-status" role="status" aria-live="polite"></div>
     <dialog id="issue-directory" aria-labelledby="directory-heading"><div class="directory-head"><h2 id="directory-heading">Notebook index</h2><button id="close-directory" type="button" class="quiet">Close</button></div>
       <div id="browse-panel"><section class="issue-index">
@@ -37,6 +41,8 @@
     </dialog>
   <div class="workbench">
     <main id="workspace" class="workspace" tabindex="-1">
+      <div class="writer-identity"><label for="member-select">Writing as</label><select id="member-select"><option value="">Choose your name</option></select></div>
+      <div class="device-draft-tools"><p id="draft-status" role="status">Checking device drafts…</p><button id="recover-device-drafts" type="button" class="quiet">Recover drafts</button></div>
       <section id="capture-panel" hidden>
         <form id="quick-form">
           <div class="sheet-heading"><h2 class="compose-title">New entry</h2><a class="log-jump" href="#capture-heading">Past entries ↓</a><label class="date-control">Work date<input type="date" id="quick-date" title="Clear if unknown"></label></div>
@@ -59,7 +65,7 @@
               <h3 id="attachments-heading">Attachments</h3>
               <span id="attachment-count" role="status"></span>
             </div>
-            <div class="attachment-actions"><label class="file-picker"><span aria-hidden="true">＋</span> Add photos or files<input type="file" id="quick-files" multiple accept="image/png,image/jpeg,.heic,.heif,.step,.stp,.stl,.3mf,.iges,.igs,.dxf,.dwg,.txt,.md,.py,.cpp,.h,.csv,.ino,.js,.json,.c,.hpp,.ts,.yaml,.yml,.tex,.rs,.java"></label>
+            <div class="attachment-actions"><label class="file-picker"><span aria-hidden="true">＋</span> Add photos or files<input type="file" id="quick-files" multiple accept="image/png,image/jpeg,image/webp,image/avif,image/tiff,image/bmp,image/gif,.heic,.heif,.step,.stp,.stl,.3mf,.iges,.igs,.dxf,.dwg,.txt,.md,.py,.cpp,.h,.csv,.ino,.js,.json,.c,.hpp,.ts,.yaml,.yml,.tex,.rs,.java"></label>
           <label class="file-picker camera-picker">Take photo<input type="file" id="quick-camera" accept="image/*" capture="environment"></label>
             </div>
             <div id="quick-previews"></div>
@@ -118,7 +124,7 @@
         </div>
         <fieldset id="test-fields" class="evidence-fields" hidden><legend>Test evidence</legend><p class="field-help">Record the details you have. Missing details are shown as evidence questions after saving.</p><label for="test-question">Question being tested</label><textarea id="test-question" name="test_question" rows="2"></textarea><label for="test-method">Method</label><textarea id="test-method" name="test_method" rows="3"></textarea><label for="test-configuration">Configuration</label><textarea id="test-configuration" name="test_configuration" rows="2"></textarea><label for="test-results">Results</label><textarea id="test-results" name="test_results" rows="3"></textarea></fieldset>
         <fieldset id="decision-fields" class="evidence-fields" hidden><legend>Decision evidence</legend><label for="decision-choice">Chosen action</label><textarea id="decision-choice" name="decision_choice" rows="2"></textarea><label for="decision-basis">Reasons and supporting evidence</label><textarea id="decision-basis" name="decision_basis" rows="3"></textarea></fieldset>
-        <section class="upload-section"><h3>Attach original files</h3><p class="field-help">Photos, CAD, or UTF-8 code and text, up to 10 MiB per file. Uploads keep the original bytes.</p><div class="upload-grid"><div><label for="asset-file">Original file</label><input id="asset-file" type="file" accept="image/png,image/jpeg,.heic,.heif,.step,.stp,.stl,.3mf,.iges,.igs,.dxf,.dwg,.txt,.md,.py,.cpp,.c,.h,.hpp,.js,.ts,.json,.yaml,.yml,.tex,.ino,.rs,.java,.csv"></div><div><label for="asset-caption">Student caption <span class="optional">(optional)</span></label><textarea id="asset-caption" rows="2"></textarea></div></div><button id="upload-asset" type="button">Upload and attach</button><p id="upload-feedback" class="form-feedback" role="status"></p><ul id="pending-assets" class="attachment-list"></ul></section>
+        <section class="upload-section"><h3>Attach original files</h3><p class="field-help">Photos, CAD, or UTF-8 code and text, up to 10 MiB per file. Uploads keep the original bytes.</p><div class="upload-grid"><div><label for="asset-file">Original file</label><input id="asset-file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/tiff,image/bmp,image/gif,.heic,.heif,.step,.stp,.stl,.3mf,.iges,.igs,.dxf,.dwg,.txt,.md,.py,.cpp,.c,.h,.hpp,.js,.ts,.json,.yaml,.yml,.tex,.ino,.rs,.java,.csv"></div><div><label for="asset-caption">Student caption <span class="optional">(optional)</span></label><textarea id="asset-caption" rows="2"></textarea></div></div><button id="upload-asset" type="button">Upload and attach</button><p id="upload-feedback" class="form-feedback" role="status"></p><ul id="pending-assets" class="attachment-list"></ul></section>
         <div id="correction-reason-field" hidden><label for="correction-reason">Reason for the correction</label><textarea id="correction-reason" rows="2"></textarea></div>
         <div class="editor-footer"><button id="save-entry" type="submit" class="primary">Save entry</button><p id="entry-feedback" class="form-feedback" role="status"></p></div>
       </form>
@@ -135,14 +141,23 @@
     </form>
   </dialog>
   <div id="publication" hidden>
+  <div class="dashboard-heading"><div><p class="overline">Notebook administration</p><h2 id="dashboard-title">Admin dashboard</h2><p id="notebook-count">Loading notebook…</p></div><button id="dashboard-refresh" type="button">Refresh status</button></div>
+  <p id="dashboard-checked" class="field-help" role="status">Waiting for a status check.</p>
+  <div class="dashboard-overview" aria-label="Operational status">
+    <div><h3>Notebook</h3><strong id="dashboard-server">Checking</strong><p>Storage: <span id="dashboard-storage">Not checked</span></p></div>
+    <div><h3>Local backup</h3><strong id="dashboard-backup">Not checked</strong><p>Cloud upload is not confirmed here.</p></div>
+    <div><h3>PDF compiler</h3><strong id="dashboard-renderer">Not checked</strong><p>Writing does not require the compiler.</p></div>
+  </div>
+  <section class="dashboard-alerts" aria-labelledby="dashboard-alert-heading"><div class="section-heading"><div><h2 id="dashboard-alert-heading">Needs attention</h2><p id="dashboard-alert-summary">Checking alerts…</p></div><div class="alert-tools"><button id="show-ignored" type="button" class="quiet">Show ignored notices</button><button id="restore-notices" type="button" class="quiet" hidden>Restore ignored notices</button></div></div><p class="field-help">Red alerts need action and stay visible until resolved. Yellow notices can wait or be ignored on this browser.</p><div id="dashboard-alert-list"></div></section>
+  <section class="dashboard-backups" aria-labelledby="backup-heading"><div class="section-heading"><h2 id="backup-heading">Backup protection</h2><button id="backup-now" type="button">Back up now</button></div><p id="backup-status" role="status">Loading backup status…</p></section>
   <div class="publish-bar">
-    <div><h2>Publish notebook</h2><p id="notebook-count">Loading notebook…</p></div>
+    <div><h2>Publishing and team</h2><p>Build PDFs, preserve editions and manage student names.</p></div>
     <div class="toolbar-actions"><button id="add-student" type="button">Add student name</button><button id="admin-logout" type="button" class="quiet">Sign out</button><button id="preview-notebook" type="button" disabled>Preview current PDF</button><button id="create-edition" type="button" disabled>Create fixed edition</button></div>
   </div>
   <section class="edition-section" aria-labelledby="edition-title"><div class="section-heading"><h2 id="edition-title">Fixed editions</h2><p class="field-help">New entries and corrections go into the next edition.</p></div><ul id="edition-list" class="edition-list"><li class="empty">Loading editions…</li></ul></section>
   </div>
   <section id="job-panel" class="job-panel" hidden aria-labelledby="job-title"><div class="section-heading"><h2 id="job-title">PDF build</h2><button id="dismiss-job" type="button" class="quiet">Dismiss</button></div><p id="job-message" role="status" aria-live="polite"></p><div id="job-links" class="artifact-links"></div></section>
-  <dialog id="student-dialog"><form id="student-form"><h2>Add a student name</h2><p class="field-help">This identifies the writer in this local test. It does not create an authenticated account.</p><label for="student-name">Student name</label><input id="student-name" name="display_name" autocomplete="name" required maxlength="200"><div class="form-actions"><button type="submit" class="primary">Add student</button><button id="cancel-student" type="button">Cancel</button></div><p class="form-feedback" role="status"></p></form></dialog>
+  <dialog id="student-dialog"><form id="student-form"><h2>Add a student name</h2><p class="field-help">Students sign in with the shared team account, then select their own name when writing.</p><label for="student-name">Student name</label><input id="student-name" name="display_name" autocomplete="name" required maxlength="200"><div class="form-actions"><button type="submit" class="primary">Add student</button><button id="cancel-student" type="button">Cancel</button></div><p class="form-feedback" role="status"></p></form></dialog>
   <dialog id="edition-dialog"><form id="edition-form"><h2>Create a fixed edition</h2><p class="field-help">Pin the current source revisions and generate a new PDF. Future entries and corrections will not replace this edition.</p><label for="edition-label">Edition label</label><input id="edition-label" name="label" required maxlength="200"><div class="form-actions"><button type="submit" class="primary">Create edition</button><button id="cancel-edition" type="button">Cancel</button></div><p class="form-feedback" role="status"></p></form></dialog>
   <noscript><p class="global-status">This local workbench needs JavaScript for saving entries and requesting PDFs.</p></noscript>
 </body>
