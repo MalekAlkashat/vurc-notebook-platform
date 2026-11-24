@@ -595,30 +595,36 @@ body { background:var(--surface); }
 .device-draft-card button { margin: 6px 8px 0 0; }
 .connection-warning { background: #fff0ee; color: #8b1f1f; padding: 14px 24px; border-bottom: 1px solid #bf5148; }
 .connection-warning p { margin: 0; }
-#drawing-dialog { width: min(1040px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 20px; overflow: auto; }
-#drawing-dialog h2 { margin: 0; }
-#drawing-dialog > .section-heading { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
-.drawing-controls { border: 0; padding: 0; margin: 14px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.drawing-palette, .drawing-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+html.drawing-active, html.drawing-active body { overflow: hidden; }
+#drawing-dialog { width: min(1100px, calc(100vw - 24px)); max-width: none; height: calc(100dvh - 24px); max-height: none; padding: 10px; overflow: hidden; }
+#drawing-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; }
+#drawing-dialog h2 { margin: 0; font-size: 18px; }
+#drawing-dialog > .section-heading { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; margin: 0; }
+#drawing-dialog button, #drawing-dialog summary { min-height: 44px; }
+.drawing-surface { min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: #e9ebe8; overflow: hidden; }
+#drawing-canvas { display: block; flex: none; touch-action: none; user-select: none; background: white; }
+.drawing-palette-menu { position: absolute; top: 8px; right: 8px; z-index: 1; }
+.drawing-palette-menu > summary { display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; background: var(--paper); padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; font-weight: 600; list-style: none; box-shadow: 0 2px 6px #0002; }
+.drawing-palette-menu > summary::-webkit-details-marker { display: none; }
+.drawing-palette-menu > summary::after { content: "\25be"; }
+.drawing-palette-menu[open] > summary::after { content: "\25b4"; }
+#drawing-current-color { width: 20px; height: 20px; border: 1px solid #0005; border-radius: 50%; }
+.drawing-controls { position: absolute; top: 50px; right: 0; width: 286px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 190px); overflow: auto; border: 1px solid var(--line); border-radius: 6px; padding: 10px; margin: 0; display: grid; gap: 10px; background: var(--paper); box-shadow: 0 3px 10px #0003; }
 .drawing-palette > span { font-size: 13px; color: var(--muted); }
-.drawing-palette > div { display: flex; gap: 6px; }
+.drawing-palette > div { display: flex; gap: 0; }
+.drawing-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .drawing-tools label { margin: 0; }
-.drawing-tools select { width: auto; }
-.drawing-swatch { width: 36px; min-height: 36px; padding: 5px; border: 2px solid transparent; border-radius: 50%; background: var(--paper); }
+.drawing-tools select { width: auto; font-size: 16px; }
+.drawing-swatch { width: 44px; padding: 9px; border: 2px solid transparent; border-radius: 50%; background: var(--paper); }
 .drawing-swatch::after { content: ""; display: block; width: 22px; height: 22px; background: var(--swatch); border: 1px solid #0003; border-radius: 50%; }
 .drawing-swatch[aria-pressed=true] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--paper) inset; }
-.drawing-surface { border: 1px solid var(--line); background: white; }
-@media (min-width: 761px) and (min-height: 600px) {
-  .drawing-surface { width: min(100%, calc((100dvh - 300px) * 1.6)); margin-inline: auto; }
-}
-#drawing-canvas { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; touch-action: none; user-select: none; }
-.drawing-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
-.drawing-actions > div { display: flex; gap: 6px; }
-#drawing-feedback.error { color: var(--danger); }
-@media (max-width: 600px) {
-  #drawing-dialog { padding: 14px; }
-  .drawing-controls { gap: 10px; }
-  .drawing-tools { flex: 1 1 100%; }
+.drawing-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.drawing-actions > div { display: flex; gap: 4px; }
+#drawing-undo, #drawing-redo { width: 44px; padding: 0; font-size: 25px; line-height: 1; }
+#drawing-feedback { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+#drawing-feedback.error { width: auto; height: auto; margin: 0; clip-path: none; bottom: 64px; left: 16px; right: 16px; padding: 10px; background: var(--paper); border: 1px solid var(--danger); color: var(--danger); }
+@media (max-width: 760px), (max-height: 500px) {
+  #drawing-dialog { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
   #drawing-stroke-count { display: none; }
 }
 @media (max-width: 760px) {
