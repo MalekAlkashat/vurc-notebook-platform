@@ -21,14 +21,15 @@
   <div id="global-status" class="global-status" role="status" aria-live="polite"></div>
   <dialog id="drawing-dialog" aria-labelledby="drawing-title">
     <div class="section-heading"><h2 id="drawing-title">Drawing</h2><button id="drawing-close" type="button">Close</button></div>
+    <div class="drawing-surface" id="drawing-surface"><canvas id="drawing-canvas" width="1600" height="1000" aria-label="Whiteboard drawing area. Draw with a finger, stylus or mouse."></canvas>
+    <details id="drawing-palette-menu" class="drawing-palette-menu"><summary aria-label="Drawing colors and tools"><span id="drawing-current-color" aria-hidden="true"></span> Tools</summary>
     <fieldset id="drawing-controls" class="drawing-controls">
       <legend class="sr-only">Drawing tools</legend>
       <div class="drawing-palette"><span id="drawing-ink-label">Ink</span><div id="drawing-pens" role="group" aria-labelledby="drawing-ink-label"></div></div>
       <div class="drawing-palette"><span id="drawing-highlight-label">Highlight</span><div id="drawing-markers" role="group" aria-labelledby="drawing-highlight-label"></div></div>
       <div class="drawing-tools"><button id="drawing-eraser" type="button" aria-pressed="false">Eraser</button><label for="drawing-thickness">Thickness</label><select id="drawing-thickness"><option value="0">Fine</option><option value="1" selected>Medium</option><option value="2">Bold</option></select></div>
-    </fieldset>
-    <div class="drawing-surface"><canvas id="drawing-canvas" width="1600" height="1000" aria-label="Whiteboard drawing area. Draw with a finger, stylus or mouse."></canvas></div>
-    <div class="drawing-actions"><div><button id="drawing-undo" type="button">Undo</button><button id="drawing-redo" type="button">Redo</button><button id="drawing-clear" type="button" class="quiet">Clear</button></div><span id="drawing-stroke-count" class="field-help" aria-live="polite"></span><button id="drawing-attach" type="button" class="primary">Attach PNG</button></div>
+    </fieldset></details></div>
+    <div class="drawing-actions"><div><button id="drawing-undo" type="button" aria-label="Undo" title="Undo">↶</button><button id="drawing-redo" type="button" aria-label="Redo" title="Redo">↷</button><button id="drawing-clear" type="button" class="quiet">Clear</button></div><span id="drawing-stroke-count" class="field-help" aria-live="polite"></span><button id="drawing-attach" type="button" class="primary">Attach PNG</button></div>
     <p id="drawing-feedback" class="field-help" role="status"></p>
   </dialog>
     <dialog id="issue-directory" aria-labelledby="directory-heading"><div class="directory-head"><h2 id="directory-heading">Notebook index</h2><button id="close-directory" type="button" class="quiet">Close</button></div>

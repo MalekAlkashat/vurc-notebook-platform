@@ -1,5 +1,10 @@
 // Coordinates are stored in export pixels, so resize/orientation changes preserve the board.
 export const BOARD_WIDTH = 1600, BOARD_HEIGHT = 1000;
+export function boardLayout(width, height, savedHeight) {
+  const exportHeight=savedHeight || Math.round(BOARD_WIDTH * Math.min(4,Math.max(.25,height/width)));
+  const displayWidth=Math.min(width,height * BOARD_WIDTH/exportHeight);
+  return {exportHeight,width:displayWidth,height:displayWidth * exportHeight/BOARD_WIDTH};
+}
 export function scaleStrokes(groups, factor) {
   return groups.map(group => ({...group,
     minWidth:group.minWidth * factor, maxWidth:group.maxWidth * factor, dotSize:group.dotSize * factor,

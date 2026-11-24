@@ -1,17 +1,18 @@
 import SignaturePad from "./vendor/signature-pad.js";
-import {BOARD_WIDTH, BOARD_HEIGHT, BoardHistory, scaleStrokes} from "./drawing-data.js";
+import {BOARD_WIDTH, BOARD_HEIGHT, BoardHistory, scaleStrokes, boardLayout} from "./drawing-data.js";
 
 export function drawingBoard(api) {
   const $=id=>document.getElementById(id), dialog=$("drawing-dialog"), canvas=$("drawing-canvas");
   const pens=[["Black","#202b32"],["Blue","#245bc4"],["Red","#bb3030"],["Green","#237745"],["Purple","#8148ac"],["Orange","#ce6716"]];
   const markers=[["Yellow","#fff19a"],["Pink","#ffc5dc"],["Mint","#b7efce"]];
   const history=new BoardHistory();
-  let pad, strokeRenderer, cssWidth=0, modified=false, drawing=false, exporting=false, pendingResize=false, highlightFrame;
+  let pad, strokeRenderer, cssWidth=0, boardHeight=null, modified=false, drawing=false, exporting=false, pendingResize=false, highlightFrame;
   const layer=document.createElement("canvas"), baseline=document.createElement("canvas");
   layer.width=baseline.width=BOARD_WIDTH;layer.height=baseline.height=BOARD_HEIGHT;
   let tool="pen", ink=pens[0][1], marker=markers[0][1];
   const feedback=(text,error=false)=>{ $("drawing-feedback").textContent=text; $("drawing-feedback").classList.toggle("error",error); };
   const changed=()=>{ modified=true; canvas.dispatchEvent(new Event("change",{bubbles:true})); };
+  function closePalette() {$("drawing-palette-menu").open=false;$("drawing-palette-menu").querySelector("summary").focus();}
   function configure() {
     const size=Number($("drawing-thickness").value);
     if (pad && cssWidth) {
@@ -23,6 +24,8 @@ export function drawingBoard(api) {
     for (const button of $("drawing-pens").querySelectorAll("button")) button.setAttribute("aria-pressed",String(tool==="pen" && button.dataset.color===ink));
     for (const button of $("drawing-markers").querySelectorAll("button")) button.setAttribute("aria-pressed",String(tool==="highlight" && button.dataset.color===marker));
     $("drawing-eraser").setAttribute("aria-pressed",String(tool==="eraser"));
+    $("drawing-current-color").style.background=tool==="eraser" ? "#ffffff" : tool==="highlight" ? marker : ink;
+    $("drawing-palette-menu").querySelector("summary").title=`${tool==="eraser" ? "Eraser" : tool==="highlight" ? "Highlighter" : "Ink"} · ${$("drawing-thickness").selectedOptions[0].text}`;
     $("drawing-undo").disabled=exporting || !history.undoStack.length;
     $("drawing-redo").disabled=exporting || !history.redoStack.length;
     $("drawing-clear").disabled=exporting || !history.strokes.length;
@@ -33,7 +36,7 @@ export function drawingBoard(api) {
   function composite(groups, base) {
     const context=canvas.getContext("2d");context.save();context.setTransform(1,0,0,1,0,0);
     context.globalCompositeOperation="source-over";
-    if(base)context.drawImage(base,0,0);else{context.fillStyle="#ffffff";context.fillRect(0,0,BOARD_WIDTH,BOARD_HEIGHT);}
+    if(base)context.drawImage(base,0,0);else{context.fillStyle="#ffffff";context.fillRect(0,0,BOARD_WIDTH,canvas.height);}
     for(const group of groups) {
       // Flatten each stroke once: multiplying individual curve dots creates dark seams.
       strokeRenderer.fromData([{...group,compositeOperation:"source-over"}]);
@@ -48,15 +51,22 @@ export function drawingBoard(api) {
   function fit() {
     if (!dialog.open) return;
     if (drawing) { pendingResize=true; return; }
-    const width=canvas.getBoundingClientRect().width;
-    if (!width || Math.abs(width-cssWidth)<.1) return;
-    cssWidth=width; canvas.width=BOARD_WIDTH; canvas.height=BOARD_HEIGHT;
-    canvas.getContext("2d").setTransform(BOARD_WIDTH/width,0,0,BOARD_WIDTH/width,0,0);
+    const bounds=$("drawing-surface").getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const layout=boardLayout(bounds.width-2,bounds.height-2,modified || history.strokes.length ? boardHeight : null);
+    boardHeight=layout.exportHeight;
+    if (Math.abs(layout.width-cssWidth)<.1 && canvas.height===boardHeight) return;
+    cssWidth=layout.width; canvas.width=BOARD_WIDTH; canvas.height=boardHeight;
+    layer.height=baseline.height=boardHeight;
+    canvas.style.width=`${layout.width}px`;canvas.style.height=`${layout.height}px`;
+    canvas.getContext("2d").setTransform(BOARD_WIDTH/cssWidth,0,0,BOARD_WIDTH/cssWidth,0,0);
     paint();
   }
   function open() {
     if (exporting) return;
     if (!dialog.open) dialog.showModal();
+    document.documentElement.classList.add("drawing-active");
+    $("drawing-palette-menu").open=false;
     if (!pad) {
       strokeRenderer=new SignaturePad(layer,{backgroundColor:"rgba(0,0,0,0)"});strokeRenderer.off();
       pad=new SignaturePad(canvas,{backgroundColor:"#ffffff",minDistance:1,throttle:8});
@@ -83,14 +93,15 @@ export function drawingBoard(api) {
       const button=document.createElement("button");button.type="button";button.dataset.color=color;
       button.className="drawing-swatch";button.style.setProperty("--swatch",color);
       button.title=button.ariaLabel=`${name} ${mode==="pen" ? "ink" : "highlighter"}`;
-      button.onclick=()=>{tool=mode;if(mode==="pen")ink=color;else marker=color;configure();};
+      button.onclick=()=>{tool=mode;if(mode==="pen")ink=color;else marker=color;configure();closePalette();};
       $(target).append(button);
     }
   }
   $("drawing-open").onclick=open;
   $("drawing-close").onclick=()=>{if(!exporting)dialog.close();};
-  dialog.addEventListener("cancel",event=>{if(exporting)event.preventDefault();});
+  dialog.addEventListener("cancel",event=>{if(exporting)event.preventDefault();else if($("drawing-palette-menu").open){event.preventDefault();closePalette();}});
   dialog.addEventListener("close",()=>{
+    document.documentElement.classList.remove("drawing-active");
     if(drawing) {
       const groups=read();if(groups.length>history.strokes.length)history.stroke(groups.at(-1));
       cancelAnimationFrame(highlightFrame);drawing=false;pad.off();pad.on();paint();
@@ -98,11 +109,11 @@ export function drawingBoard(api) {
     if(modified)changed();
   });
   $("drawing-thickness").onchange=configure;
-  $("drawing-eraser").onclick=()=>{tool="eraser";configure();};
+  $("drawing-eraser").onclick=()=>{tool="eraser";configure();closePalette();};
   for (const [id,action] of [["drawing-undo","undo"],["drawing-redo","redo"],["drawing-clear","clear"]]) {
     $(id).onclick=()=>{history[action]();paint();changed();feedback(action==="clear" ? "Board cleared. Undo restores it." : "");};
   }
-  new ResizeObserver(fit).observe(canvas);
+  new ResizeObserver(fit).observe($("drawing-surface"));
   $("drawing-attach").onclick=async()=>{
     if(exporting || drawing || !history.strokes.length)return;
     exporting=true;configure();pad.off();$("drawing-controls").disabled=true;$("drawing-close").disabled=true;
@@ -114,7 +125,7 @@ export function drawingBoard(api) {
       if (result.cached) {
         modified=false;
         await api.clearDraft().catch(()=>api.status("Drawing attached. A device recovery copy could not be cleared.",true));
-        history.replace([]);paint();
+        history.replace([]);paint();boardHeight=null;
       }
       dialog.close();
     } catch(error){feedback(error.message || "Could not attach the PNG. Your drawing is retained.",true);}
@@ -122,7 +133,7 @@ export function drawingBoard(api) {
   };
   configure();
   return {dirty:()=>modified,
-    draft:()=>modified ? {value:{issueId:api.issue(),strokes:read(),tool,ink,marker,thickness:$("drawing-thickness").value}} : null,
-    restore(value){history.replace(value.strokes);tool=value.tool;ink=value.ink;marker=value.marker;$("drawing-thickness").value=value.thickness;modified=true;open();},
-    discard(){modified=false;history.replace([]);paint();dialog.close();}};
+    draft:()=>modified ? {value:{issueId:api.issue(),height:boardHeight || BOARD_HEIGHT,strokes:read(),tool,ink,marker,thickness:$("drawing-thickness").value}} : null,
+    restore(value){history.replace(value.strokes);boardHeight=value.height || BOARD_HEIGHT;tool=value.tool;ink=value.ink;marker=value.marker;$("drawing-thickness").value=value.thickness;modified=true;open();},
+    discard(){modified=false;history.replace([]);paint();boardHeight=null;dialog.close();}};
 }
