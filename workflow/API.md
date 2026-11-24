@@ -47,6 +47,10 @@ Unsaved capture, detailed-entry/correction and synthesis forms cache automatical
 
 The workbench brand is Eng. Book; SPARC remains the installation/export team identity. On phones a Menu button contains secondary navigation. Writer selection appears directly above the entry workspace.
 
+Draw beside Add photos or files opens a blank whiteboard with six ink colors, three highlighter colors, three thicknesses, eraser, undo/redo and reversible Clear. Pointer/touch/stylus strokes retain their proportions across responsive resizing. Attach PNG creates an opaque white 1600 × 1000 PNG in the entry's attachment selection; only Save entry submits it. Original PNG bytes use the existing immutable asset pipeline, with a separate JPEG preview. Closing the board retains unfinished strokes; they cache as a separate Drawing device draft for explicit recovery. After attachment, the PNG is cached with the entry before the separate drawing draft is cleared. Cache failures retain the drawing and warn the user to save. Browser storage remains fallible. No drawing is submitted automatically.
+
+The whiteboard bundles MIT-licensed Signature Pad 5.1.7 under `static/vendor/`, with license and package/file checksums beside it; it makes no runtime CDN request. Drawing modules and the vendored module use the existing authenticated static-file allowlist.
+
 Refresh state after saves. Choose a self-declared student, create/select an issue, compose an entry, attach originals, then save. Display evidence questions without pretending to judge design quality. Entry detail can open source history and begin an attributed correction. Preview and Create edition run in the background with visible progress/error feedback; open the returned PDF URL when complete. Show fixed editions in their own history list.
 
 The user requested a compact workbench with denser lists and utility controls. Apply interface quality rules during implementation. Empty/loading/error states, keyboard access and mobile layout are part of acceptance.

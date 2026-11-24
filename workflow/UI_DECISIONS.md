@@ -56,6 +56,8 @@ The owner requested that scattered student entries be reorganized into new coher
 
 ## Delivery gate evidence
 
+The drawing attachment dialog uses the existing warm-paper controls and a white canvas, with six named ink colors, three named highlights and three thicknesses. Selection has a visible ring and accessible pressed state. Native dialog focus/Escape behavior is preserved. Attach PNG is deliberately separate from Save entry; closing retains unfinished work and device draft recovery includes strokes. Highlights flatten each complete stroke before multiplying, avoiding dark seams between curve segments. A fixed export coordinate space preserves proportions when the viewport changes. Signature Pad is bundled locally with its MIT license and checksum metadata. The [drawing validation report](../docs/reports/2026-11-24-drawing-attachments.md) records executed checks and limits.
+
 The mandatory antislop Delivery Gate was executed after integration. The [gate report](UI_GATE.md), [browser record](evidence/browser-checks.json), [desktop screenshot](evidence/workbench-desktop.png) and [mobile screenshot](evidence/workbench-mobile.png) record the evidence.
 
 Static review recorded during construction: every displayed button has an event handler or native submit/dialog behavior; all output uses textContent; no shipped theme toggle, external font, fabricated data or decorative visual asset exists; dialogs are native and focus indicators are defined. Responsive and live-flow verification is recorded by the main integration task after the API and renderer are running.

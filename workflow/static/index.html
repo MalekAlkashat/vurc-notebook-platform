@@ -19,6 +19,18 @@
   <div id="connection-warning" class="connection-warning" role="alert" hidden><p id="connection-warning-text"></p><a id="alerts-sign-in" href="/" hidden>Sign in again</a></div>
   <dialog id="device-drafts" aria-labelledby="device-draft-heading"><div class="section-heading"><h2 id="device-draft-heading">Drafts on this device</h2><button id="close-device-drafts" type="button">Close</button></div><p class="field-help">These are private to this browser and account. Recovery does not submit anything to the notebook. Browser storage can still be cleared by device settings or private browsing.</p><div id="device-draft-list"></div></dialog>
   <div id="global-status" class="global-status" role="status" aria-live="polite"></div>
+  <dialog id="drawing-dialog" aria-labelledby="drawing-title">
+    <div class="section-heading"><h2 id="drawing-title">Drawing</h2><button id="drawing-close" type="button">Close</button></div>
+    <fieldset id="drawing-controls" class="drawing-controls">
+      <legend class="sr-only">Drawing tools</legend>
+      <div class="drawing-palette"><span id="drawing-ink-label">Ink</span><div id="drawing-pens" role="group" aria-labelledby="drawing-ink-label"></div></div>
+      <div class="drawing-palette"><span id="drawing-highlight-label">Highlight</span><div id="drawing-markers" role="group" aria-labelledby="drawing-highlight-label"></div></div>
+      <div class="drawing-tools"><button id="drawing-eraser" type="button" aria-pressed="false">Eraser</button><label for="drawing-thickness">Thickness</label><select id="drawing-thickness"><option value="0">Fine</option><option value="1" selected>Medium</option><option value="2">Bold</option></select></div>
+    </fieldset>
+    <div class="drawing-surface"><canvas id="drawing-canvas" width="1600" height="1000" aria-label="Whiteboard drawing area. Draw with a finger, stylus or mouse."></canvas></div>
+    <div class="drawing-actions"><div><button id="drawing-undo" type="button">Undo</button><button id="drawing-redo" type="button">Redo</button><button id="drawing-clear" type="button" class="quiet">Clear</button></div><span id="drawing-stroke-count" class="field-help" aria-live="polite"></span><button id="drawing-attach" type="button" class="primary">Attach PNG</button></div>
+    <p id="drawing-feedback" class="field-help" role="status"></p>
+  </dialog>
     <dialog id="issue-directory" aria-labelledby="directory-heading"><div class="directory-head"><h2 id="directory-heading">Notebook index</h2><button id="close-directory" type="button" class="quiet">Close</button></div>
       <div id="browse-panel"><section class="issue-index">
         <div class="section-heading"><h2>Issues</h2><button id="new-issue" class="quiet" type="button">New issue</button></div>
@@ -66,7 +78,7 @@
               <span id="attachment-count" role="status"></span>
             </div>
             <div class="attachment-actions"><label class="file-picker"><span aria-hidden="true">＋</span> Add photos or files<input type="file" id="quick-files" multiple accept="image/png,image/jpeg,image/webp,image/avif,image/tiff,image/bmp,image/gif,.heic,.heif,.step,.stp,.stl,.3mf,.iges,.igs,.dxf,.dwg,.txt,.md,.py,.cpp,.h,.csv,.ino,.js,.json,.c,.hpp,.ts,.yaml,.yml,.tex,.rs,.java"></label>
-          <label class="file-picker camera-picker">Take photo<input type="file" id="quick-camera" accept="image/*" capture="environment"></label>
+          <button id="drawing-open" type="button" class="file-picker">Draw</button><label class="file-picker camera-picker">Take photo<input type="file" id="quick-camera" accept="image/*" capture="environment"></label>
             </div>
             <div id="quick-previews"></div>
           </section>

@@ -1,11 +1,18 @@
 import {element, renderEntryWriting, renderGallery} from "./presentation.js";
 
 import { issuePicker } from "./issue-picker.js";
+import { drawingBoard } from "./drawing.js";
 
 export function captureView(api) {
   const $ = id => document.getElementById(id);
   const form = $("quick-form");
   let files = [], dirty = false, busy = false, requestId;
+  const drawing = drawingBoard({issue:api.issue,status:api.status,clearDraft:api.clearDrawingDraft,
+    async attach(file) {
+      if(!selectFiles([file])) throw new Error("This entry already has 30 attachments. Remove one before attaching the drawing.");
+      try { await api.cacheDraft(); return {cached:true}; }
+      catch { api.status("Drawing attached in this tab. Device caching failed; save the entry before leaving.",true); return {cached:false}; }
+    }});
   const placement = issuePicker($("placement"), {
     id: "quick-destination", label: "File under", issues: () => api.state().issues, entries: () => api.state().entries, member: api.member, allowInbox: true,
     choose: issue => api.chooseIssue(issue?.issue_id || null), create: api.createIssue
@@ -108,12 +115,15 @@ export function captureView(api) {
   form.oninput = event => { if (event.target.id !== "quick-destination") dirty = true; };
   function addFiles(event) {
     const chosen = [...event.target.files]; event.target.value = "";
+    selectFiles(chosen);
+  }
+  function selectFiles(chosen) {
     if (chosen.some(file => file.size > 10*1024*1024) || chosen.length + files.length > 30) {
-      $("quick-feedback").textContent = "Choose up to 30 files, each 10 MiB or smaller."; return;
+      $("quick-feedback").textContent = "Choose up to 30 files, each 10 MiB or smaller."; return false;
     }
     for (const file of chosen) files.push({file, caption:"", url:/^image\/(jpeg|png)$/.test(file.type) ? URL.createObjectURL(file) : null});
     $("quick-feedback").textContent = "";
-    dirty = true; previews();
+    dirty = true; previews(); return true;
   }
   $("quick-files").onchange = addFiles;
   $("quick-camera").onchange = addFiles;
@@ -167,5 +177,5 @@ export function captureView(api) {
     dirty = true; previews();
     $("quick-feedback").textContent = "Recovered from this device. Check the name and issue before saving.";
   }
-  return {render,leave,draft,restore,discard:()=>{reset();render();},destination:()=>destinationId,dirty:()=>dirty,busy:()=>busy};
+  return {render,leave,draft,restore,drawing,discard:()=>{reset();drawing.discard();render();},destination:()=>destinationId,dirty:()=>dirty || drawing.dirty(),busy:()=>busy};
 }

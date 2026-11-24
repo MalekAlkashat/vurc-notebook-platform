@@ -35,7 +35,7 @@ const synthesis = synthesisView({ notebook: () => notebook, issue: () => selecte
 
 const capture = captureView({state: () => notebook, issue: () => selectedIssue, member: () => selectedMember,
   request, refresh: refreshState, status, open: chooseEntry, chooseIssue, createIssue: openIssueForm, base64: fileBase64,
-  clearDraft:()=>drafts.clear("capture")});
+  clearDraft:()=>drafts.clear("capture"),cacheDraft:()=>drafts.flush(),clearDrawingDraft:()=>drafts.clear("drawing")});
 
 const drafts = deviceDrafts({scope:()=>notebook.draft_scope, member:()=>selectedMember,
   memberName:()=>notebook.members.find(item=>item.member_id===selectedMember)?.display_name || "Name not chosen"});
@@ -48,6 +48,9 @@ function recoveryContext(member, issue) {
 drafts.register("capture", {snapshot:()=>capture.draft(), restore:(value,files,member)=>{
   recoveryContext(member,value.issueId); capture.restore(value,files);
 }, discard:()=>capture.discard()});
+drafts.register("drawing", {snapshot:()=>capture.drawing.draft(),restore:(value,files,member)=>{
+  recoveryContext(member,value.issueId);capture.drawing.restore(value);
+},discard:()=>capture.drawing.discard()});
 drafts.register("entry", {snapshot:()=>{
   if (!editorDirty && !pendingAssetFile) return null;
   const fields = Object.fromEntries([...$("entry-form").elements].filter(input=>input.id && !["file","submit","button"].includes(input.type))

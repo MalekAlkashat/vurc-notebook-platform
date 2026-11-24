@@ -96,10 +96,10 @@ export function deviceDrafts({ scope, member, memberName, report }) {
       if (current?.recovered) await remove(current.recovered);
       active.delete(activeKey);
     }).catch(error => {
-      notice("Saved to the notebook, but its device draft could not be cleared. Do not resubmit the cached copy.", true);
+      notice(kind === "drawing" ? "PNG attached to this entry, but its drawing recovery copy could not be cleared. Save entry to submit it." : "Saved to the notebook, but its device draft could not be cleared. Do not resubmit the cached copy.", true);
       throw error;
     });
-    notice("Saved to the notebook. Its device draft was cleared.");
+    notice(kind === "drawing" ? "PNG cached with this entry on this device. Save entry to submit it." : "Saved to the notebook. Its device draft was cleared.");
   }
   async function show() {
     try {
@@ -109,7 +109,7 @@ export function deviceDrafts({ scope, member, memberName, report }) {
       if (!records.length) { const p = document.createElement("p"); p.textContent = "No recoverable drafts for this account on this device."; list.append(p); }
       for (const record of records) {
         const card = document.createElement("article"); card.className = "device-draft-card";
-        const title = document.createElement("h3"); title.textContent = `${record.kind === "capture" ? "Entry" : record.kind === "entry" ? "Entry / correction" : "Synthesis"} · ${record.writer || "Name not chosen"}`;
+        const title = document.createElement("h3"); title.textContent = `${record.kind === "drawing" ? "Drawing" : record.kind === "capture" ? "Entry" : record.kind === "entry" ? "Entry / correction" : "Synthesis"} · ${record.writer || "Name not chosen"}`;
         const summary = document.createElement("p"); summary.textContent = `${new Date(record.updated_at).toLocaleString()} · ${record.files.length} attachments`;
         const text = document.createElement("p"); text.textContent = String(record.value.body || record.value.fields?.body || "").slice(0,160);
         const recover = document.createElement("button"); recover.type = "button"; recover.textContent = "Recover draft";

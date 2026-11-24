@@ -53,6 +53,8 @@ for task_script in "$task_repo_dir"/workflow/static/*.js; do
 done
 
 "$task_node" workflow/tests/test_issue_picker.mjs
+"$task_node" workflow/tests/test_drawing.mjs
+"$task_node" --input-type=module --check < workflow/static/vendor/signature-pad.js
 
 echo "Repository whitespace and tracked changes"
 git -C "$task_repo_dir" diff --check
