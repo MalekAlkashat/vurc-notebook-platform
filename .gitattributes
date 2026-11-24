@@ -1,2 +1,4 @@
 # Frozen exports retain exact student-source whitespace and compiler output.
 workflow/evidence/** -whitespace
+# Preserve the checksum of the unmodified upstream vendored module on Windows.
+workflow/static/vendor/signature-pad.js text eol=lf

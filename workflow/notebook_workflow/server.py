@@ -30,6 +30,7 @@ STATIC.update({"/presentation.js": "presentation.js", "/synthesis.js": "synthesi
 STATIC["/alerts.js"] = "alerts.js"
 STATIC["/drafts.js"] = "drafts.js"
 STATIC["/favicon.svg"] = "favicon.svg"
+STATIC.update({"/drawing.js":"drawing.js", "/drawing-data.js":"drawing-data.js", "/vendor/signature-pad.js":"vendor/signature-pad.js"})
 
 
 class WorkflowServer(ThreadingHTTPServer):
