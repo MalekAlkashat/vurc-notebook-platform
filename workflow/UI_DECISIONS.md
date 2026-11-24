@@ -66,4 +66,6 @@ Executed static checks: JavaScript passed `node --check`; the HTML has no duplic
 
 ## Phone drawing workspace
 
+Desktop follow-up: the owner requested a single-screen default. At widths of at least 1000px the app uses a viewport-height flex shell, with a compact shared writer/draft row and independent composer/history overflow. The textarea takes remaining height with a readable minimum. Expanded controls and long records stay accessible through internal scrolling; the admin dashboard has its own scroll region. Phone layout retains document scrolling.
+
 Phones are the primary drawing input. The drawing dialog fills the viewport and puts a collapsible Tools palette over the top-right corner of the canvas. Selecting a color or eraser returns focus to the palette toggle and collapses it; Escape first closes the palette. Undo/Redo use compact, labelled buttons beside Clear and Attach PNG. Touch targets are at least 44px. New blank boards use the available screen aspect ratio; saved strokes retain their dimensions across rotation, avoiding stretching or clipping. Existing landscape drafts remain compatible. Device draft caching and explicit submission are unchanged.
