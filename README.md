@@ -1,6 +1,6 @@
 # VURC notebook platform
 
-A local engineering notebook workbench and LaTeX/PDF renderer. Original student records and attachments are retained; corrections create new revisions, and fixed notebook editions keep their selected sources and files.
+Pitboard is the main interface on the notebook server. The same installation handles entry storage, backups and LaTeX/PDF publishing. See the [integration and cutover guide](workflow/PITBOARD.md). Original student records and attachments are retained; corrections create new revisions, and fixed notebook editions keep their selected sources and files.
 
 **Contributing with us? Start with [contribution.md](contribution.md).** It covers setup, task ownership, branches, review, tests and private data. Clone this Git repository rather than copying a developer's local project folder.
 
@@ -41,6 +41,7 @@ docs/
   reports/             Historical executed test reports
   research/            Audit and verification records
   history/             Initial checkpoint and earlier implementation prompt
+pitboard/              Successor interface with immutable notebook source storage
 workflow/              Local service, browser interface and workflow tests
 notebook-renderer-poc/  Renderer, schema, fictional fixtures and tests
 audited-source/        Preserved research source pack
@@ -48,6 +49,8 @@ scripts/               Contributor checks
 ```
 
 See the [documentation index](docs/README.md) for implemented contracts, target designs and historical records. Code directories and frozen evidence keep their existing paths.
+
+The [Pitboard successor](pitboard/README.md) preserves the supplied v12 workflow and adds source records and owner exports. See the [storage comparison](docs/architecture/PITBOARD_STORAGE_REVIEW.md) for the migration boundary.
 
 ## Next shared milestone
 

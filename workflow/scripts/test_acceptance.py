@@ -60,6 +60,9 @@ class Server:
         self.cookie = None
         environment = os.environ.copy()
         credentials = {"username": "test-admin", "password": "test-only-publishing-password"}
+        student = {"username": "test-student", "password": "test-only-team-password"}
+        environment["NOTEBOOK_TEAM_USERNAME"] = student["username"]
+        environment["NOTEBOOK_TEAM_PASSWORD"] = student["password"]
         environment["NOTEBOOK_ADMIN_USERNAME"] = credentials["username"]
         environment["NOTEBOOK_ADMIN_PASSWORD"] = credentials["password"]
         environment["PYTHONPATH"] = os.pathsep.join([
@@ -82,7 +85,11 @@ class Server:
                 raise AssertionError(f"Server exited during startup; see {self.log.name}")
             try:
                 status, value, _ = self.request("GET", "/api/state")
-                if status == 200:
+                if status == 401:
+                    code, _, headers = self.request("POST", "/api/admin/login", student)
+                    require(code == 200, "Team login failed")
+                    self.cookie = headers["set-cookie"].split(";", 1)[0]
+                    value = self.json("GET", "/api/state")
                     for endpoint in ("/api/previews", "/api/editions"):
                         self.json("POST", endpoint, {"member_id": "not-an-admin", "label": "Rejected"}, expected=403)
                     self.json("POST", "/api/members", {"display_name": "Unauthorized name"}, expected=403)

@@ -18,7 +18,7 @@ import yaml
 from .common import json_bytes, sha_bytes, utc_now
 
 FORMAT = "notebook-backup-v1"
-TABLES = ("records", "assets", "captures", "jobs", "syntheses")
+TABLES = ("records", "assets", "captures", "jobs", "syntheses", "pitboard_objects")
 
 
 def io_path(path):
@@ -68,8 +68,10 @@ def contained(root, relative):
 
 
 def database_rows(db):
+    tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     rows = {table: [json.loads(row[0]) for row in db.execute(f"SELECT payload FROM {table} ORDER BY rowid")]
-            for table in TABLES if table != "captures"}
+            for table in TABLES if table != "captures" and table in tables}
+    rows.setdefault("pitboard_objects", [])
     rows["captures"] = [{"request_id": row[0], "digest": row[1], "record": json.loads(row[2]),
                          "filed_entry_id": row[3], "filed_by": row[4]}
                         for row in db.execute("SELECT request_id,digest,payload,entry_id,filed_by FROM captures ORDER BY rowid")]
@@ -146,6 +148,8 @@ def export_yaml(root, rows):
         write(path, record)
     for asset in rows["assets"]:
         write("assets/" + asset["asset_id"] + "/metadata.yaml", asset)
+    if rows["pitboard_objects"]:
+        write("pitboard/objects.yaml", rows["pitboard_objects"])
     for capture in rows["captures"]:
         write("inbox/" + capture["request_id"] + ".yaml", capture)
     for draft in rows["syntheses"]:

@@ -2,6 +2,10 @@
 
 The local data directory is authoritative. Keep it outside the Git checkout and outside OneDrive. Updating or replacing code must reuse this exact directory. The OneDrive folder holds completed backup snapshots; students write through the web application, not by editing backup files.
 
+## Pitboard cutover
+
+Follow the [staging and cutover guide](PITBOARD.md) before combining a Pitboard export with existing data. The same notebook launcher runs Pitboard. Install Node.js 24 and set `NOTEBOOK_NODE` in the private launcher if Node is absent from the service PATH. An HTTP login page alone does not verify that Node can load the board. Sign in and check `/api/board` after a release.
+
 ## Initialize and start
 
 Install the pinned Python dependencies and Tectonic as described in the workflow README. For a new installation, explicitly initialize an empty directory:
