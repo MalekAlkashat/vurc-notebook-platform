@@ -89,6 +89,11 @@ class Handler(BaseHTTPRequestHandler):
         # Avoid recording bodies, names, filenames, or student writing in HTTP logs.
         pass
 
+    def _public_http(self):
+        return (self.server.public_host is not None
+                and self.headers.get("Host") == self.server.public_host
+                and self.headers.get("X-Forwarded-Proto", "").strip().lower() == "http")
+
     def _guard(self, mutation=False, content_type="application/json"):
         port = self.server.server_address[1]
         hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
@@ -96,6 +101,8 @@ class Handler(BaseHTTPRequestHandler):
         if host not in hosts and (not self.server.public_host or host != self.server.public_host):
             raise WorkflowError("This hostname is not configured for this notebook.", 403)
         if mutation:
+            if self._public_http():
+                raise WorkflowError("Open the HTTPS notebook before signing in or saving.", 403)
             origin = self.headers.get("Origin")
             allowed_origin = self.server.public_origin if host == self.server.public_host else "http://" + host
             if origin and origin != allowed_origin:
@@ -289,12 +296,29 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self._guard()
             path = self._path()
+            if self._public_http():
+                # Never use an incoming authority or Host value to build a redirect.
+                target = urlsplit(self.path)
+                suffix = "/" + target.path.lstrip("/")
+                if target.query:
+                    suffix += "?" + target.query
+                self.send_response(308)
+                self.send_header("Location", self.server.public_origin + suffix)
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if self.server.devices and path == "/access.css":
+                return self._send(200, (self.server.static_dir / "access.css").read_bytes(), "text/css; charset=utf-8")
+            if self.server.devices and path == "/pitboard-robot.png":
+                # Only the bundled board illustration is public. Uploads stay session-protected.
+                robot = Path(__file__).resolve().parents[2] / "pitboard/source/override.png"
+                return self._send(200, robot.read_bytes(), "image/png")
             if self.server.devices and path in {"/join", "/device.js", "/admin", "/", "/index.html"}:
                 if path == "/device.js":
                     return self._send(200, (self.server.static_dir / "device.js").read_bytes(), "application/javascript")
                 if path == "/admin":
-                    page = (self.server.static_dir / "login.html").read_bytes()
-                    return self._send(200, page.replace(b"administrator or team", b"administrator"), "text/html; charset=utf-8")
+                    return self._send(200, (self.server.static_dir / "admin.html").read_bytes(), "text/html; charset=utf-8")
                 if path == "/join" or not self._role():
                     return self._send(200, (self.server.static_dir / "device.html").read_bytes(), "text/html; charset=utf-8")
             if path in {"/", "/index.html"} and not self._role():

@@ -1,9 +1,29 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pitboard</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
-<script src="/device.js" defer></script></head>
-<body><main class="workspace login-workspace">
-<h1>Pitboard</h1>
-<p id="device-status" role="status">Open the private device link from your team admin once in this browser. Then bookmark this page for workshop visits.</p>
-<a href="/admin">Admin sign-in</a>
-</main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fa">
+  <title>Pitboard</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/access.css">
+  <script src="/device.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="grid"></div>
+      <div class="identity">
+        <div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Pitboard</div>
+        <div class="season"><span aria-hidden="true"></span>VEX U Override</div>
+      </div>
+      <img src="/pitboard-robot.png" alt="" width="960" height="640">
+    </header>
+    <section>
+      <h1>Connect this browser</h1>
+      <p id="device-status" role="status">Open the private device link from your team admin in this browser. After that, you can go straight to Pitboard.</p>
+      <a class="back" href="/admin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Admin sign-in</a>
+    </section>
+  </main>
+</body>
+</html>

@@ -185,7 +185,7 @@ def main():
         for relative in ("workflow/notebook_workflow", "workflow/static", "notebook-renderer-poc/notebook_poc",
                          "notebook-renderer-poc/fonts", "notebook-renderer-poc/schemas"):
             shutil.copytree(REPO / relative, release / relative, ignore=shutil.ignore_patterns("__pycache__"))
-        for relative in ("pitboard/scripts/server-bridge.mjs", "pitboard/worker/index.js", "pitboard/package.json"):
+        for relative in ("pitboard/scripts/server-bridge.mjs", "pitboard/source/override.png", "pitboard/worker/index.js", "pitboard/package.json"):
             (release / relative).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / relative, release / relative)
         start(release)

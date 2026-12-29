@@ -25,11 +25,11 @@ $env:NOTEBOOK_TEAM_ID = 'SPARC'
 $env:NOTEBOOK_TEAM_NAME = 'SPARC'
 $env:NOTEBOOK_BACKUP_DIR = Join-Path $env:OneDriveCommercial 'SPARC Notebook Backups'
 # Supply the existing private admin/team credentials and NOTEBOOK_TECTONIC here.
-$env:NOTEBOOK_PUBLIC_ORIGIN = 'https://notebook.malek.buzz'
+$env:NOTEBOOK_PUBLIC_ORIGIN = 'https://notebook.example.org'
 .\.venv\Scripts\python.exe -m notebook_workflow --data-dir C:\NotebookData --port 6767
 ```
 
-Require the configured data directory to exist in the launcher. The Cloudflare service URL is `http://127.0.0.1:6767`; its HTTP Host Header is `notebook.malek.buzz` (a hostname, not a URL). Keep credentials separate from the data and backups.
+Require the configured data directory to exist in the launcher. Replace the example origin with the team's HTTPS URL. Point Cloudflare at `http://127.0.0.1:6767` and forward the matching public hostname as Host. Have the proxy set `X-Forwarded-Proto` from the visitor connection. Public HTTP page requests redirect to the configured HTTPS origin and HTTP writes are rejected. After a domain change, restart the launcher and issue new browser approval links from the new HTTPS hostname. Keep credentials separate from the data and backups.
 
 ## Windows startup and failure recovery
 
