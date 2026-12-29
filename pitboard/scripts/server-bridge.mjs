@@ -58,6 +58,14 @@ async function handle(message) {
  let bytes=Buffer.from(await response.arrayBuffer());
  const path=new URL(request.url).pathname;
  if(path==='/') {
+  if(message.devices) {
+   bytes=Buffer.from(bytes.toString('utf8')
+    .replace('links.append(logout);',()=>deviceNavigation.toString()+';deviceNavigation(links,archive,logout);links.append(logout);')
+    .replace("method:'PUT',body:f,headers:{","method:'PUT',body:f,headers:{'X-Pitboard-Profile':String(actor),")
+    .replace('The signed-in team can see entries and uploads.', 'Your name is self-declared. Teammates can see entries and uploads.')
+    .replace('Teammates sign in with the team account and choose their name.', 'New browsers need a private device link from Admin first.')
+    .replace('if(online&&seat===null&&!chosen&&page!==8&&page!==12)choose();',''));
+  }
   const shared=JSON.stringify(links).replaceAll('<','\\u003c');
   bytes=Buffer.from(bytes.toString('utf8')
    .replace('const notebookServer=false','const notebookServer=true')
@@ -86,3 +94,53 @@ input.on('line',line=>{
   handle(message).catch(()=>send({type:'error',error:'Pitboard operation failed.'})).finally(()=>{active=false;});
  }catch{send({type:'error',error:'Invalid bridge message.'});}
 });
+
+// Rendered inside the hosted page's existing nonced script.
+function deviceNavigation(links, archive, logout) {
+ if (!ownerAccess) {
+  archive.href='/admin';
+  archive.textContent='Admin sign-in';
+  logout.textContent='Forget device';
+  logout.addEventListener('click',event=>{
+   if(!confirm('Forget this browser? You will need a new device link.')) {
+    event.stopImmediatePropagation();
+   } else setLocal('me','');
+  },true);
+  return;
+ }
+ const invite=document.createElement('button');
+ invite.type='button';
+ invite.className='tiny';
+ invite.textContent='Student devices';
+ invite.onclick=()=>{
+  openbox('Student devices',
+   '<p>Send one link privately to each new browser. It works once for 15 minutes. Anyone who opens it first can view team files and contribute for 180 days.</p>'+
+   '<button type="button" id="new-device">Create device link</button>'+
+   '<p id="device-result" role="status"></p><input hidden readonly id="device-link" aria-label="Private device link">'+
+   '<button type="button" hidden id="copy-device">Copy link</button>'+
+   '<p><button type="button" id="reset-devices">Revoke all student devices and links</button></p>');
+  const result=$('device-result'),field=$('device-link'),copy=$('copy-device');
+  async function send(action) {
+   field.hidden=copy.hidden=true;
+   field.value='';
+   try {
+    const response=await api('devices/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    if(action==='invite') {
+     field.value=location.origin+'/join#'+(await response.json()).token;
+     field.hidden=copy.hidden=false;
+     field.select();
+     result.textContent='Private link ready.';
+    } else result.textContent='All student devices and unused links revoked.';
+   } catch(error) {result.textContent=error.message}
+  }
+  $('new-device').onclick=()=>send('invite');
+  $('reset-devices').onclick=()=>{
+   if(confirm('Disconnect all student devices and expire every unused link?'))send('revoke');
+  };
+  copy.onclick=async()=>{
+   try {await navigator.clipboard.writeText(field.value);result.textContent='Copied.'}
+   catch {field.select();result.textContent='Copy the highlighted link.'}
+  };
+ };
+ links.append(invite);
+}

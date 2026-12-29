@@ -139,7 +139,8 @@ def main():
         request(student, "/api/board", {"type": "log", "actor": 0, "rev": board["rev"], "p": {
             "id": "fictional", "task": "", "date": "2025-01-02", "mins": 5, "category": "Build",
             "note": "Fictional board entry.", "why": "", "next": "", "test": "", "checks": [], "files": [], "status": -1}})
-        assert request(student, "/api/agent-index")["issues"][-1]["entries"][0]["body"] == "Fictional board entry."
+        request(student, "/api/agent-index", expected=403)
+        assert request(admin, "/api/agent-index")["issues"][-1]["entries"][0]["body"] == "Fictional board entry."
         results.append("Pitboard and archive share entries and the agent index")
         assert not entry["test_only"] and not entry["entry_id"].startswith("TEST-")
         request(anonymous, asset["url"], expected=401)

@@ -1,17 +1,23 @@
 # Local workflow prototype API
 
-The archive endpoints use JSON except for artifact and asset downloads. Pitboard also uses binary uploads and plain-text errors. Errors return `{ "error": "human-readable message" }`. The server binds to loopback and requires an administrator or shared team session for notebook data and actions. Individual student identity remains self-declared. An optional `NOTEBOOK_PUBLIC_ORIGIN` permits one exact HTTPS hostname behind a reverse proxy. Team installations store real records; default developer installations and fixtures remain TEST ONLY. The workbench does not call a model service.
+The archive endpoints use JSON except for artifact and asset downloads. Pitboard also uses binary uploads and plain-text errors. Errors return `{ "error": "human-readable message" }`. The server binds to loopback and requires an valid admin, approved browser or legacy shared team session for notebook data and actions. Individual student identity remains self-declared. An optional `NOTEBOOK_PUBLIC_ORIGIN` permits one exact HTTPS hostname behind a reverse proxy. Team installations store real records; default developer installations and fixtures remain TEST ONLY. The workbench does not call a model service.
 
 This contract describes the current implementation. The active [documentation guideline](../docs/product/DOCUMENTATION_GUIDELINE.md) and [assembly design](../docs/architecture/NOTEBOOK_ASSEMBLY.md) describe a capture inbox and propose stored writing sections, a versioned book outline, student review, explicit edition selection and reusable LaTeX fragments. Quick capture and inbox filing are available below. Stored writing sections and outline selection remain planned. Current synthesis labels and draft status do not establish student authorship or event eligibility.
 
 ## Pitboard
 
-After sign-in, `/` and `/index.html` serve Pitboard. `/notebook` serves the archive and publishing workbench. See [the storage mapping](PITBOARD.md) for backup and migration behavior.
+After device approval or sign-in, `/` and `/index.html` serve Pitboard. `/notebook` serves the archive and publishing workbench. See [the storage mapping](PITBOARD.md) for backup and migration behavior.
 
 - `GET /api/board` returns the role-filtered board, owner flag and optional seat. A matching revision and role poll returns 204. `POST /api/board` accepts a JSON action with `actor`, `rev`, `type` and `p`. A stale change returns 409. Identical log and file retries reuse saved results.
 - `PUT /api/file/<24-hex-id>` accepts up to 25,000,000 bytes of application/octet-stream. Reference each upload in a log or file action, at most six per save. The matching GET serves linked originals. Append `/preview` for the photo derivative.
-- `GET /api/notebook/export` freezes an admin-only manifest with scoped original download links. The shared agent index includes optional `pitboard` context on tasks, entries and assets plus `standalone_files` for Pitboard uploads outside the current entries. No model is called.
+- `GET /api/notebook/export` freezes an admin-only manifest with scoped original download links. The admin-only agent index includes optional `pitboard` context on tasks, entries and assets plus `standalone_files` for Pitboard uploads outside the current entries. No model is called.
 - The admin session controls management, profile additions and changes, publishing and backup downloads. The hosted service disables board-only rollback. Complete recovery uses the offline snapshot CLI. The roster supports ten positions.
+
+## Approved student browsers
+
+With NOTEBOOK_DEVICE_ACCESS=1, only administrators can sign in by password. GET /admin opens that form. POST /api/devices/invite (admin, empty object) returns a single-use token for /join#TOKEN. The browser clears the fragment immediately and sends the token in JSON to POST /api/devices/enroll. The token expires in 15 minutes. Successful redemption sets a separate 180-day HTTP-only SameSite=Strict cookie, Secure on the configured HTTPS host. The server stores hashes outside snapshots. POST /api/devices/revoke (admin) invalidates all device cookies and pending invitations.
+
+Students use the board, health check, linked files, photos and original assets. The archive and other APIs require admin access in this mode. Board actions require an active self-declared actor. Uploads require X-Pitboard-Profile with the selected active slot. The server limits students collectively to 180 actions and 90 uploads totaling at most 250 MB per minute. Excess requests return 429. Source artifacts and the agent index require admin access in both modes.
 
 ## Archive quick capture
 
@@ -41,7 +47,7 @@ The Updates view opens the selected issue timeline or the inbox. The inline comp
 - `POST /api/editions`: `{ label }` with an admin session -> queued edition job. Pin current entry/issue revisions at request time and freeze a new independent artifact directory. A preview does not create an edition. This milestone does not synthesize season/code summaries; those remain student-authored later records.
 - `GET /api/jobs/{id}` -> current job record, including progress state and completed artifact URLs or failure message. Jobs and artifacts survive a process restart. Interrupted running jobs become failed with an honest retry message; do not claim durable execution.
 - `GET /assets/{asset_id}` -> exact uploaded bytes with appropriate MIME type. `GET /assets/{asset_id}/preview` returns the JPEG derivative when present.
-- `GET /api/agent-index` -> version 1 JSON grouped by issue, with unfiled entries in `inbox`. Each current entry has an ID, revision, source hash/path, work timing, named writers and contributors, verbatim body, and ordered attachment records with filenames, captions, hashes, paths and URLs. Paths are relative to the data directory. New source revisions live under `sources/entries/<entry_id>/`, and new assets under `assets/<asset_id>/`. Follow the recorded paths for existing records and use the entry history endpoint for older revisions.
+- `GET /api/agent-index` (administrator only) -> version 1 JSON grouped by issue, with unfiled entries in `inbox`. Each current entry has an ID, revision, source hash/path, work timing, named writers and contributors, verbatim body, and ordered attachment records with filenames, captions, hashes, paths and URLs. Paths are relative to the data directory. New source revisions live under `sources/entries/<entry_id>/`, and new assets under `assets/<asset_id>/`. Follow the recorded paths for existing records and use the entry history endpoint for older revisions.
 - `GET /artifacts/{job_id}/{filename}` -> whitelisted completed notebook.pdf/notebook.tex/manifest.json/source-bundle.json/verification.json artifacts, plus synthesis.pdf/syntheses.json when a synthesis was captured. Completed jobs with `has_synthesis` expose `reading_url` and `synthesis_url`. The manifest includes reading-artifact hashes and pinned synthesis/source revisions. Frozen editions are never regenerated in place.
 
 ## Interface behavior

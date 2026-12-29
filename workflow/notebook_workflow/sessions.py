@@ -1,4 +1,4 @@
-"""Restart-safe, revocable seven-day sessions; only token hashes are stored."""
+"""Restart-safe, revocable sessions and one-use device invitations; only token hashes are stored."""
 
 from contextlib import closing
 import hashlib
@@ -10,6 +10,7 @@ import secrets
 import sqlite3
 import time
 
+DEVICE_SECONDS = 180 * 24 * 60 * 60
 SESSION_SECONDS = 7 * 24 * 60 * 60
 
 
@@ -34,6 +35,7 @@ class Sessions:
         self.database = self.root / "sessions.sqlite3"
         with closing(self.connect()) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS sessions (digest TEXT PRIMARY KEY, role TEXT NOT NULL, expires REAL NOT NULL, binding TEXT NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS invites (digest TEXT PRIMARY KEY, expires REAL NOT NULL)")
             for role in ("admin", "student"):
                 db.execute("DELETE FROM sessions WHERE role=? AND binding<>?", (role, self.binding(role) or ""))
         self.database.chmod(0o600)
@@ -69,6 +71,30 @@ class Sessions:
         if row and row[1] > time.time() and self.binding(row[0]) and hmac.compare_digest(row[2], self.binding(row[0])):
             return row[0]
         return None
+
+    def invite(self):
+        token = secrets.token_urlsafe(32)
+        with closing(self.connect()) as db, db:
+            db.execute("DELETE FROM invites WHERE expires<=?", (time.time(),))
+            db.execute("INSERT INTO invites VALUES (?,?)", (self.digest(token), time.time() + 900))
+        return token
+
+    def enroll(self, invitation):
+        token = secrets.token_urlsafe(32)
+        with closing(self.connect()) as db, db:
+            db.execute("DELETE FROM sessions WHERE expires<=?", (time.time(),))
+            cursor = db.execute("DELETE FROM invites WHERE digest=? AND expires>?",
+                                (self.digest(invitation), time.time()))
+            if not cursor.rowcount:
+                return None
+            db.execute("INSERT INTO sessions VALUES (?,?,?,?)",
+                       (self.digest(token), "student", time.time() + DEVICE_SECONDS, self.binding("student")))
+        return token
+
+    def revoke_devices(self):
+        with closing(self.connect()) as db, db:
+            db.execute("DELETE FROM sessions WHERE role='student'")
+            db.execute("DELETE FROM invites")
 
     def revoke(self, token):
         with closing(self.connect()) as db, db:

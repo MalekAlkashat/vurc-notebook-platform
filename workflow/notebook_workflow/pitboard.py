@@ -302,7 +302,7 @@ class Pitboard:
                 source_id = link[0] if link else self.store.new_id("member")
                 self._append(db, "members", source_id, {
                     "display_name": name, "student": True,
-                    "identity_basis": "Self-selected Pitboard profile within the signed-in team account.",
+                    "identity_basis": "Self-declared Pitboard profile. Individual identity is unverified.",
                 }, raw)
                 self._link(db, "profile", index, source_id, digest)
             members[index] = self._linked(db, "profile", index)[0]
@@ -434,7 +434,29 @@ class Pitboard:
             self._link(db, "log", log["id"], record["entry_id"], digest)
         self._checkpoint(db)
 
-    def request(self, method, path, body, content_type, role):
+    @staticmethod
+    def _check_uploads(body):
+        action = json.loads(body)
+        if action.get("type") not in ("file", "log"):
+            return
+        payload = action.get("p")
+        files = payload.get("files") if isinstance(payload, dict) else None
+        if not isinstance(files, list) or len(files) > 6:
+            raise WorkflowError("Check the attached files.")
+        for file in files:
+            name = file.get("name") if isinstance(file, dict) else None
+            if (not isinstance(name, str) or not name or name.endswith((" ", "."))
+                    or any(c in name for c in "/\\:") or any(ord(c) < 32 for c in name)):
+                raise WorkflowError("Choose a safe filename.")
+            if Path(name).suffix.lower() in {
+                ".exe", ".dll", ".msi", ".com", ".scr", ".pif", ".cmd", ".bat", ".ps1", ".vbs",
+                ".vbe", ".wsf", ".lnk", ".url", ".hta", ".reg", ".jar", ".svg", ".iso", ".msp",
+            }:
+                raise WorkflowError("Executable attachments and shortcuts are not accepted.")
+
+    def request(self, method, path, body, content_type, role, *, devices=False):
+        if method == "POST" and path.split("?")[0] == "/api/board":
+            self._check_uploads(body)
         with self.store.connection() as db:
             db.execute("BEGIN IMMEDIATE")
             self._bootstrap(db)
@@ -443,7 +465,7 @@ class Pitboard:
             before = self._object(db, "board.json")
             db.execute("SAVEPOINT pitboard_action")
             result = self._execute(db, {"type": "fetch", "method": method, "path": path, "contentType": content_type,
-                                        "body": base64.b64encode(body).decode("ascii") if body else None, "role": role})
+                                        "body": base64.b64encode(body).decode("ascii") if body else None, "role": role, "devices": devices})
             if result["status"] >= 400:
                 db.execute("ROLLBACK TO pitboard_action")
             elif self._object(db, "board.json") != before:

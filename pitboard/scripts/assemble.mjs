@@ -1,5 +1,5 @@
 import {readFileSync,writeFileSync} from 'node:fs'
-const source=f=>readFileSync('source/'+f,'utf8')
+const source=f=>readFileSync('source/'+f,'utf8').replaceAll('\r\n','\n')
 // CC0 photo: https://commons.wikimedia.org/wiki/File:Orange_Tabby.jpg
 const portrait=readFileSync('source/tabby.jpg').toString('base64')
 const robot=readFileSync('source/override.png').toString('base64')

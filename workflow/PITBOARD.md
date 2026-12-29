@@ -1,12 +1,18 @@
 # Pitboard on the notebook server
 
-Students open the existing notebook URL, sign in with the team account and choose their profile. **Engineering log → Log work** saves their writing, work date, task, minutes and captioned files. An administrator uses **Publishing & notebook archive** for the roster, full backups, previews and fixed editions. The archive remains at `/notebook` on that same server.
+Students open the existing notebook URL, use an approved browser or legacy team session and choose their profile. **Engineering log → Log work** saves their writing, work date, task, minutes and captioned files. An administrator uses **Publishing & notebook archive** for the roster, full backups, previews and fixed editions. The archive remains at `/notebook` on that same server.
 
 ## What runs
 
 Keep one notebook service and the existing HTTPS tunnel. The Python process starts a private Node.js child over standard input and output. It has no HTTP listener. Use Node.js 24 on the service account's PATH or set `NOTEBOOK_NODE` to the absolute executable path. Retain the Python dependencies, Tectonic, existing credentials, team identity, backup destination and public origin described in [operations](OPERATIONS.md). Include `pitboard/package.json`, `pitboard/worker/index.js` and `pitboard/scripts/server-bridge.mjs` alongside the workflow and renderer. No npm install, R2 account, platform owner header or separate Pitboard server is required.
 
-The Site worker still has a separate development preview. Do not direct the team to that preview. The notebook host derives owner access from its own admin session. Students use a shared account and self-select their names. This does not verify individual identity.
+The Site worker still has a separate development preview. Do not direct the team to that preview. The notebook host derives owner access from its own admin session. Students self-select their names on approved browsers or a shared account. This does not verify individual identity.
+
+## Password-free student access
+
+Set NOTEBOOK_DEVICE_ACCESS=1 in the private launcher and restart. Open /admin with existing administrator credentials. Choose **Student devices** in the Pitboard sidebar and create one link per browser. Share each link privately through a trusted channel. The first browser to open it within 15 minutes receives team access for 180 days. Students then use the root URL directly. Choose a name at the first contribution and use the profile button to switch. The name is saved separately in local storage.
+
+On shared or lost devices use **Forget device** or have an administrator revoke all devices and outstanding invitations. A cleared browser, expired approval or snapshot restore needs a fresh link. Admin sign-out leaves a separately approved student browser usable. An unapproved visitor sees setup instructions and no team content. Keep the host on HTTPS. Leave the flag unset for existing shared-login installations.
 
 ## Private shortcuts and availability
 
