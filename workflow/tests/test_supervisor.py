@@ -68,10 +68,11 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), Handler).serve_
 
     def tearDown(self):
         if self.process:
-            (self.state / "maintenance").touch()
+            # Wait for the supervisor itself to release its lock. On Windows
+            # terminating only the venv launcher can leave the child running.
             if self.process.poll() is None:
-                self.wait_status("maintenance")
-                self.process.terminate()
+                (self.state / "shutdown").touch()
+                self.wait_status("stopped")
             self.process.wait(timeout=10)
         self.temp.cleanup()
 

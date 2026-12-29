@@ -104,6 +104,46 @@ class PitboardTests(unittest.TestCase):
         self.assertNotIn("private coaching", json.dumps(self.call("/api/notebook/export", role="admin")))
         self.assertEqual(len(self.store.state()["members"]), 1)
 
+    def test_device_boundary_and_profile(self):
+        self.server.devices = True
+        self.member()
+        self.member("Fictional second writer")
+        self.assertNotIn(b"login-form", self.call("/", role=None))
+        self.call("/api/admin/login", {"username": "team", "password": "fictional-team"}, role=None, status=401)
+        self.call("/api/devices/invite", {}, role=None, status=403)
+        invite = self.call("/api/devices/invite", {}, role="admin")
+        self.call("/api/devices/enroll", invite, role="browser", Origin="https://example.org", status=403)
+        self.call("/api/devices/enroll", invite, role="browser")
+        self.call("/api/devices/enroll", invite, role="copy", status=403)
+        page = self.call("/", role="browser")
+        self.assertIn(b"deviceNavigation(links,archive,logout)", page)
+        self.assertIn(b"X-Pitboard-Profile", page)
+        for path in ("/api/agent-index", "/api/state", "/api/management", "/api/notebook/export",
+                     "/api/backups", "/api/recovery", "/notebook", "/artifacts/job/source-bundle.json"):
+            self.call(path, role="browser", status=403)
+        for path in ("/api/members", "/api/editions", "/api/devices/invite", "/api/devices/revoke",
+                     "/api/entries/example/corrections", "/api/backups"):
+            self.call(path, {}, role="browser", status=403)
+        upload = "/api/file/" + "b"*24
+        self.call(upload, b"step", role="browser", status=403)
+        self.call(upload, b"MZdemo", role="browser", status=400, **{"X-Pitboard-Profile": "0"})
+        self.call("/api/board", self.log("", files=[{"name": "sample.lnk"}]), role="browser", status=400)
+        self.call(upload, b"step", role="browser", **{"X-Pitboard-Profile": "0"})
+        log = self.log("", self.call("/api/board", role="browser")["board"]["rev"])
+        self.call("/api/board", {**log, "actor": None}, role="browser", status=400)
+        self.call("/api/board", log, role="browser")
+        self.call("/api/board", log, role="browser")
+        edit = {"type": "correctLog", "actor": 1, "rev": log["rev"] + 1,
+                "p": {**log["p"], "note": "Corrected", "reason": "Typo"}}
+        self.call("/api/board", edit, role="browser", status=400)
+        self.call("/api/board", {**edit, "actor": 0}, role="browser")
+        self.assertEqual(len(self.store.state()["entries"]), 1)
+        import time
+        self.server.traffic["actions"].append((time.monotonic(), 180))
+        self.call("/api/board", log, role="browser", status=429)
+        self.call("/api/devices/revoke", {}, role="admin")
+        self.call("/api/board", role="browser", status=401)
+
     def test_only_shared_links_reach_the_student_browser(self):
         config = self.root / "private.json"
         config.write_bytes(json_bytes({"links": {"folder": "https://example.test/shared"},
@@ -134,7 +174,7 @@ class PitboardTests(unittest.TestCase):
         self.call("/api/board", self.log(task, id="stale"), status=409)
         self.assertEqual(self.call("/api/file/" + "a"*24), data.getvalue())
         self.assertTrue(self.call("/api/file/" + "a"*24 + "/preview").startswith(b"\xff\xd8"))
-        entries = self.call("/api/agent-index")["issues"][0]["entries"]
+        entries = self.call("/api/agent-index", role="admin")["issues"][0]["entries"]
         self.assertEqual(len(entries), 1)
         entry = entries[0]
         self.assertEqual(entry["body"], log["p"]["note"])
@@ -168,7 +208,7 @@ class PitboardTests(unittest.TestCase):
         action = self.log(task, files=[{"id": key, "name": "shim.stl", "size": 8, "image": False}])
         action["type"] = "file"
         self.call("/api/board", action)
-        index = self.call("/api/agent-index")
+        index = self.call("/api/agent-index", role="admin")
         self.assertEqual(index["issues"][0]["entries"], [])
         file, = index["standalone_files"]
         self.assertEqual(file["pitboard"]["issue_id"], task)

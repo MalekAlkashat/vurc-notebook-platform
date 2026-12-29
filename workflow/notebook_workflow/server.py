@@ -1,6 +1,7 @@
 """Loopback-only HTTP interface with contained artifact serving."""
 
 import base64
+from collections import deque
 import hashlib
 import json
 import mimetypes
@@ -20,7 +21,7 @@ from .store import Store
 from . import synthesis
 from .backup import BackupManager
 from .alerts import dashboard
-from .sessions import Sessions, SESSION_SECONDS
+from .sessions import Sessions, SESSION_SECONDS, DEVICE_SECONDS
 from .pitboard import Pitboard
 
 MAX_REQUEST_BYTES = 15 * 1024 * 1024
@@ -55,14 +56,15 @@ class WorkflowServer(ThreadingHTTPServer):
             self.public_host = public.hostname
         else:
             self.public_host = None
-        self.admin_session = ("", 0)
+        self.devices = os.environ.get("NOTEBOOK_DEVICE_ACCESS") == "1"
+        self.traffic = {}
         self.admin_lock = threading.Lock()
         self.login_failures = []
         self.store = Store(data_dir, mode=mode, team_id=team_id, team_name=team_name)
         self.pitboard = Pitboard(self.store)
         self.sessions = Sessions(self.store.root / ".auth", {
             "admin": (self.admin_username, self.admin_password),
-            "student": (self.team_username, self.team_password),
+            "student": ("paired", "browser") if self.devices else (self.team_username, self.team_password),
         })
         self.backups = BackupManager(self.store, backup_dir)
         self.static_dir = Path(static_dir or Path(__file__).resolve().parents[1] / "static").resolve()
@@ -127,19 +129,59 @@ class Handler(BaseHTTPRequestHandler):
     def _admin_cookie_name(self):
         return f"notebook_admin_{self.server.server_address[1]}"
 
-    def _admin_cookie(self, token, max_age):
+    def _device_cookie_name(self):
+        return f"notebook_device_{self.server.server_address[1]}"
+
+    def _admin_cookie(self, token, max_age, *, device=False):
+        name = self._device_cookie_name() if device else self._admin_cookie_name()
         secure = "; Secure" if self.headers.get("Host") == self.server.public_host and self.server.public_host else ""
-        return f"{self._admin_cookie_name()}={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={max_age}{secure}"
+        return f"{name}={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={max_age}{secure}"
 
     def _role(self):
+        if not hasattr(self, "_request_role"):
+            self._request_role = self._cookie_role()
+        return self._request_role
+
+    def _cookie_role(self):
         try:
             cookie = SimpleCookie(self.headers.get("Cookie", ""))
         except CookieError:
             return False
         candidate = cookie.get(self._admin_cookie_name())
-        if not candidate:
-            return None
-        return self.server.sessions.role(candidate.value)
+        role = self.server.sessions.role(candidate.value) if candidate else None
+        if role == "admin" or not self.server.devices:
+            return role
+        device = cookie.get(self._device_cookie_name())
+        if device and self.server.sessions.role(device.value) == "student":
+            return "student"
+        return None
+
+    def _limit(self, bucket, count, weight=1):
+        now = time.monotonic()
+        with self.server.admin_lock:
+            events = self.server.traffic.setdefault(bucket, deque())
+            while events and events[0][0] <= now - 60:
+                events.popleft()
+            if sum(size for _, size in events) + weight > count:
+                raise WorkflowError("Too many submissions. Wait a minute and try again.", 429)
+            events.append((now, weight))
+
+    def _device_request(self, path, data):
+        if path == "/api/devices/enroll":
+            self._limit("enroll", 60)
+            invitation = text(data, "token", required=True, max_length=64)
+            token = self.server.sessions.enroll(invitation)
+            if not token:
+                raise WorkflowError("Link expired or already used. Ask for a new device link.", 403)
+            return self._json(200, {"ok": True}, cookie=self._admin_cookie(token, DEVICE_SECONDS, device=True))
+        if not self._is_admin():
+            raise WorkflowError("Administrator access required.", 403)
+        if path == "/api/devices/invite":
+            return self._json(200, {"token": self.server.sessions.invite()})
+        if path == "/api/devices/revoke":
+            self.server.sessions.revoke_devices()
+            return self._json(200, {"ok": True})
+        raise WorkflowError("Unknown device action.", 404)
 
     def _is_admin(self):
         return self._role() == "admin"
@@ -155,6 +197,8 @@ class Handler(BaseHTTPRequestHandler):
             role = None
             for name, expected_user, expected_password in (("admin", self.server.admin_username, self.server.admin_password),
                                                             ("student", self.server.team_username, self.server.team_password)):
+                if self.server.devices and name == "student":
+                    continue
                 if expected_user and expected_password and secrets.compare_digest(username.encode(), expected_user.encode()) and secrets.compare_digest(password.encode(), expected_password.encode()):
                     role = name
                     break
@@ -183,10 +227,13 @@ class Handler(BaseHTTPRequestHandler):
             raise WorkflowError("Sign in to access Pitboard.", 401)
         parsed = urlsplit(self.path)
         path = ("/" if parsed.path == "/index.html" else parsed.path) + ("?" + parsed.query if parsed.query else "")
-        result = self.server.pitboard.request(method, path, body, self.headers.get("Content-Type", ""), role)
+        result = self.server.pitboard.request(method, path, body, self.headers.get("Content-Type", ""), role,
+                                              devices=self.server.devices)
         headers = result["headers"]
         content = base64.b64decode(result["body"])
         policy = headers.get("content-security-policy")
+        if parsed.path.startswith("/api/file/") and method == "GET":
+            headers["content-disposition"] = "attachment"
         if parsed.path in {"/", "/index.html"} and result["status"] == 200:
             nonce = secrets.token_urlsafe(24)
             content = content.replace(b"<script>", f'<script nonce="{nonce}">'.encode(), 1)
@@ -217,9 +264,19 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length <= 25_000_000:
                 self.close_connection = True
                 raise WorkflowError("Choose a file up to 25 MB.", 413)
+            if self._role() == "student":
+                self._limit("uploads", 250_000_000, length)
+                self._limit("files", 90)
+                if self.server.devices:
+                    actor = self.headers.get("X-Pitboard-Profile", "")
+                    with self.server.store.connection() as db:
+                        if not re.fullmatch("[0-9]", actor) or not self.server.pitboard._linked(db, "profile", actor):
+                            raise WorkflowError("Choose your name before attaching evidence.", 403)
             content = self.rfile.read(length)
             if len(content) != length:
                 raise WorkflowError("Upload was interrupted.", 400)
+            if content.startswith((b"MZ", b"\x7fELF")):
+                raise WorkflowError("Executable uploads are not accepted.")
             return self._serve_pitboard("PUT", content)
         except WorkflowError as exc:
             self._json(exc.status, {"error": str(exc)})
@@ -232,6 +289,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self._guard()
             path = self._path()
+            if self.server.devices and path in {"/join", "/device.js", "/admin", "/", "/index.html"}:
+                if path == "/device.js":
+                    return self._send(200, (self.server.static_dir / "device.js").read_bytes(), "application/javascript")
+                if path == "/admin":
+                    page = (self.server.static_dir / "login.html").read_bytes()
+                    return self._send(200, page.replace(b"administrator or team", b"administrator"), "text/html; charset=utf-8")
+                if path == "/join" or not self._role():
+                    return self._send(200, (self.server.static_dir / "device.html").read_bytes(), "text/html; charset=utf-8")
             if path in {"/", "/index.html"} and not self._role():
                 source = self.server.static_dir / "login.html"
                 return self._send(200, source.read_bytes(), "text/html; charset=utf-8")
@@ -244,6 +309,12 @@ class Handler(BaseHTTPRequestHandler):
                 raise WorkflowError("Sign in to access the notebook.", 401)
             if path in {"/", "/index.html"}:
                 return self._serve_pitboard("GET")
+            if self._role() == "student":
+                if path == "/api/agent-index" or (path.startswith("/artifacts/") and not path.endswith(".pdf")):
+                    raise WorkflowError("Administrator access required for source downloads.", 403)
+                if self.server.devices and path not in {"/api/health", "/api/board"} and not path.startswith(
+                        ("/api/file/", "/api/cats/", "/assets/")):
+                    raise WorkflowError("Administrator access required for the archive.", 403)
             if path == "/notebook":
                 source = self.server.static_dir / "index.html"
                 return self._send(200, source.read_bytes(), "text/html; charset=utf-8")
@@ -311,7 +382,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             self._json(500, {"error": "The local request failed. Your saved source records are retained."})
 
-    def _read_json(self):
+    def _read_json(self, limit=MAX_REQUEST_BYTES):
         if self.headers.get("Transfer-Encoding"):
             raise WorkflowError("Use a fixed-length JSON request.")
         try:
@@ -320,9 +391,9 @@ class Handler(BaseHTTPRequestHandler):
             raise WorkflowError("Save requests need a valid content length.") from None
         if length <= 0:
             raise WorkflowError("Supply a JSON request body.")
-        if length > MAX_REQUEST_BYTES:
+        if length > limit:
             self.close_connection = True
-            raise WorkflowError("The upload request is too large. Files can be at most 10 MiB.", 413)
+            raise WorkflowError("Request body too large.", 413)
         raw = self.rfile.read(length)
         if len(raw) != length:
             raise WorkflowError("The request body was interrupted.")
@@ -346,15 +417,27 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self._guard(mutation=True)
             path = self._path()
-            data, raw = self._read_json()
+            limit = 360000 if path == "/api/board" else MAX_REQUEST_BYTES
+            if path.startswith(("/api/admin/", "/api/devices/")):
+                limit = 8192
+            elif not self._role():
+                raise WorkflowError("Sign in to access the notebook.", 401)
+            elif self._role() == "student":
+                self._limit("actions", 180)
+                if self.server.devices and path != "/api/board":
+                    raise WorkflowError("Use Pitboard to contribute.", 403)
+            data, raw = self._read_json(limit)
+            if self.server.devices and path.startswith("/api/devices/"):
+                return self._device_request(path, data)
             if path == "/api/admin/login":
                 return self._admin_login(data)
             if path == "/api/admin/logout":
                 cookie = SimpleCookie(self.headers.get("Cookie", ""))
-                candidate = cookie.get(self._admin_cookie_name())
+                device = self.server.devices and self._role() == "student"
+                candidate = cookie.get(self._device_cookie_name() if device else self._admin_cookie_name())
                 if candidate:
                     self.server.sessions.revoke(candidate.value)
-                return self._json(200, {"admin": False}, cookie=self._admin_cookie("", 0))
+                return self._json(200, {"admin": False}, cookie=self._admin_cookie("", 0, device=device))
             if not self._role():
                 raise WorkflowError("Sign in to access the notebook.", 401)
             if path == "/api/backups":

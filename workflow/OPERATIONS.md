@@ -4,7 +4,7 @@ The local data directory is authoritative. Keep it outside the Git checkout and 
 
 ## Pitboard cutover
 
-Follow the [staging and cutover guide](PITBOARD.md) before combining a Pitboard export with existing data. The same notebook launcher runs Pitboard. Install Node.js 24 and set `NOTEBOOK_NODE` in the private launcher if Node is absent from the service PATH. An HTTP login page alone does not verify that Node can load the board. Sign in and check `/api/board` after a release.
+Follow the [staging and cutover guide](PITBOARD.md) before combining a Pitboard export with existing data. The same notebook launcher runs Pitboard. Install Node.js 24 and set `NOTEBOOK_NODE` in the private launcher if Node is absent from the service PATH. For [approved browsers](PITBOARD.md#password-free-student-access), enable NOTEBOOK_DEVICE_ACCESS=1 and use /admin to manage device links. An HTTP landing page alone does not verify that Node can load the board. Sign in and check `/api/board` after a release.
 
 ## Initialize and start
 
