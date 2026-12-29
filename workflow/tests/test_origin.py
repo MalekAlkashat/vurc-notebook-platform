@@ -41,6 +41,33 @@ class OriginTests(unittest.TestCase):
         self.assertEqual(self.request("other.example", "https://notebook.malek.buzz"), 403)
         self.assertEqual(self.request("notebook.malek.buzz", "http://notebook.malek.buzz"), 403)
 
+    def test_tunnel_redirect_precedes_login_and_preserves_join_path(self):
+        for path in ("/", "/join", "/admin", "/?settings=1"):
+            conn = http.client.HTTPConnection(*self.server.server_address)
+            conn.request("GET", path, headers={"Host": self.server.public_host, "X-Forwarded-Proto": "http"})
+            response = conn.getresponse()
+            self.assertEqual(response.status, 308)
+            self.assertEqual(response.getheader("Location"), self.server.public_origin + path)
+            self.assertEqual(response.read(), b"")
+            conn.close()
+        for host, proto, expected in ((self.server.public_host, "https", 200),
+                                      ("example.invalid", "http", 403),
+                                      (f"127.0.0.1:{self.server.server_address[1]}", "http", 200)):
+            conn = http.client.HTTPConnection(*self.server.server_address)
+            conn.request("GET", "/", headers={"Host": host, "X-Forwarded-Proto": proto})
+            self.assertEqual(conn.getresponse().status, expected)
+            conn.close()
+
+    def test_plain_public_writes_do_not_redirect_or_issue_sessions(self):
+        conn = http.client.HTTPConnection(*self.server.server_address)
+        conn.request("POST", "/api/admin/login", json.dumps({"username": "team", "password": "team-password"}),
+                     {"Host": self.server.public_host, "X-Forwarded-Proto": "http", "Content-Type": "application/json"})
+        response = conn.getresponse()
+        self.assertEqual(response.status, 403)
+        self.assertIsNone(response.getheader("Set-Cookie"))
+        self.assertIsNone(response.getheader("Location"))
+        conn.close()
+
     def exchange(self, method, path, body=None, cookie=None):
         conn = http.client.HTTPConnection("127.0.0.1", self.server.server_address[1])
         headers = {"Host": "notebook.malek.buzz"}
