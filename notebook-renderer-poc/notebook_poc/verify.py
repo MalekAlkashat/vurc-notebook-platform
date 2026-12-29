@@ -11,6 +11,24 @@ def normal(text):
     return re.sub(r"\s+", "", str(text)).replace("\u00ad", "").replace("ﬁ", "fi").replace("ﬂ", "fl")
 
 
+def body_texts(texts, manifest):
+    """Remove only the expected running furniture before matching across page breaks."""
+    edition = manifest["edition"]
+    team = manifest.get("team", {}).get("name")
+    label = "WORKING DRAFT" if edition.get("workflow_kind") == "preview" else "Engineering notebook"
+    headers = {f"{team} | {label}", "TEST ONLY - FICTIONAL FIXTURES - NOT A STUDENT NOTEBOOK",
+               "TEST ONLY - LOCAL WORKFLOW PROTOTYPE - DO NOT SUBMIT"}
+    bodies = []
+    for number, text in enumerate(texts, 1):
+        lines = text.splitlines()
+        if lines and lines[0].strip() in headers:
+            lines.pop(0)
+        if lines and normal(lines[-1]) == normal(edition["edition_id"] + str(number)):
+            lines.pop()
+        bodies.append("\n".join(lines))
+    return bodies
+
+
 def sha(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -43,13 +61,14 @@ def verify_edition(directory):
             target = annotation.get("/Dest") or annotation.get("/A", {}).get("/D")
             if isinstance(target, str) and target not in destinations:
                 failures.append("Broken PDF link: " + target)
+    bodies = body_texts(texts, manifest)
     field_count, blocks = 0, 0
     for field in mapping["fields"]:
         start, end = field.get("page_start"), field.get("page_end")
         if start is None or end is None:
             failures.append("Missing page span: " + field["id"] + "/" + field["field"])
             continue
-        visible = normal(" ".join(texts[start - 1:end]))
+        visible = normal(" ".join(bodies[start - 1:end]))
         for text in field["text_blocks"]:
             expected = normal(text)
             if expected and expected not in visible:
