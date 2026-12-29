@@ -37,7 +37,9 @@ def inline(text):
             # Source link text and address stay visible; source HTML/TeX is never executed.
             result.append(escape(match[1]) + " (" + breakable(match[2]) + ")")
         else:
-            result.append(escape(chunk))
+            # Bare URLs and long identifiers need legal line breaks too.
+            result.append("".join(breakable(part) if len(part) >= 36 and not part.isspace()
+                                  else escape(part) for part in re.split(r"(\s+)", chunk)))
     return "".join(result)
 
 
@@ -205,6 +207,10 @@ class Writer:
 
     def preamble(self, edition):
         value = PREAMBLE.replace("EDITIONLABEL", escape(edition["edition_id"]))
+        if self.bundle.get("capture_mode") in {"local_workflow_team", "local_workflow_test"}:
+            # Keep literal punctuation and allow short final lines without adding hyphens.
+            value = value.replace("ItalicFont=", "Mapping=,ItalicFont=")
+            value = value.replace(r"\emergencystretch=2em", r"\emergencystretch=6em")
         if not self.bundle["test_only"]:
             label = "WORKING DRAFT" if edition.get("workflow_kind") == "preview" else "Engineering notebook"
             value = value.replace("TEST ONLY - FICTIONAL FIXTURES - NOT A STUDENT NOTEBOOK", escape(self.bundle["team"]["name"] + " | " + label))

@@ -217,7 +217,7 @@ class Pitboard:
         tasks = {task["id"]: task for task in board["tasks"]}
         logs = {log["id"]: log for log in board["logs"]}
         for (group, key), record in changes.items():
-            if group != "members" or key in actors:
+            if group != "members" or key in actors or ("archive_member", key) in links:
                 continue
             free = set(range(10)) - set(actors.values())
             if not free:

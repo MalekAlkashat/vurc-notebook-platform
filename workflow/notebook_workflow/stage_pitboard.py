@@ -79,6 +79,18 @@ def combine(store, source, mapping):
             for member in members:
                 name = member["display_name"]
                 target = mapping.get(name, name)
+                if target is None:
+                    # Explicit archive-only selection. Never infer this from a missing match.
+                    ident = member["member_id"]
+                    for table in ("records", "assets", "captures", "syntheses", "jobs"):
+                        skip = " AND source_group != 'members'" if table == "records" else ""
+                        used = db.execute(f"SELECT 1 FROM {table} WHERE instr(payload, ?) > 0" + skip,
+                                          (ident,)).fetchone()
+                        require(not used, "A referenced writer needs a Pitboard profile.")
+                    require(not db.execute("SELECT 1 FROM captures WHERE filed_by=?", (ident,)).fetchone(),
+                            "A filing writer needs a Pitboard profile.")
+                    host._link(db, "archive_member", ident, ident, sha_bytes(json_bytes(name)))
+                    continue
                 require(target in board["names"], "Map each notebook display name to a Pitboard name with --profile-map.")
                 index = board["names"].index(target)
                 require(not host._linked(db, "profile", index), "Two notebook profiles map to one writer.")

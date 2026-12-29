@@ -76,6 +76,16 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), Handler).serve_
             self.process.wait(timeout=10)
         self.temp.cleanup()
 
+    @unittest.skipUnless(os.name == "nt", "Windows status publication")
+    def test_status_writer_retries_transient_reader_lock(self):
+        from notebook_workflow.supervisor import write_status
+        replace = os.replace
+        with patch("notebook_workflow.supervisor.os.replace", side_effect=[PermissionError(), None]) as move:
+            write_status(self.state, "running")
+            self.assertEqual(move.call_count, 2)
+        replace(self.state / "status.tmp", self.state / "status.json")
+        self.assertEqual(json.loads((self.state / "status.json").read_text())["state"], "running")
+
     def test_crash_restarts_child_and_preserves_data(self):
         self.start(delay_assignment=True)
         first = self.wait_status("running")["child_pid"]

@@ -254,7 +254,14 @@ class PitboardTests(unittest.TestCase):
         source.write_bytes(json_bytes({"version": 2, "board": seed, "attachments": {}, "catImages": {}}))
         with self.assertRaisesRegex(ValueError, "Map each"):
             combine(self.store, source, {})
-        report = combine(self.store, source, {"Fictional writer": "Writer 0"})
+        with self.assertRaisesRegex(ValueError, "referenced writer"):
+            combine(self.store, source, {"Fictional writer": None})
+        unused = self.member("Unused roster slot")
+        report = combine(self.store, source, {"Fictional writer": "Writer 0", "Unused roster slot": None})
+        self.assertEqual(len(self.store.state()["members"]), 11)
+        self.assertIn(unused, {m["member_id"] for m in self.store.state()["members"]})
+        self.assertEqual(self.board()["activeProfiles"], list(range(10)))
+        self.call("/api/issues", {"member_id": unused, "title": "Wrong slot", "purpose": "Test"}, status=409)
         self.assertEqual(report["total_entries"], 2)
         self.assertEqual(len(self.board()["logs"]), 2)
         self.assertTrue(all(e["authors"] == [writer] for e in self.store.state()["entries"]))
