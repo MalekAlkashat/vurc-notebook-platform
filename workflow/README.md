@@ -1,4 +1,6 @@
-# Student workflow prototype
+# Pitboard and notebook server
+
+Start one service with Node.js 24 on PATH or set `NOTEBOOK_NODE` to its executable. After team sign-in, `/` opens Pitboard. Choose a profile and use **Engineering log → Log work**. The administrator adds names and publishes in **Publishing & notebook archive** at `/notebook`. The [integration and cutover guide](PITBOARD.md) explains how to rehearse a combined migration and restore a complete backup.
 
 This milestone connects student capture to the existing notebook renderer. It runs on your computer and keeps issue records, entry revisions, original uploads, previews and fixed editions in local storage. The compact workbench follows the owner's requested direction.
 
@@ -36,9 +38,9 @@ Local records and uploads are excluded from Git. The default data directory is `
 
 Notebook access requires sign-in. Set `NOTEBOOK_ADMIN_USERNAME`, `NOTEBOOK_ADMIN_PASSWORD`, `NOTEBOOK_TEAM_USERNAME`, and `NOTEBOOK_TEAM_PASSWORD` in the server environment. The team account has student access; only the administrator can add names and create previews or editions. Individual writer names remain self-declared. When using a trusted HTTPS reverse proxy, set `NOTEBOOK_PUBLIC_ORIGIN` to its exact HTTPS origin; the server still binds to loopback. Protect this prototype with an authenticated access layer and keep credentials private.
 
-Keep credentials private and outside Git. The shared team account can capture and correct records; administrators can also add names, create previews and editions, and inspect or request backups. Sessions expire after eight hours, sign-out, or server restart. Concurrent signed-in browsers have independent sessions.
+Keep credentials private and outside Git. The shared team account can capture and correct records; administrators can also add names, create previews and editions, and inspect or request backups. Sessions last seven days across restarts. Signing out or changing credentials revokes access. Concurrent signed-in browsers have independent sessions.
 
-## Try the complete sequence
+## Archive workflow at `/notebook`
 
 1. Select your name in **Writing as** before saving. If your name is missing, ask an admin to add it. This browser remembers the writer using a first-party cookie for 180 days and local storage when available. Switch names in **Writing as** when sharing a device.
 2. Create an issue with the question or purpose being investigated.
@@ -51,7 +53,7 @@ Keep credentials private and outside Git. The shared team account can capture an
 
 Each entry save keeps supplied writing as entered. Students edit source records in the interface; generated LaTeX is an artifact. Corrections retain the original submission receipt, add a new system receipt and link to the preceding revision.
 
-New still-photo uploads support JPEG, PNG, HEIC/HEIF, WebP, AVIF, TIFF, BMP and GIF through pinned Pillow/pillow-heif dependencies, including on Windows. Every accepted photo keeps its exact original bytes and receives a JPEG preview for the timeline and PDF: EXIF orientation applied, maximum edge 2560 pixels, quality 90, transparency on white, and no copied EXIF/GPS metadata. Animated and multi-page files are rejected instead of silently selecting a frame. The 10 MiB original-file limit remains. Existing assets and fixed editions are unchanged; older JPEG/PNG assets can still render directly. No external HEIC converter is required. CAD uploads provide the original download and a filename in the PDF. The [agent index](API.md) provides entries and ordered attachments grouped by issue.
+New still-photo uploads support JPEG, PNG, HEIC/HEIF, WebP, AVIF, TIFF, BMP and GIF through pinned Pillow/pillow-heif dependencies, including on Windows. Every accepted photo keeps its exact original bytes and receives a JPEG preview for the timeline and PDF: EXIF orientation applied, maximum edge 2560 pixels, quality 90, transparency on white, and no copied EXIF/GPS metadata. Animated and multi-page files are rejected instead of silently selecting a frame. The archive accepts 10 MiB per file. The Pitboard form accepts up to six files of 25 MB each. Existing assets and fixed editions are unchanged; older JPEG/PNG assets can still render directly. No external HEIC converter is required. CAD uploads provide the original download and a filename in the PDF. The [agent index](API.md) provides entries and ordered attachments grouped by issue.
 
 ## Read related entries in the current demonstration
 

@@ -1,10 +1,19 @@
 # Local workflow prototype API
 
-All inputs and outputs are JSON unless an artifact or asset URL is opened. Errors return `{ "error": "human-readable message" }`. The server binds to loopback and requires an administrator or shared team session for notebook data and actions. Individual student identity remains self-declared. An optional `NOTEBOOK_PUBLIC_ORIGIN` permits one exact HTTPS hostname behind a reverse proxy. Team installations store real records; default developer installations and fixtures remain TEST ONLY. The workbench does not call a model service.
+The archive endpoints use JSON except for artifact and asset downloads. Pitboard also uses binary uploads and plain-text errors. Errors return `{ "error": "human-readable message" }`. The server binds to loopback and requires an administrator or shared team session for notebook data and actions. Individual student identity remains self-declared. An optional `NOTEBOOK_PUBLIC_ORIGIN` permits one exact HTTPS hostname behind a reverse proxy. Team installations store real records; default developer installations and fixtures remain TEST ONLY. The workbench does not call a model service.
 
 This contract describes the current implementation. The active [documentation guideline](../docs/product/DOCUMENTATION_GUIDELINE.md) and [assembly design](../docs/architecture/NOTEBOOK_ASSEMBLY.md) describe a capture inbox and propose stored writing sections, a versioned book outline, student review, explicit edition selection and reusable LaTeX fragments. Quick capture and inbox filing are available below. Stored writing sections and outline selection remain planned. Current synthesis labels and draft status do not establish student authorship or event eligibility.
 
-## Quick capture
+## Pitboard
+
+After sign-in, `/` and `/index.html` serve Pitboard. `/notebook` serves the archive and publishing workbench. See [the storage mapping](PITBOARD.md) for backup and migration behavior.
+
+- `GET /api/board` returns the role-filtered board, owner flag and optional seat. A matching revision and role poll returns 204. `POST /api/board` accepts a JSON action with `actor`, `rev`, `type` and `p`. A stale change returns 409. Identical log and file retries reuse saved results.
+- `PUT /api/file/<24-hex-id>` accepts up to 25,000,000 bytes of application/octet-stream. Reference each upload in a log or file action, at most six per save. The matching GET serves linked originals. Append `/preview` for the photo derivative.
+- `GET /api/notebook/export` freezes an admin-only manifest with scoped original download links. The shared agent index includes optional `pitboard` context on tasks, entries and assets plus `standalone_files` for Pitboard uploads outside the current entries. No model is called.
+- The admin session controls management, profile additions and changes, publishing and backup downloads. The hosted service disables board-only rollback. Complete recovery uses the offline snapshot CLI. The roster supports ten positions.
+
+## Archive quick capture
 
 The Updates view opens the selected issue timeline or the inbox. The inline composer accepts a note, work date (clear for unknown), contributors and multiple individually captioned attachments. The client uploads original files first and submits their IDs with one Save action. Successfully uploaded files are reused if the final save needs a retry in the same draft.
 

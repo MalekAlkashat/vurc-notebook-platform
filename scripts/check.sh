@@ -56,6 +56,12 @@ done
 "$task_node" workflow/tests/test_drawing.mjs
 "$task_node" --input-type=module --check < workflow/static/vendor/signature-pad.js
 
+echo "Pitboard workflow and immutable notebook storage"
+(
+  cd "$task_repo_dir/pitboard"
+  "$task_node" scripts/test.mjs
+)
+
 echo "Repository whitespace and tracked changes"
 git -C "$task_repo_dir" diff --check
 git -C "$task_repo_dir" diff --cached --check

@@ -1,7 +1,8 @@
 """Loopback-only HTTP interface with contained artifact serving."""
 
-import json
+import base64
 import hashlib
+import json
 import mimetypes
 import os
 import secrets
@@ -20,6 +21,7 @@ from . import synthesis
 from .backup import BackupManager
 from .alerts import dashboard
 from .sessions import Sessions, SESSION_SECONDS
+from .pitboard import Pitboard
 
 MAX_REQUEST_BYTES = 15 * 1024 * 1024
 ARTIFACTS = {"notebook.pdf": "application/pdf", "notebook.tex": "text/plain; charset=utf-8", "manifest.json": "application/json; charset=utf-8", "source-bundle.json": "application/json; charset=utf-8", "verification.json": "application/json; charset=utf-8"}
@@ -57,6 +59,7 @@ class WorkflowServer(ThreadingHTTPServer):
         self.admin_lock = threading.Lock()
         self.login_failures = []
         self.store = Store(data_dir, mode=mode, team_id=team_id, team_name=team_name)
+        self.pitboard = Pitboard(self.store)
         self.sessions = Sessions(self.store.root / ".auth", {
             "admin": (self.admin_username, self.admin_password),
             "student": (self.team_username, self.team_password),
@@ -71,6 +74,8 @@ class WorkflowServer(ThreadingHTTPServer):
     def server_close(self):
         self.backups.stop()
         self.worker.stop()
+        with self.store.lock:
+            self.pitboard.close()
         super().server_close()
 
 
@@ -82,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
         # Avoid recording bodies, names, filenames, or student writing in HTTP logs.
         pass
 
-    def _guard(self, mutation=False):
+    def _guard(self, mutation=False, content_type="application/json"):
         port = self.server.server_address[1]
         hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
         host = self.headers.get("Host")
@@ -96,19 +101,21 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get("Sec-Fetch-Site") == "cross-site":
                 raise WorkflowError("Cross-site save requests are not accepted.", 403)
             media_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
-            if media_type != "application/json":
+            if media_type != content_type:
                 raise WorkflowError("Save requests must use JSON.", 415)
 
-    def _send(self, status, content, mime, *, download_name=None, cookie=None):
+    def _send(self, status, content, mime, *, download_name=None, cookie=None, policy=None, disposition=None):
         self.send_response(status)
         self.send_header("Content-Type", mime)
         self.send_header("Content-Length", str(len(content)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "same-origin")
-        self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' blob: data:; script-src 'self'; style-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
+        self.send_header("Content-Security-Policy", policy or "default-src 'self'; img-src 'self' blob: data:; script-src 'self'; style-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
         if download_name:
             self.send_header("Content-Disposition", 'attachment; filename="' + download_name + '"')
+        if disposition:
+            self.send_header("Content-Disposition", disposition)
         if cookie:
             self.send_header("Set-Cookie", cookie)
         self.end_headers()
@@ -165,6 +172,62 @@ class Handler(BaseHTTPRequestHandler):
             raise WorkflowError("This path is unavailable.", 404)
         return path
 
+    @staticmethod
+    def _pitboard_path(path):
+        return path in {"/api/board", "/api/management", "/api/recovery-page", "/backup-check"} or path.startswith(
+            ("/api/file/", "/api/cats/", "/api/recovery", "/api/notebook/"))
+
+    def _serve_pitboard(self, method, body=b""):
+        role = self._role()
+        if not role:
+            raise WorkflowError("Sign in to access Pitboard.", 401)
+        parsed = urlsplit(self.path)
+        path = ("/" if parsed.path == "/index.html" else parsed.path) + ("?" + parsed.query if parsed.query else "")
+        result = self.server.pitboard.request(method, path, body, self.headers.get("Content-Type", ""), role)
+        headers = result["headers"]
+        content = base64.b64decode(result["body"])
+        policy = headers.get("content-security-policy")
+        if parsed.path in {"/", "/index.html"} and result["status"] == 200:
+            nonce = secrets.token_urlsafe(24)
+            content = content.replace(b"<script>", f'<script nonce="{nonce}">'.encode(), 1)
+            policy = (f"default-src 'self'; script-src 'nonce-{nonce}'; style-src 'self' 'unsafe-inline'; "
+                      "img-src 'self' data: blob: https:; frame-ancestors 'none'; base-uri 'none'; "
+                      "object-src 'none'; form-action 'self'")
+        return self._send(result["status"], content,
+                          headers.get("content-type", "application/octet-stream"),
+                          policy=policy,
+                          disposition=headers.get("content-disposition"))
+
+    def do_PUT(self):
+        try:
+            path = self._path()
+            supplied = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+            expected = supplied if path.startswith("/api/cats/") and supplied in {"image/png", "image/jpeg", "image/gif", "image/webp"} else "application/octet-stream"
+            self._guard(mutation=True, content_type=expected)
+            if not self._role():
+                raise WorkflowError("Sign in to upload files.", 401)
+            if not re.fullmatch(r"/api/(?:file|cats)/[a-f0-9]{24}", path):
+                raise WorkflowError("Upload route unavailable.", 404)
+            if self.headers.get("Transfer-Encoding"):
+                raise WorkflowError("Supply a fixed-length upload.", 400)
+            try:
+                length = int(self.headers.get("Content-Length", ""))
+            except ValueError:
+                raise WorkflowError("Supply the upload length.", 400) from None
+            if not 0 < length <= 25_000_000:
+                self.close_connection = True
+                raise WorkflowError("Choose a file up to 25 MB.", 413)
+            content = self.rfile.read(length)
+            if len(content) != length:
+                raise WorkflowError("Upload was interrupted.", 400)
+            return self._serve_pitboard("PUT", content)
+        except WorkflowError as exc:
+            self._json(exc.status, {"error": str(exc)})
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except Exception:
+            self._json(500, {"error": "The upload could not finish. Retry this file."})
+
     def do_GET(self):
         try:
             self._guard()
@@ -179,6 +242,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, source.read_bytes(), "application/javascript; charset=utf-8" if path.endswith(".js") else "text/css; charset=utf-8")
             if not self._role():
                 raise WorkflowError("Sign in to access the notebook.", 401)
+            if path in {"/", "/index.html"}:
+                return self._serve_pitboard("GET")
+            if path == "/notebook":
+                source = self.server.static_dir / "index.html"
+                return self._send(200, source.read_bytes(), "text/html; charset=utf-8")
+            preview = re.fullmatch(r"/api/file/([a-f0-9]{24})/preview", path)
+            if preview:
+                source = self.server.pitboard.preview(preview[1])
+                mime = mimetypes.guess_type(source.name)[0] or "image/jpeg"
+                return self._send(200, source.read_bytes(), mime)
+            if self._pitboard_path(path):
+                return self._serve_pitboard("GET")
             if path == "/api/health":
                 return self._json(200, {"ok": True})
             if path == "/api/alerts":
@@ -289,6 +364,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(202, self.server.backups.request())
                 except ValueError as exc:
                     raise WorkflowError(str(exc), 503) from None
+            if self._pitboard_path(path):
+                return self._serve_pitboard("POST", raw)
             if path == "/api/syntheses":
                 return self._json(201, synthesis.save(self.server.store, data, raw))
             match = re.fullmatch(r"/api/captures/(" + ID + r")/file", path)
@@ -297,7 +374,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/members":
                 if not self._is_admin():
                     raise WorkflowError("Sign in as admin to add student names.", 403)
-                return self._json(201, self.server.store.create_member(data, raw))
+                return self._json(201, self.server.pitboard.add_member(data, raw))
             routes = {"/api/captures": self.server.store.capture, "/api/issues": self.server.store.create_issue,
                       "/api/assets": self.server.store.create_asset, "/api/entries": self.server.store.create_entry}
             if path in routes:

@@ -178,7 +178,6 @@ async function refreshState(initial = false) {
   refresh.textContent = "Refreshing…";
   try {
     notebook = await request("/api/state");
-    document.querySelector(".product h1").textContent = "Eng. Book";
     document.title = `${notebook.team?.name || "Engineering"} notebook`;
     for (const key of ["members", "issues", "entries", "assets", "editions", "jobs", "syntheses", "inbox"]) notebook[key] ||= [];
     if (!notebook.members.some((member) => member.member_id === selectedMember)) selectedMember = "";
@@ -194,6 +193,8 @@ async function refreshState(initial = false) {
     if (initial) {
       selectedIssue = null;
       chooseIssue(selectedIssue);
+      if (notebook.admin) publicationView(true);
+      else if (!document.querySelector("dialog[open]")) setBrowse(true);
       const unfinished = notebook.jobs.find((job) => ["queued", "running"].includes(job.status));
       if (unfinished) watchJob(unfinished);
     }

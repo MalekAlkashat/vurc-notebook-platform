@@ -341,17 +341,20 @@ class Store:
                 "contributors": [{"id": key, "name": members.get(key, key)} for key in entry.get("contributors", [])],
                 "attachments": [assets[key] for key in entry["assets"]],
                 "source": entry.get("original_payload") or entry["capture_request"],
-                **{key: entry[key] for key in OPTIONAL_WRITING if key in entry},
+                **{key: entry[key] for key in (*OPTIONAL_WRITING, "pitboard") if key in entry},
             }
             if entry["primary_issue"]:
                 entries_by_issue.setdefault(entry["primary_issue"], []).append(record)
             else:
                 inbox.append(record)
+        attached = {key for entry in state["entries"] + state["inbox"] for key in entry["assets"]}
+        loose = [asset for key, asset in assets.items() if "pitboard" in asset and key not in attached]
         return {"version": 1, "issues": [
             {"id": issue["issue_id"], "title": issue["title"], "purpose": issue["purpose"],
+             **({"pitboard": issue["pitboard"]} if "pitboard" in issue else {}),
              "entries": entries_by_issue.get(issue["issue_id"], [])}
             for issue in state["issues"]
-        ], "inbox": inbox}
+        ], "inbox": inbox, "standalone_files": loose}
 
     def create_job(self, kind, data, raw=None, *, administrator=None):
         if kind not in {"preview", "edition"}:

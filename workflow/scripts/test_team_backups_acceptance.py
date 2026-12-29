@@ -63,7 +63,7 @@ def main():
     def start(code):
         nonlocal process
         env = os.environ.copy()
-        env.update(PYTHONPATH=str(code / "workflow") + os.pathsep + str(code / "notebook-renderer-poc"),
+        env.update(PYTHONPATH=str(code / "workflow") + os.pathsep + str(code / "notebook-renderer-poc") + os.pathsep + str(REPO / "notebook-renderer-poc/.deps"),
                    NOTEBOOK_MODE="team", NOTEBOOK_TEAM_ID="SPARC", NOTEBOOK_TEAM_NAME="SPARC")
         process = subprocess.Popen([sys.executable, "-m", "notebook_workflow", "--data-dir", str(data), "--port", str(args.port),
                                     "--backup-dir", str(backups)], cwd=code, env=env, stdout=log, stderr=log,
@@ -133,6 +133,14 @@ def main():
         entry = request(student, "/api/entries", fields, 201)["entry"]
         request(student, "/api/captures", {"request_id": "fictionalinbox", "member_id": member, "primary_issue": None,
                 "body": "Fictional unfiled note retained for later filing.", "work_date": None, "time_label": "Unknown", "assets": []}, 201)
+        assert b"const notebookServer=true" in request(student, "/", raw=True)
+        board = request(student, "/api/board")["board"]
+        assert board["logs"][0]["note"] == fields["body"]
+        request(student, "/api/board", {"type": "log", "actor": 0, "rev": board["rev"], "p": {
+            "id": "fictional", "task": "", "date": "2025-01-02", "mins": 5, "category": "Build",
+            "note": "Fictional board entry.", "why": "", "next": "", "test": "", "checks": [], "files": [], "status": -1}})
+        assert request(student, "/api/agent-index")["issues"][-1]["entries"][0]["body"] == "Fictional board entry."
+        results.append("Pitboard and archive share entries and the agent index")
         assert not entry["test_only"] and not entry["entry_id"].startswith("TEST-")
         request(anonymous, asset["url"], expected=401)
         assert request(student, asset["url"], raw=True) == original
@@ -168,14 +176,20 @@ def main():
             if name != "workflow.sqlite3":
                 assert file_hash(restored / name) == manifest["files"][name]
         results.append("Verified backup and restore preserve revision history, original bytes, and completed edition artifacts")
+        board = request(student, "/api/board")["board"]
+        assert board["logs"][0]["note"] == corrected["body"]
         before = request(student, "/api/state")
         stop()
         release = output / "updated-code"
         for relative in ("workflow/notebook_workflow", "workflow/static", "notebook-renderer-poc/notebook_poc",
                          "notebook-renderer-poc/fonts", "notebook-renderer-poc/schemas"):
             shutil.copytree(REPO / relative, release / relative, ignore=shutil.ignore_patterns("__pycache__"))
+        for relative in ("pitboard/scripts/server-bridge.mjs", "pitboard/worker/index.js", "pitboard/package.json"):
+            (release / relative).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO / relative, release / relative)
         start(release)
         student = login("student")
+        assert request(student, "/api/board")["board"] == board
         after = request(student, "/api/state")
         assert before["entries"] == after["entries"] and before["assets"] == after["assets"]
         assert request(student, edition_a["pdf_url"], raw=True) == bytes_a
