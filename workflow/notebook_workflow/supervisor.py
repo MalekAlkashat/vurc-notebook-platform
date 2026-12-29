@@ -59,7 +59,15 @@ def write_status(directory, state, child=None, **values):
                "child_pid": child.pid if child else None, "updated_at": time.time(), **values}
     temporary = directory / "status.tmp"
     temporary.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    os.replace(temporary, directory / "status.json")
+    # A Windows status reader can briefly deny replacement while its handle is open.
+    for attempt in range(10):
+        try:
+            os.replace(temporary, directory / "status.json")
+            return
+        except PermissionError:
+            if os.name != "nt" or attempt == 9:
+                raise
+            time.sleep(.025)
 
 
 def stop_child(child):
