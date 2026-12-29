@@ -110,6 +110,10 @@ class Store:
     def _member(self, db, data):
         member_id = text(data, "member_id", required=True, max_length=100)
         self._find_current(db, "members", member_id)
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pitboard_links'").fetchone():
+            if db.execute("SELECT 1 FROM pitboard_links WHERE kind='archive_member' AND source_id=?",
+                          (member_id,)).fetchone():
+                raise WorkflowError("Choose an active writer. This member is retained only in the archive.", 409)
         return member_id
 
     def _capture_request(self, raw):
